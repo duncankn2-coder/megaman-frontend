@@ -111,7 +111,8 @@ const A4Page = ({ children, pageNumber, totalPages }: { children: React.ReactNod
          style={{ 
            width: '210mm', 
            height: '296.5mm', 
-           pageBreakAfter: 'always', 
+           breakAfter: pageNumber < totalPages ? 'page' : 'auto',
+           pageBreakAfter: pageNumber < totalPages ? 'always' : 'auto', 
            boxSizing: 'border-box',
            paddingTop: '9mm',
            paddingLeft: '15mm',
@@ -161,7 +162,7 @@ const A4Page = ({ children, pageNumber, totalPages }: { children: React.ReactNod
 // Global Document Header component matching layout profile
 const DatasheetHeader = ({ familyName, typeName, refCode, specSummaryStr }: { familyName: string; typeName: string; refCode: string; specSummaryStr?: string }) => {
   return (
-    <header className="border-b border-[#009fe3] pb-4 mb-6 flex justify-between items-end">
+    <div className="border-b border-[#009fe3] pb-4 mb-6 flex justify-between items-end">
       <div className="flex flex-col text-left">
         <span className="font-bold text-2xl tracking-wide text-[#009fe3] uppercase leading-none mb-1 font-sans whitespace-nowrap">{renderWithSup(familyName)}</span>
         <span className="text-gray-800 text-xs font-medium uppercase font-sans mb-1">{typeName}</span>
@@ -179,7 +180,7 @@ const DatasheetHeader = ({ familyName, typeName, refCode, specSummaryStr }: { fa
           PRODUCT DATASHEET
         </span>
       </div>
-    </header>
+    </div>
   );
 };
 

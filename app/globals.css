@@ -142,7 +142,8 @@ body {
   }
 
   /* Exclude website header, navigation, and controls */
-  header,
+  body > header,
+  body > header nav,
   nav,
   .site-header,
   .no-print,
