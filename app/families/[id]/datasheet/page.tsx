@@ -592,8 +592,13 @@ const getSpecValue = (sku: any, paramKey: string): string => {
       return findVal(['customer_model_no_new', 'model_number', 'yk_model_no', 'model_identifier', 'modelNo', 'name']);
     case 'optionCode':
       return findVal(['optionCode', 'option_code', 'yk_product_code']);
-    case 'colour':
-      return findVal(['fitting_colour', 'colour', 'color', 'luminaires_color']);
+    case 'colour': {
+      const rawSkuColour = sku?.colour ? String(sku.colour).trim() : '';
+      if (rawSkuColour && rawSkuColour !== '—' && rawSkuColour !== '/' && !/^\d{4}/.test(rawSkuColour)) {
+        return rawSkuColour;
+      }
+      return findVal(['fitting_colour', 'housing_colour', 'colour', 'color', 'luminaires_color']);
+    }
     case 'wattage': {
       const w = findVal(['on_mode_power_w', 'power', 'wattage']);
       return w !== '—' ? w.replace(/\s*w\b/gi, '').trim() : '—';

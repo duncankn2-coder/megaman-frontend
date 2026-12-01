@@ -360,7 +360,7 @@ const expandSpecNames = (specNames: string[]): string[] => {
       expanded.push('operating_temperature', 'working_temperature', 'temperature_of_ambient');
     }
     if ((lower.includes('colour') || lower.includes('color')) && !lower.includes('temp') && !lower.includes('cct') && !lower.includes('rendering') && !lower.includes('consistency')) {
-      expanded.push('fitting_colour', 'colour', 'color', 'luminaires_color');
+      expanded.push('fitting_colour', 'housing_colour', 'colour', 'color', 'luminaires_color');
     }
     if (
       (lower.includes('power') || lower.includes('watt') || lower.includes('system power')) &&
@@ -553,10 +553,19 @@ const getRawSkuSpec = (sku: any, specNames: string[], defaultValue = ''): string
   const parent = sku.product && typeof sku.product === 'object' ? sku.product : null;
   const expandedNames = expandSpecNames(specNames);
 
-  // 1. MM Code check: MM code is the ONLY parameter that comes from the SKU document
+  // 1. MM Code & direct SKU Luminaire Colour override check
   for (const name of expandedNames) {
     if (name === 'mm_code' || name === 'sku_name' || name === 'yk_product_code') {
       if (isFieldFilled(sku.name) && !isPlaceholderMmCode(sku.name)) return String(sku.name).trim();
+    }
+    if (
+      !sku.isFallbackProduct &&
+      (name === 'colour' || name === 'color' || name === 'Colour' || name === 'Color' || name === 'fitting_colour' || name === 'housing_colour' || name === 'luminaires_color')
+    ) {
+      const skuCol = sku.colour || sku.color;
+      if (isFieldFilled(skuCol) && String(skuCol).trim() !== '/' && !/^\d{4}/.test(String(skuCol).trim())) {
+        return String(skuCol).trim();
+      }
     }
   }
 

@@ -251,7 +251,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     // 1. Try to fetch from SKU direct attributes (entry fields) first if filled
     if (specName === 'model_identifier' && selectedSku?.name && isFilled(selectedSku.name)) return selectedSku.name;
     if (specName === 'customer_model_no_new' && selectedSku?.modelNumber && isFilled(selectedSku.modelNumber)) return selectedSku.modelNumber;
-    if ((specName === 'fitting_colour' || specName === 'colour' || specName === 'color') && selectedSku?.colour && isFilled(selectedSku.colour)) return selectedSku.colour;
+    if ((specName === 'fitting_colour' || specName === 'housing_colour' || specName === 'colour' || specName === 'color') && selectedSku?.colour && isFilled(selectedSku.colour)) return selectedSku.colour;
     if ((specName === 'colourTemp' || specName === 'colourTemperature' || specName === 'Color Temperature' || specName === 'CCT') && selectedSku?.colourTemperature && isFilled(selectedSku.colourTemperature)) return selectedSku.colourTemperature;
     if (specName === 'cct_k' && selectedSku?.colourTemperature && isFilled(selectedSku.colourTemperature)) return selectedSku.colourTemperature.replace(/[^\d]/g, '');
     if ((specName === 'on_mode_power_w' || specName === 'power' || specName === 'wattage') && selectedSku?.wattage && isFilled(selectedSku.wattage)) return selectedSku.wattage;
