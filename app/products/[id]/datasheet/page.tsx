@@ -574,8 +574,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
  
       {/* Interactive print control bar (hidden in prints) */}
       <PrintController 
-        cancelUrl="/products" 
-        pdfApiUrl={`${payloadUrl}/api/products/${product.id}/technical-document?type=datasheet`}
+        documentTitle={`${refCode || product.name} Datasheet`}
       />
 
       {/* PAGE 1: FEATURES & MARKETING OVERVIEW */}
