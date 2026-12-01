@@ -90,26 +90,43 @@ body {
 .arch-corner {
   position: relative;
 }
-.arch-corner::before, .arch-corner::after {
+
+.arch-corner::before,
+.arch-corner::after {
   content: '';
   position: absolute;
   background-color: rgba(255, 255, 255, 0.2);
 }
-.arch-corner-tl::before { top: -4px; left: 0; width: 1px; height: 9px; }
-.arch-corner-tl::after { top: 0; left: -4px; width: 9px; height: 1px; }
+
+.arch-corner-tl::before {
+  top: -4px;
+  left: 0;
+  width: 1px;
+  height: 9px;
+}
+
+.arch-corner-tl::after {
+  top: 0;
+  left: -4px;
+  width: 9px;
+  height: 1px;
+}
 
 /* Custom thin scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #08080a;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.25);
 }
@@ -118,10 +135,13 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* Sharp image/video rendering */
@@ -142,8 +162,8 @@ body {
   }
 
   /* Exclude website header, navigation, and controls */
-  body > header,
-  body > header nav,
+  body>header,
+  body>header nav,
   nav,
   .site-header,
   .no-print,
@@ -216,12 +236,14 @@ body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.75rem;
 }
+
 .datasheet-custom-rich-text th,
 .datasheet-custom-rich-text td {
   border: 1px solid #e5e7eb;
   padding: 0.5rem 0.75rem;
   vertical-align: middle;
 }
+
 .datasheet-custom-rich-text th {
   background-color: #f9fafb;
   font-weight: 700;
@@ -230,6 +252,7 @@ body {
   font-size: 11px;
   letter-spacing: 0.05em;
 }
+
 .datasheet-custom-rich-text img {
   max-width: 100%;
   height: auto;
@@ -238,6 +261,7 @@ body {
   display: inline-block;
   vertical-align: top;
 }
+
 .datasheet-custom-rich-text h1,
 .datasheet-custom-rich-text h2,
 .datasheet-custom-rich-text h3 {
@@ -248,10 +272,11 @@ body {
   margin-top: 0.5rem;
   margin-bottom: 0.25rem;
 }
+
 .datasheet-custom-rich-text p {
   margin-bottom: 0.5rem;
 }
+
 .datasheet-custom-rich-text p:last-child {
   margin-bottom: 0;
 }
-
