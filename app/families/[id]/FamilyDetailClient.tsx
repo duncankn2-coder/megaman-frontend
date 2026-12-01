@@ -3022,14 +3022,10 @@ export default function FamilyDetailClient({
                                   </p>
                                 )}
 
-                                {/* Product & Family Feature Symbols */}
+                                {/* SKU / Product Feature Symbols */}
                                 {(() => {
-                                  const productDrawerSymbols = getSymbolsForProduct(activeDrawerProduct);
-                                  const familyDrawerSymbols = (family.symbols || [])
-                                    .map(resolveSymbol)
-                                    .filter((s): s is SymbolItem => Boolean(s && s.name));
                                   const seenSymIds = new Set<string>();
-                                  const drawerSymbols = [...productDrawerSymbols, ...familyDrawerSymbols].filter((s) => {
+                                  const drawerSymbols = getSymbolsForProduct(activeDrawerProduct).filter((s) => {
                                     const key = String(s.id || s.name);
                                     if (seenSymIds.has(key)) return false;
                                     seenSymIds.add(key);
