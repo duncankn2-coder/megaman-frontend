@@ -69,15 +69,24 @@ async function getProductsCount(siteContext: string): Promise<number> {
   }
 }
 
-async function getLatestNews(): Promise<any[]> {
+function isNewsVisibleOnSite(article: { sites?: string[] } | null | undefined, siteContext: string): boolean {
+  if (!article) return false;
+  return !article.sites || article.sites.length === 0
+    ? siteContext !== 'hk'
+    : article.sites.includes(siteContext);
+}
+
+async function getLatestNews(siteContext: string): Promise<any[]> {
   try {
     const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
-    const response = await fetch(`${payloadUrl}/api/news?sort=-publishDate&limit=3`, {
+    const response = await fetch(`${payloadUrl}/api/news?sort=-publishDate&limit=24`, {
       next: { revalidate: 300 },
     });
     if (response.ok) {
       const data = await response.json();
-      return data.docs || [];
+      return (data.docs || [])
+        .filter((article: { sites?: string[] }) => isNewsVisibleOnSite(article, siteContext))
+        .slice(0, 3);
     }
     return [];
   } catch (error) {
@@ -93,15 +102,29 @@ export default async function Home() {
   const [homePageData, productsCount, latestNews] = await Promise.all([
     getHomePageData(),
     getProductsCount(siteContext),
-    getLatestNews()
+    getLatestNews(siteContext)
   ]);
 
-  const layoutData = 
+  const rawLayoutData = 
     (homePageData?.[siteContext]?.layout && homePageData[siteContext].layout.length > 0)
       ? homePageData[siteContext].layout
       : (homePageData?.international?.layout && homePageData.international.layout.length > 0)
         ? homePageData.international.layout
         : (homePageData?.layout || null);
+
+  const layoutData = Array.isArray(rawLayoutData)
+    ? rawLayoutData.map((block: any) => {
+        if (block?.blockType === 'news' && Array.isArray(block.featuredNews)) {
+          return {
+            ...block,
+            featuredNews: block.featuredNews.filter((item: any) =>
+              typeof item === 'object' && item !== null ? isNewsVisibleOnSite(item, siteContext) : true,
+            ),
+          };
+        }
+        return block;
+      })
+    : null;
 
   return (
     <HomeClient 

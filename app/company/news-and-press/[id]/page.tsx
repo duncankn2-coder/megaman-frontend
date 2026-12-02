@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '../../../components/Footer';
 import Html5Module from '../../../components/Html5Module';
+import { getSiteContext } from '../../../utils/siteContext';
 
 export const revalidate = 300;
 
@@ -18,6 +19,7 @@ interface Media {
 interface NewsArticle {
   id: string;
   title: string;
+  sites?: string[];
   category: string;
   publishDate: string;
   summary: string;
@@ -146,9 +148,21 @@ function LexicalRenderer({ content }: { content: any }) {
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const article = await getNewsArticle(id);
+  const [article, siteContext] = await Promise.all([
+    getNewsArticle(id),
+    getSiteContext(),
+  ]);
 
   if (!article) {
+    notFound();
+  }
+
+  const isVisibleOnSite =
+    !article.sites || article.sites.length === 0
+      ? siteContext !== 'hk'
+      : article.sites.includes(siteContext);
+
+  if (!isVisibleOnSite) {
     notFound();
   }
 

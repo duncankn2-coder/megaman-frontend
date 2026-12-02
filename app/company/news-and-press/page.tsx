@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import Footer from '../../components/Footer';
+import { getSiteContext } from '../../utils/siteContext';
 
 const getImageUrl = (image: any): string => {
   if (!image) return '';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 async function getNewsArticles() {
   try {
     const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
-    const response = await fetch(`${payloadUrl}/api/news?sort=-publishDate&limit=24&depth=1`, {
+    const response = await fetch(`${payloadUrl}/api/news?sort=-publishDate&limit=100&depth=1`, {
       next: { revalidate: 300 },
     });
     if (response.ok) {
@@ -41,7 +42,16 @@ async function getNewsArticles() {
 }
 
 export default async function NewsAndPressPage() {
-  const articles: any[] = await getNewsArticles();
+  const [rawArticles, siteContext] = await Promise.all([
+    getNewsArticles(),
+    getSiteContext(),
+  ]);
+
+  const articles: any[] = rawArticles
+    .filter((article: { sites?: string[] }) =>
+      !article.sites || article.sites.length === 0 ? siteContext !== 'hk' : article.sites.includes(siteContext),
+    )
+    .slice(0, 24);
 
   const categories = ['All', ...Array.from(new Set(articles.map((a: any) => a.category).filter(Boolean)))];
 
