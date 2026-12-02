@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { renderWithSup } from '../../utils/text';
+import Html5Module from '../../components/Html5Module';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faMapMarkerAlt, faBuilding, faSlidersH, faLightbulb, faCube, faServer } from '@fortawesome/free-solid-svg-icons';
 
@@ -31,6 +32,7 @@ interface Project {
   applicationType: 'hospitality' | 'retail' | 'residential' | 'commercial';
   bannerImage: Media | string;
   contentRows?: ContentRow[];
+  html5Modules?: any[];
 }
 
 // Fallback high-quality mock detail data matching listing fallback
@@ -365,6 +367,15 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             })}
           </div>
         </section>
+      )}
+
+      {/* HTML5 Content Modules */}
+      {Array.isArray(project.html5Modules) && project.html5Modules.length > 0 && (
+        <div className="relative z-10 mt-8">
+          {project.html5Modules.map((mod: any, idx: number) => (
+            <Html5Module key={mod?.id || `project-html5-${idx}`} block={mod} />
+          ))}
+        </div>
       )}
 
       {/* Pillars of Lighting Excellence CTA */}

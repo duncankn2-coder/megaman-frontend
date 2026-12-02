@@ -13,6 +13,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import CategoriesGridSection from './components/CategoriesGridSection';
 import Footer from './components/Footer';
+import Html5Module from './components/Html5Module';
 import { 
   resolveTitleColor, 
   resolveTitleSize, 
@@ -68,6 +69,10 @@ interface Block {
   projects?: any[];
   source?: 'latest' | 'custom';
   featuredNews?: any[];
+  renderMode?: 'iframe' | 'inline';
+  htmlCode?: string;
+  minHeight?: number;
+  fullWidth?: boolean;
 }
 
 interface HomeClientProps {
@@ -852,6 +857,9 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 </section>
               );
             }
+
+            case 'html5Embed':
+              return <Html5Module key={block.id || blockIdx} block={block} />;
 
             default:
               return null;

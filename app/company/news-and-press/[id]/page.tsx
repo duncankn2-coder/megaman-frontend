@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '../../../components/Footer';
+import Html5Module from '../../../components/Html5Module';
 
 export const revalidate = 300;
 
@@ -21,6 +22,7 @@ interface NewsArticle {
   publishDate: string;
   summary: string;
   content?: any;
+  html5Modules?: any[];
   image: Media | string;
   linkText?: string;
   linkUrl?: string;
@@ -157,6 +159,10 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       : `${payloadUrl}${article.image.url}`)
     : '';
 
+  const html5Modules = Array.isArray(article.html5Modules) ? article.html5Modules : [];
+  const inlineHtml5Modules = html5Modules.filter((m: any) => !m?.fullWidth);
+  const fullWidthHtml5Modules = html5Modules.filter((m: any) => Boolean(m?.fullWidth));
+
   return (
     <div className="bg-[#fcfcfc] text-gray-800 min-h-screen font-sans selection:bg-[#005288] selection:text-white">
       {/* Header spacer or context hero */}
@@ -239,12 +245,17 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
               <div className="prose max-w-none text-gray-700">
                 <LexicalRenderer content={article.content} />
               </div>
-            ) : (
+            ) : html5Modules.length === 0 ? (
               <div className="text-gray-600 font-light leading-relaxed space-y-4">
                 <p className="font-medium text-gray-800">{article.summary}</p>
                 <p className="italic text-sm text-gray-400">No additional details have been published for this article.</p>
               </div>
-            )}
+            ) : null}
+
+            {/* Embedded HTML5 Content Modules */}
+            {inlineHtml5Modules.map((mod: any, idx: number) => (
+              <Html5Module key={mod?.id || `html5-${idx}`} block={mod} embedded />
+            ))}
           </div>
 
           {/* Sidebar */}
@@ -295,6 +306,10 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           </aside>
         </article>
       </main>
+
+      {fullWidthHtml5Modules.map((mod: any, idx: number) => (
+        <Html5Module key={mod?.id || `html5-full-${idx}`} block={mod} />
+      ))}
 
       <Footer />
     </div>
