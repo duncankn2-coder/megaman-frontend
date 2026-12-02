@@ -29,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/company/environment-and-sustainability`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/resources/downloads`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/resources/videos`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/light-management/ingenium-matter`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/light-management/infinite-iot-lighting`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   const [families, projects, news] = await Promise.all([

@@ -45,7 +45,8 @@ export default function Footer() {
             <li><Link href="/products?category=Lamps" className="hover:text-[#005288] transition-colors">LED Lamps & Classic Bulbs</Link></li>
             <li><Link href="/products?category=Indoor%20Lighting" className="hover:text-[#005288] transition-colors">Architectural Downlights</Link></li>
             <li><Link href="/products?category=Outdoor%20Lighting" className="hover:text-[#005288] transition-colors">Outdoor Battens & Floodlights</Link></li>
-            <li><Link href="/products?category=Light%20Management" className="hover:text-[#005288] transition-colors">INGENIUM Smart Matter</Link></li>
+            <li><Link href="/light-management/ingenium-matter" className="hover:text-[#005288] transition-colors">INGENIUM® Matter</Link></li>
+            <li><Link href="/light-management/infinite-iot-lighting" className="hover:text-[#005288] transition-colors">Infinite IoT Lighting</Link></li>
           </ul>
         </div>
 

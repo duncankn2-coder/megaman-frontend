@@ -93,8 +93,8 @@ const navItems: NavItem[] = [
         name: 'Light Management',
         path: '/products?category=Light%20Management',
         items: [
-          { name: 'INGENIUM® Matter', path: '/products?category=Light%20Management&search=INGENIUM' },
-          { name: 'Infinite IoT Lighting', path: '/products?category=Light%20Management&search=Infinite' },
+          { name: 'INGENIUM® Matter', path: '/light-management/ingenium-matter' },
+          { name: 'Infinite IoT Lighting', path: '/light-management/infinite-iot-lighting' },
         ],
       },
       { name: 'Drivers', path: '/products?category=Drivers' },
@@ -465,14 +465,17 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                   Light Management
                                 </Link>
                                 <ul className="space-y-1">
-                                  {['INGENIUM® Matter', 'Infinite IoT Lighting'].map((name) => (
-                                    <li key={name}>
+                                  {[
+                                    { name: 'INGENIUM® Matter', href: '/light-management/ingenium-matter' },
+                                    { name: 'Infinite IoT Lighting', href: '/light-management/infinite-iot-lighting' },
+                                  ].map((item) => (
+                                    <li key={item.name}>
                                       <Link
-                                        href={`/products?category=Light%20Management&search=${encodeURIComponent(name.replace(/®/g, ''))}`}
+                                        href={item.href}
                                         onClick={() => setActiveMenu(null)}
                                         className="block text-[13px] py-1 text-gray-600 hover:text-[#005288] hover:translate-x-1 transition-all duration-150 font-medium"
                                       >
-                                        {renderWithSup(name)}
+                                        {renderWithSup(item.name)}
                                       </Link>
                                     </li>
                                   ))}
