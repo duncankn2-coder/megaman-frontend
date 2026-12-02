@@ -93,7 +93,7 @@ const navItems: NavItem[] = [
         name: 'Light Management',
         path: '/products?category=Light%20Management',
         items: [
-          { name: 'NGENIUM® Matter', path: '/products?category=Light%20Management&search=NGENIUM' },
+          { name: 'INGENIUM® Matter', path: '/products?category=Light%20Management&search=INGENIUM' },
           { name: 'Infinite IoT Lighting', path: '/products?category=Light%20Management&search=Infinite' },
         ],
       },
@@ -465,7 +465,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                   Light Management
                                 </Link>
                                 <ul className="space-y-1">
-                                  {['NGENIUM® Matter', 'Infinite IoT Lighting'].map((name) => (
+                                  {['INGENIUM® Matter', 'Infinite IoT Lighting'].map((name) => (
                                     <li key={name}>
                                       <Link
                                         href={`/products?category=Light%20Management&search=${encodeURIComponent(name.replace(/®/g, ''))}`}
