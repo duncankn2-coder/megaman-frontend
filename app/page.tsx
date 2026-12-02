@@ -105,7 +105,7 @@ export default async function Home() {
     getLatestNews(siteContext)
   ]);
 
-  const rawLayoutData = 
+  const rawLayoutData =
     (homePageData?.[siteContext]?.layout && homePageData[siteContext].layout.length > 0)
       ? homePageData[siteContext].layout
       : (homePageData?.international?.layout && homePageData.international.layout.length > 0)
@@ -114,20 +114,20 @@ export default async function Home() {
 
   const layoutData = Array.isArray(rawLayoutData)
     ? rawLayoutData.map((block: any) => {
-        if (block?.blockType === 'news' && Array.isArray(block.featuredNews)) {
-          return {
-            ...block,
-            featuredNews: block.featuredNews.filter((item: any) =>
-              typeof item === 'object' && item !== null ? isNewsVisibleOnSite(item, siteContext) : true,
-            ),
-          };
-        }
-        return block;
-      })
+      if (block?.blockType === 'news' && Array.isArray(block.featuredNews)) {
+        return {
+          ...block,
+          featuredNews: block.featuredNews.filter((item: any) =>
+            typeof item === 'object' && item !== null ? isNewsVisibleOnSite(item, siteContext) : true,
+          ),
+        };
+      }
+      return block;
+    })
     : null;
 
   return (
-    <HomeClient 
+    <HomeClient
       layoutData={layoutData}
       initialProductsCount={productsCount}
       initialLatestNews={latestNews}
