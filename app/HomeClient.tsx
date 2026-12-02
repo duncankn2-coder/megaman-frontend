@@ -14,11 +14,11 @@ import {
 import CategoriesGridSection from './components/CategoriesGridSection';
 import Footer from './components/Footer';
 import Html5Module from './components/Html5Module';
-import { 
-  resolveTitleColor, 
-  resolveTitleSize, 
-  resolveSubtitleColor, 
-  resolveSubtitleSize 
+import {
+  resolveTitleColor,
+  resolveTitleSize,
+  resolveSubtitleColor,
+  resolveSubtitleSize
 } from './utils/typography';
 
 interface HeroSlide {
@@ -118,7 +118,7 @@ const getImageUrl = (image: any): string => {
     const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
     return `${cleanBaseUrl}/media/${image}`;
   }
-  
+
   if (image.url) {
     if (image.url.startsWith('http') || image.url.startsWith('//')) {
       return resolveAbsoluteUrl(image.url);
@@ -131,7 +131,7 @@ const getImageUrl = (image: any): string => {
     const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
     return `${cleanBaseUrl}/media/${image.filename}`;
   }
-  
+
   return '/placeholder.png';
 };
 
@@ -144,26 +144,26 @@ const getImageAlt = (image: any, fallback: string): string => {
 
 const isVideoMedia = (image: any): boolean => {
   if (!image) return false;
-  
+
   const getUrl = (): string => {
     if (typeof image === 'string') return image;
     if (image.url) return image.url;
     if (image.filename) return image.filename;
     return '';
   };
-  
+
   const url = getUrl().toLowerCase();
-  
+
   // Check typical video extensions
   if (url.endsWith('.mp4') || url.endsWith('.webm') || url.endsWith('.ogg') || url.endsWith('.mov')) {
     return true;
   }
-  
+
   // Check mimeType from Payload CMS if available
   if (image && typeof image === 'object' && image.mimeType) {
     return image.mimeType.startsWith('video/');
   }
-  
+
   return false;
 };
 
@@ -235,7 +235,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
   return (
     <div className="bg-white text-gray-800 min-h-screen relative font-sans selection:bg-[#005288] selection:text-white overflow-x-hidden">
-      
+
       {hasDynamicLayout ? (
         // Render dynamically configured blocks from CMS
         layoutData.map((block, blockIdx) => {
@@ -243,11 +243,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             case 'hero': {
               const slides = block.slides || [];
               if (slides.length === 0) return null;
-              
+
               const currentSlideData = slides[activeSlide] || slides[0];
 
               return (
-                <section 
+                <section
                   key={`hero-${blockIdx}`}
                   className={`relative bg-gray-50 border-b border-gray-200 w-full overflow-hidden group ${!currentSlideData.image ? 'min-h-[320px]' : ''} ${currentSlideData.ctaLink ? 'cursor-pointer' : ''}`}
                   onMouseEnter={() => setIsHovered(true)}
@@ -277,7 +277,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     {(() => {
                       const media = currentSlideData.image;
                       if (!media) return null;
-                      
+
                       const url = getImageUrl(media);
                       const isVideo = isVideoMedia(media);
 
@@ -295,9 +295,9 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       } else {
                         const isSvg = url.toLowerCase().endsWith('.svg');
                         return (
-                          <Image 
-                            src={url} 
-                            alt={getImageAlt(media, currentSlideData.title || 'Slide')} 
+                          <Image
+                            src={url}
+                            alt={getImageAlt(media, currentSlideData.title || 'Slide')}
                             width={typeof media === 'object' && media?.width ? media.width : 1920}
                             height={typeof media === 'object' && media?.height ? media.height : 580}
                             quality={95}
@@ -314,7 +314,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   <div className="absolute inset-0 z-20 flex items-center pointer-events-none">
                     <div className="container mx-auto max-w-7xl px-6 md:px-12 w-full">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-                        
+
                         {/* Left: Text Details */}
                         <div className="lg:col-span-6 space-y-2 md:space-y-4 lg:space-y-6">
                           {currentSlideData.subtitle && (() => {
@@ -322,11 +322,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             const subSize = resolveSubtitleSize(currentSlideData.subtitleSize, 'text-[10px]');
                             return (
                               <div className="flex items-center gap-3">
-                                <span 
+                                <span
                                   className={`h-[2px] w-10 ${subColor.barClass || ''}`}
                                   style={subColor.barStyle}
                                 />
-                                <p 
+                                <p
                                   className={`${subSize} uppercase tracking-[0.25em] font-bold ${subColor.className}`}
                                   style={subColor.style}
                                 >
@@ -341,7 +341,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             const tSize = resolveTitleSize(currentSlideData.titleSize, 'text-4xl md:text-5xl');
                             const isExplicitColor = currentSlideData.titleColor && currentSlideData.titleColor !== 'default';
                             return (
-                              <h1 
+                              <h1
                                 className={`${tSize} font-light uppercase tracking-widest leading-[1.1] ${tColor.className}`}
                                 style={tColor.style}
                               >
@@ -367,7 +367,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                           {/* CTA button (Visual button, whole banner is clickable) */}
                           {!currentSlideData.hideButton && currentSlideData.ctaText && (
                             <div className="pt-2 md:pt-6">
-                              <span 
+                              <span
                                 className="bg-[#005288] group-hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                               >
                                 <FontAwesomeIcon icon={faArrowRight} />
@@ -387,7 +387,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   {/* Sidebar Chevrons for Slides Navigation */}
                   {slides.length > 1 && (
                     <>
-                      <button 
+                      <button
                         onClick={(e) => {
                           e.stopPropagation();
                           handlePrevSlide();
@@ -396,7 +396,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       >
                         <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
                       </button>
-                      <button 
+                      <button
                         onClick={(e) => {
                           e.stopPropagation();
                           handleNextSlide();
@@ -418,11 +418,10 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             e.stopPropagation();
                             setActiveSlide(idx);
                           }}
-                          className={`h-1 cursor-pointer transition-all duration-300 rounded-none focus:outline-none ${
-                            activeSlide === idx 
-                              ? 'bg-[#005288] w-10' 
+                          className={`h-1 cursor-pointer transition-all duration-300 rounded-none focus:outline-none ${activeSlide === idx
+                              ? 'bg-[#005288] w-10'
                               : 'bg-gray-300 w-6 hover:bg-gray-400'
-                          }`}
+                            }`}
                         />
                       ))}
                     </div>
@@ -453,7 +452,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             case 'highlightProducts': {
               const products = block.products || [];
               if (products.length === 0) return null;
-              
+
               const hpTitleColor = resolveTitleColor(block.titleColor, block.titleCustomColor, 'text-gray-900');
               const hpTitleSize = resolveTitleSize(block.titleSize, 'text-3xl');
               const hpSubColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
@@ -464,7 +463,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div>
                       {block.subtitle && (
-                        <span 
+                        <span
                           className={`${hpSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
                           style={hpSubColor.style}
                         >
@@ -472,7 +471,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         </span>
                       )}
                       {!block.hideTitle && block.title && (
-                        <h2 
+                        <h2
                           className={`${hpTitleSize} font-light uppercase tracking-widest ${hpTitleColor.className}`}
                           style={hpTitleColor.style}
                         >
@@ -482,14 +481,14 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     </div>
                     {/* Navigation Buttons for Horizontal Scroll */}
                     <div className="flex items-center gap-3">
-                      <button 
+                      <button
                         onClick={() => scrollHighlight('left')}
                         className="w-10 h-10 border border-gray-200 hover:border-gray-400 bg-white text-gray-500 hover:text-[#005288] flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm"
                         aria-label="Scroll left"
                       >
                         <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
                       </button>
-                      <button 
+                      <button
                         onClick={() => scrollHighlight('right')}
                         className="w-10 h-10 border border-gray-200 hover:border-gray-400 bg-white text-gray-500 hover:text-[#005288] flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm"
                         aria-label="Scroll right"
@@ -499,7 +498,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     </div>
                   </div>
 
-                  <div 
+                  <div
                     ref={highlightScrollRef}
                     onScroll={handleHighlightScroll}
                     className="flex overflow-x-auto gap-8 pb-6 scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent snap-x snap-mandatory scroll-smooth no-scrollbar"
@@ -510,13 +509,13 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       const familyId = p.families?.slug || p.families?.id || p.families;
 
                       return (
-                        <div 
+                        <div
                           key={p.id || idx}
                           className="bg-white border border-gray-200 rounded-none overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between flex-shrink-0 w-[290px] md:w-[340px] snap-start"
                         >
                           <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center border-b border-gray-100 overflow-hidden">
                             {imageItem ? (
-                              <Image 
+                              <Image
                                 src={imageUrl}
                                 alt={p.name}
                                 fill
@@ -571,7 +570,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                               )}
 
                               {familyId && (
-                                <Link 
+                                <Link
                                   href={`/families/${familyId}`}
                                   className="mt-6 w-full bg-gray-50 border border-gray-200 text-gray-700 hover:text-white hover:bg-[#005288] hover:border-[#005288] py-2.5 text-[9px] uppercase font-bold tracking-widest flex items-center justify-center gap-2 transition-all"
                                 >
@@ -603,11 +602,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 <section key={`editorial-${blockIdx}`} className="py-24 border-b border-gray-200 bg-white">
                   <div className="max-w-7xl mx-auto px-6 md:px-12">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-                      
+
                       {/* Left Column (Image if split-left, otherwise text) */}
                       {isSplitLeft && block.image && (
                         <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
-                          <Image 
+                          <Image
                             src={imageUrl}
                             alt={block.title || "Editorial"}
                             fill
@@ -620,11 +619,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       <div className={block.image ? "lg:col-span-6 space-y-6" : "lg:col-span-12 space-y-6 max-w-3xl mx-auto text-center"}>
                         {block.subtitle && (
                           <div className={`flex items-center gap-3 ${!block.image ? "justify-center" : ""}`}>
-                            <span 
+                            <span
                               className={`h-[2px] w-10 ${edSubColor.barClass || ''}`}
                               style={edSubColor.barStyle}
                             />
-                            <p 
+                            <p
                               className={`${edSubSize} uppercase tracking-[0.25em] font-bold ${edSubColor.className}`}
                               style={edSubColor.style}
                             >
@@ -634,7 +633,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         )}
 
                         {!block.hideTitle && block.title && (
-                          <h2 
+                          <h2
                             className={`${edTitleSize} font-light uppercase tracking-widest leading-snug ${edTitleColor.className}`}
                             style={edTitleColor.style}
                           >
@@ -657,7 +656,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                         {block.linkUrl && block.linkText && (
                           <div className="pt-4">
-                            <Link 
+                            <Link
                               href={block.linkUrl}
                               className="bg-[#005288] hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                             >
@@ -671,7 +670,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       {/* Right Column (Image if split-right) */}
                       {isSplitRight && block.image && (
                         <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
-                          <Image 
+                          <Image
                             src={imageUrl}
                             alt={block.title || "Editorial"}
                             fill
@@ -686,7 +685,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 </section>
               );
             }
-            case 'inspiration': {
+
+            case 'inspiration': {
               const projects = block.projects || [];
               if (projects.length === 0) return null;
 
@@ -699,7 +699,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 <section key={`inspiration-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-gray-200">
                   <div className="mb-16">
                     {block.subtitle && (
-                      <span 
+                      <span
                         className={`${insSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
                         style={insSubColor.style}
                       >
@@ -707,7 +707,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       </span>
                     )}
                     {!block.hideTitle && block.title && (
-                      <h2 
+                      <h2
                         className={`${insTitleSize} font-light uppercase tracking-widest ${insTitleColor.className}`}
                         style={insTitleColor.style}
                       >
@@ -719,14 +719,14 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                     {projects.map((proj, idx) => {
                       const imageUrl = getImageUrl(proj.listImage || proj.bannerImage || proj.images);
-                      
+
                       return (
                         <div key={proj.id || idx} className="flex flex-col gap-6 group">
                           <Link href={`/projects/${proj.slug}`} className="block">
                             <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 cursor-pointer flex items-center justify-center">
-                              <Image 
-                                src={imageUrl} 
-                                alt={proj.title} 
+                              <Image
+                                src={imageUrl}
+                                alt={proj.title}
                                 fill
                                 quality={95}
                                 className="object-contain w-full h-full transition-transform duration-700 group-hover:scale-102 sharpen-media"
@@ -758,9 +758,9 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
             case 'news': {
               const displayNews = block.source === 'custom' && block.featuredNews && block.featuredNews.length > 0
-                ? block.featuredNews 
+                ? block.featuredNews
                 : initialLatestNews;
-              
+
               if (displayNews.length === 0) return null;
 
               const newsTitleColor = resolveTitleColor(block.titleColor, block.titleCustomColor, 'text-gray-900');
@@ -772,7 +772,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 <section key={`news-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
                   <div className="mb-16">
                     {block.subtitle && (
-                      <span 
+                      <span
                         className={`${newsSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${newsSubColor.className}`}
                         style={newsSubColor.style}
                       >
@@ -780,7 +780,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       </span>
                     )}
                     {!block.hideTitle && block.title && (
-                      <h2 
+                      <h2
                         className={`${newsTitleSize} font-light uppercase tracking-widest ${newsTitleColor.className}`}
                         style={newsTitleColor.style}
                       >
@@ -831,9 +831,9 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             {article.summary}
                           </p>
                         </div>
-                        
+
                         {article.linkUrl && article.linkUrl !== '#' ? (
-                          <a 
+                          <a
                             href={article.linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -843,7 +843,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />
                           </a>
                         ) : (
-                          <Link 
+                          <Link
                             href={`/company/news-and-press/${article.id}`}
                             className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                           >
@@ -879,8 +879,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   PRODUCT <span className="font-bold">CATEGORIES</span>
                 </h2>
               </div>
-              <Link 
-                href="/products" 
+              <Link
+                href="/products"
                 className="text-xs uppercase tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
               >
                 Browse Catalogues
@@ -888,7 +888,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              
+
               <div className="border border-gray-200 p-8 flex flex-col justify-between min-h-[380px] bg-white relative group shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="text-[#005288] font-mono text-3xl mb-6">01</div>
@@ -903,7 +903,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>TOTAL DESIGNS</span>
                     <span className="font-bold text-[#005288]">150+ Lamps</span>
                   </div>
-                  <Link 
+                  <Link
                     href="/products?category=Lamps"
                     className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
@@ -926,7 +926,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>TOTAL FIXTURES</span>
                     <span className="font-bold text-[#005288]">80+ Downlights</span>
                   </div>
-                  <Link 
+                  <Link
                     href="/products?category=Indoor%20Lighting"
                     className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
@@ -949,7 +949,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>PROTECTION RATING</span>
                     <span className="font-bold text-[#005288]">IP65 / IP66</span>
                   </div>
-                  <Link 
+                  <Link
                     href="/products?category=Outdoor%20Lighting"
                     className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
@@ -972,7 +972,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>DATABASE STATUS</span>
                     <span className="font-bold text-[#005288]">{productsCount || 24} Active Items</span>
                   </div>
-                  <Link 
+                  <Link
                     href="/products?category=Light%20Management"
                     className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
@@ -996,11 +996,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              
+
               <div className="flex flex-col gap-6 group">
                 <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 flex items-center justify-center">
-                  <Image 
-                    src="/hospitality_project_lobby.png" 
+                  <Image
+                    src="/hospitality_project_lobby.png"
                     alt="Hospitality Lounge Project Showcase"
                     fill
                     quality={95}
@@ -1024,8 +1024,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
               <div className="flex flex-col gap-6 group">
                 <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 flex items-center justify-center">
-                  <Image 
-                    src="/retail_project_showroom.png" 
+                  <Image
+                    src="/retail_project_showroom.png"
                     alt="Luxury Retail Showroom Showcase"
                     fill
                     quality={95}
@@ -1062,7 +1062,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              
+
               <div className="border border-gray-200 p-6 bg-white flex flex-col justify-between min-h-[300px] shadow-sm hover:shadow-md transition-shadow group">
                 <div>
                   <div className="flex gap-4 items-center text-[9px] font-mono text-gray-400 mb-4 pb-2 border-b border-gray-100 justify-between">
@@ -1076,8 +1076,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     Megaman announces the international deployment of our new Matter-compliant smart LED nodes and control relays, bringing seamless mesh reliability and dynamic CCT circadian tuning.
                   </p>
                 </div>
-                
-                <button 
+
+                <button
                   onClick={() => alert('Matter Smart release press release download initiated.')}
                   className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
@@ -1099,8 +1099,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     Aligning with international eco-efficiency goals, Megaman commits to transitioning all indoor structural downlights to pure recyclable copper-alloy heat sinks, cutting plastic waste.
                   </p>
                 </div>
-                
-                <button 
+
+                <button
                   onClick={() => alert('Eco Targets document downloaded.')}
                   className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
@@ -1122,8 +1122,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     Our popular, super-slim profile recessed spots (ideal for tight ceiling spaces) have successfully passed testing to receive a complete IP65 dust and moisture certification.
                   </p>
                 </div>
-                
-                <button 
+
+                <button
                   onClick={() => alert('SIENA IP65 Datasheet opened.')}
                   className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
