@@ -1930,7 +1930,7 @@ export default function FamilyDetailClient({
                       )}
 
                       {block.content && (
-                        <p className="text-sm text-gray-500 font-light leading-relaxed">
+                        <p className="text-sm text-gray-500 font-light leading-relaxed whitespace-pre-line">
                           {block.content}
                         </p>
                       )}

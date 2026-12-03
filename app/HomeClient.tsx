@@ -649,7 +649,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         )}
 
                         {block.content && (
-                          <p className="text-sm text-gray-500 font-light leading-relaxed">
+                          <p className="text-sm text-gray-500 font-light leading-relaxed whitespace-pre-line">
                             {block.content}
                           </p>
                         )}
