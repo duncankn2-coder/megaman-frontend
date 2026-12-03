@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useMemo } from 'react';
 import { getImageUrl as resolveMediaUrl } from '../../utils/media';
+import { getAwardFallbackLogo } from './awardFallbackLogos';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faArrowRight, 
@@ -208,7 +209,9 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredAwards.map((item) => {
               const styles = getCategoryStyles(item.category);
-              const logoUrl = getImageUrl(item.logo);
+              const cmsLogoUrl = getImageUrl(item.logo);
+              const fallbackLogoUrl = getAwardFallbackLogo(item);
+              const logoUrl = cmsLogoUrl || fallbackLogoUrl;
 
               return (
                 <div 
@@ -238,7 +241,15 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
                           alt={`${item.title} Logo`}
                           className="max-w-full max-h-full object-contain"
                           style={{ maxHeight: '72px' }}
-                          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            if (cmsLogoUrl && fallbackLogoUrl && img.dataset.fallbackApplied !== '1') {
+                              img.dataset.fallbackApplied = '1';
+                              img.src = fallbackLogoUrl;
+                              return;
+                            }
+                            img.style.display = 'none';
+                          }}
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center text-gray-300 gap-1">
