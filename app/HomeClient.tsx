@@ -419,8 +419,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             setActiveSlide(idx);
                           }}
                           className={`h-1 cursor-pointer transition-all duration-300 rounded-none focus:outline-none ${activeSlide === idx
-                              ? 'bg-[#005288] w-10'
-                              : 'bg-gray-300 w-6 hover:bg-gray-400'
+                            ? 'bg-[#005288] w-10'
+                            : 'bg-gray-300 w-6 hover:bg-gray-400'
                             }`}
                         />
                       ))}
