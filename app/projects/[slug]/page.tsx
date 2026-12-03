@@ -245,17 +245,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 <span className="font-bold text-gray-400">LOCATION</span>
                 <span className="text-gray-900">{project.location}</span>
               </div>
-              <div className="flex justify-between border-b border-gray-100 pb-2">
+              <div className="flex justify-between pb-1">
                 <span className="font-bold text-gray-400">APPLICATION</span>
                 <span className="text-gray-900">{getApplicationLabel(project.applicationType)}</span>
-              </div>
-              <div className="flex justify-between border-b border-gray-100 pb-2">
-                <span className="font-bold text-gray-400">COMPLIANCE</span>
-                <span className="text-gray-900">EN 12464-1 Standard</span>
-              </div>
-              <div className="flex justify-between pb-1">
-                <span className="font-bold text-gray-400">LIGHT ENGINE</span>
-                <span className="text-gray-900">CRI ≥ 90 / CRI ≥ 95</span>
               </div>
             </div>
           </div>
