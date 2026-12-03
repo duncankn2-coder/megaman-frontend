@@ -184,8 +184,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {/* Hero Banner Section */}
       <section className="relative bg-slate-900 text-white min-h-[460px] md:min-h-[520px] flex items-center overflow-hidden border-b border-gray-200">
         <div className="absolute inset-0 opacity-80 select-none">
-          <Image 
-            src={getImageUrl(project.bannerImage)} 
+          <Image
+            src={getImageUrl(project.bannerImage)}
             alt={`${project.title} Banner`}
             fill
             className="object-cover"
@@ -197,13 +197,13 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
         <div className="container mx-auto px-6 md:px-12 max-w-7xl relative z-10 py-16">
           <div className="max-w-3xl space-y-6">
-            <Link 
+            <Link
               href="/projects"
               className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-blue-400 hover:text-blue-300 transition-colors"
             >
               <FontAwesomeIcon icon={faArrowLeft} /> Back to Projects
             </Link>
-            
+
             <div className="space-y-3">
               <div className="flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-wider text-blue-400">
                 <FontAwesomeIcon icon={faBuilding} className="opacity-80" />
@@ -228,7 +228,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-16 md:mt-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <div className="lg:col-span-8 space-y-6">
-            <h2 className="text-[11px] font-bold font-mono uppercase tracking-[0.25em] text-[#005288]">
+            <h2 className="text-base md:text-lg font-bold font-mono uppercase tracking-[0.2em] text-[#005288]">
               PROJECT OVERVIEW & NARRATIVE
             </h2>
             <p className="text-gray-600 font-light text-base md:text-lg leading-relaxed whitespace-pre-line">
@@ -257,7 +257,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {/* Dynamic Content Image Rows Section */}
       {project.contentRows && project.contentRows.length > 0 && (
         <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-16 md:mt-24 space-y-8 md:space-y-12 relative z-10">
-          <h2 className="text-[11px] font-bold font-mono uppercase tracking-[0.25em] text-[#005288] border-b border-gray-200 pb-3">
+          <h2 className="text-base md:text-lg font-bold font-mono uppercase tracking-[0.2em] text-[#005288] border-b border-gray-200 pb-3">
             GALLERY & APPLICATION DETAIL SCENES
           </h2>
 
@@ -270,11 +270,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               if (layout === 'full') {
                 return (
                   <div key={idx} className="w-full relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-gray-50 border border-gray-200 shadow-sm">
-                    <Image 
-                      src={leftSrc} 
-                      alt={`${project.title} detailed scene full width ${idx}`} 
-                      fill 
-                      className="object-cover" 
+                    <Image
+                      src={leftSrc}
+                      alt={`${project.title} detailed scene full width ${idx}`}
+                      fill
+                      className="object-cover"
                     />
                   </div>
                 );
@@ -284,20 +284,20 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
                     <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
-                      <Image 
-                        src={leftSrc} 
-                        alt={`${project.title} detailed scene 1/3 layout ${idx}`} 
-                        fill 
-                        className="object-contain w-full h-full" 
+                      <Image
+                        src={leftSrc}
+                        alt={`${project.title} detailed scene 1/3 layout ${idx}`}
+                        fill
+                        className="object-contain w-full h-full"
                       />
                     </div>
                     <div className="md:col-span-8 relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
                       {rightSrc && (
-                        <Image 
-                          src={rightSrc} 
-                          alt={`${project.title} detailed scene 2/3 layout ${idx}`} 
-                          fill 
-                          className="object-contain w-full h-full" 
+                        <Image
+                          src={rightSrc}
+                          alt={`${project.title} detailed scene 2/3 layout ${idx}`}
+                          fill
+                          className="object-contain w-full h-full"
                         />
                       )}
                     </div>
@@ -309,20 +309,20 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
                     <div className="md:col-span-8 relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
-                      <Image 
-                        src={leftSrc} 
-                        alt={`${project.title} detailed scene 2/3 layout ${idx}`} 
-                        fill 
-                        className="object-contain w-full h-full" 
+                      <Image
+                        src={leftSrc}
+                        alt={`${project.title} detailed scene 2/3 layout ${idx}`}
+                        fill
+                        className="object-contain w-full h-full"
                       />
                     </div>
                     <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
                       {rightSrc && (
-                        <Image 
-                          src={rightSrc} 
-                          alt={`${project.title} detailed scene 1/3 layout ${idx}`} 
-                          fill 
-                          className="object-contain w-full h-full" 
+                        <Image
+                          src={rightSrc}
+                          alt={`${project.title} detailed scene 1/3 layout ${idx}`}
+                          fill
+                          className="object-contain w-full h-full"
                         />
                       )}
                     </div>
@@ -334,20 +334,20 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
-                      <Image 
-                        src={leftSrc} 
-                        alt={`${project.title} detailed scene left half ${idx}`} 
-                        fill 
-                        className="object-contain w-full h-full" 
+                      <Image
+                        src={leftSrc}
+                        alt={`${project.title} detailed scene left half ${idx}`}
+                        fill
+                        className="object-contain w-full h-full"
                       />
                     </div>
                     <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
                       {rightSrc && (
-                        <Image 
-                          src={rightSrc} 
-                          alt={`${project.title} detailed scene right half ${idx}`} 
-                          fill 
-                          className="object-contain w-full h-full" 
+                        <Image
+                          src={rightSrc}
+                          alt={`${project.title} detailed scene right half ${idx}`}
+                          fill
+                          className="object-contain w-full h-full"
                         />
                       )}
                     </div>
@@ -365,7 +365,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {Array.isArray(project.html5Modules) && project.html5Modules.length > 0 && (
         <div className="relative z-10 mt-8">
           {project.html5Modules.map((mod: any, idx: number) => (
-            <Html5Module key={mod?.id || `project-html5-${idx}`} block={mod} />
+            <Html5Module key={mod?.id || `project-html5-${idx}`} block={mod} largerText />
           ))}
         </div>
       )}

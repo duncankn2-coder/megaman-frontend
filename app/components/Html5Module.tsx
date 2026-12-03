@@ -11,7 +11,23 @@ import {
   resolveTitleSize,
 } from '../utils/typography';
 
-function buildIframeSrcDoc(rawHtml: string, frameId: string): string {
+const LARGER_TEXT_STYLE = `
+<style>
+  html, body { font-size: 16px; line-height: 1.7; }
+  .mm-eyebrow { font-size: 13px !important; }
+  .mm-title { font-size: 28px !important; }
+  .mm-lang-btn { font-size: 13px !important; padding: 9px 16px !important; }
+  .mm-section-label { font-size: 15px !important; }
+  .mm-pillar-num { font-size: 13px !important; }
+  .mm-pillar h3 { font-size: 18px !important; }
+  .mm-pillar p { font-size: 15px !important; line-height: 1.7 !important; }
+  .mm-badge { font-size: 12px !important; }
+  .mm-product h4 { font-size: 18px !important; }
+  .mm-product p { font-size: 15px !important; line-height: 1.65 !important; }
+  .mm-footer { font-size: 14px !important; }
+</style>`;
+
+function buildIframeSrcDoc(rawHtml: string, frameId: string, largerText = false): string {
   const heightReporter = `
 <script>
 (function() {
@@ -39,11 +55,22 @@ function buildIframeSrcDoc(rawHtml: string, frameId: string): string {
 </script>`;
 
   const trimmed = rawHtml.trim();
+  const extraStyle = largerText ? LARGER_TEXT_STYLE : '';
   if (/<!doctype|<html[\s>]/i.test(trimmed)) {
-    if (/<\/body>/i.test(trimmed)) {
-      return trimmed.replace(/<\/body>/i, `${heightReporter}</body>`);
+    let docHtml = trimmed;
+    if (extraStyle) {
+      if (/<\/head>/i.test(docHtml)) {
+        docHtml = docHtml.replace(/<\/head>/i, `${extraStyle}</head>`);
+      } else if (/<body[\s>]/i.test(docHtml)) {
+        docHtml = docHtml.replace(/<body([^>]*)>/i, `<body$1>${extraStyle}`);
+      } else {
+        docHtml = `${extraStyle}${docHtml}`;
+      }
     }
-    return `${trimmed}${heightReporter}`;
+    if (/<\/body>/i.test(docHtml)) {
+      return docHtml.replace(/<\/body>/i, `${heightReporter}</body>`);
+    }
+    return `${docHtml}${heightReporter}`;
   }
 
   return `<!DOCTYPE html>
@@ -53,9 +80,10 @@ function buildIframeSrcDoc(rawHtml: string, frameId: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; background: transparent; }
+    html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.65; color: #111827; background: transparent; }
     img, svg, video, canvas { max-width: 100%; height: auto; }
   </style>
+  ${extraStyle}
 </head>
 <body>
 ${trimmed}
@@ -67,9 +95,10 @@ ${heightReporter}
 export interface Html5ModuleProps {
   block: any;
   embedded?: boolean;
+  largerText?: boolean;
 }
 
-export default function Html5Module({ block, embedded = false }: Html5ModuleProps) {
+export default function Html5Module({ block, embedded = false, largerText = false }: Html5ModuleProps) {
   const frameId = useId();
   const minHeight = Math.max(120, Number(block?.minHeight) || 480);
   const [iframeHeight, setIframeHeight] = useState<number>(minHeight);
@@ -138,7 +167,7 @@ export default function Html5Module({ block, embedded = false }: Html5ModuleProp
       <div className={wrapperClass}>
         {renderMode === 'inline' ? (
           <div
-            className="w-full overflow-x-auto"
+            className={`w-full overflow-x-auto${largerText ? ' text-base md:text-lg leading-relaxed' : ''}`}
             dangerouslySetInnerHTML={{
               __html: DOMPurify.sanitize(htmlCode, {
                 ADD_TAGS: [
@@ -205,7 +234,7 @@ export default function Html5Module({ block, embedded = false }: Html5ModuleProp
           <div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm">
             <iframe
               title={block?.title || 'HTML5 Module'}
-              srcDoc={buildIframeSrcDoc(htmlCode, frameId)}
+              srcDoc={buildIframeSrcDoc(htmlCode, frameId, largerText)}
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               style={{ width: '100%', height: `${iframeHeight}px`, border: 0, display: 'block' }}
             />
