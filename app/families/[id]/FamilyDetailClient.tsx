@@ -460,7 +460,7 @@ const parseDescriptionSpecs = (desc: string): Record<string, string> => {
 const isPlaceholderMmCode = (raw?: string | null): boolean => {
   if (!raw) return true;
   const trimmed = String(raw).trim();
-  return !trimmed || /^tbd:/i.test(trimmed) || /^[-–—]+$/.test(trimmed);
+  return !trimmed || trimmed === '?' || /^tbd:/i.test(trimmed) || /^[-–—]+$/.test(trimmed);
 };
 
 const formatMmCode = (raw?: string | null): string => {
@@ -1098,10 +1098,15 @@ export default function FamilyDetailClient({
       if (manualProductIds.has(prodId) || seenProductIds.has(prodId)) return;
       seenProductIds.add(prodId);
 
+      const cleanAccMmCode = (val: any): string => {
+        const cleaned = cleanAccText(val);
+        return isPlaceholderMmCode(cleaned) ? '' : cleaned;
+      };
+
       const specs = (rawProd.specifications || {}) as Record<string, any>;
       const prodTitle = cleanAccText(rawProd.description) || cleanAccText(specs.description);
       const prodColour = cleanAccText(rawProd.colour) || cleanAccText(specs.fitting_colour);
-      const prodMmCode = cleanAccText(specs.Art_Nr);
+      const prodMmCode = cleanAccMmCode(specs.Art_Nr);
       const matchedSkus = skusByProductId.get(prodId) || [];
 
       if (matchedSkus.length > 0) {
@@ -1109,7 +1114,7 @@ export default function FamilyDetailClient({
           items.push({
             id: `acc-prod-${prodId}-${sku.id || sku.name}`,
             modelNumber: cleanAccText(sku.modelNumber) || cleanAccText(rawProd.name),
-            mmCode: cleanAccText(sku.name) || prodMmCode,
+            mmCode: cleanAccMmCode(sku.name) || prodMmCode,
             name: prodTitle || cleanAccText(sku.description),
             colour: cleanAccText(sku.colour) || prodColour,
             image: rawProd.images || null,
@@ -1131,11 +1136,16 @@ export default function FamilyDetailClient({
 
     // 2. Manual entries from `family.accessories` (+ Add Accessory)
     validManualItems.forEach((item, idx) => {
+      const cleanAccMmCode = (val: any): string => {
+        const cleaned = cleanAccText(val);
+        return isPlaceholderMmCode(cleaned) ? '' : cleaned;
+      };
+
       const linkedProd = typeof item.product === 'object' && item.product ? item.product : null;
       const linkedSpecs = (linkedProd?.specifications || {}) as Record<string, any>;
       const matchedSkus = linkedProd?.id ? skusByProductId.get(String(linkedProd.id)) || [] : [];
       const skuMmCodes = Array.from(
-        new Set(matchedSkus.map(s => cleanAccText(s.name)).filter(Boolean))
+        new Set(matchedSkus.map(s => cleanAccMmCode(s.name)).filter(Boolean))
       ).join(' / ');
       const skuColour = matchedSkus.map(s => cleanAccText(s.colour)).find(Boolean) || '';
 
@@ -1143,7 +1153,7 @@ export default function FamilyDetailClient({
         ...item,
         id: item.id || `acc-manual-${idx}`,
         modelNumber: cleanAccText(item.modelNumber) || cleanAccText(item.modelNo) || cleanAccText(linkedProd?.name),
-        mmCode: cleanAccText(item.mmCode) || skuMmCodes || cleanAccText(linkedSpecs.Art_Nr),
+        mmCode: cleanAccMmCode(item.mmCode) || skuMmCodes || cleanAccMmCode(linkedSpecs.Art_Nr),
         name: cleanAccText(item.name) || cleanAccText(item.title) || cleanAccText(linkedProd?.description) || cleanAccText(linkedSpecs.description),
         description: cleanAccText(item.description),
         colour: cleanAccText(item.colour) || cleanAccText(item.color) || cleanAccText(linkedProd?.colour) || skuColour || cleanAccText(linkedSpecs.fitting_colour),
@@ -1164,8 +1174,7 @@ export default function FamilyDetailClient({
       const mm = (acc.mmCode || '').toLowerCase();
       const nm = (acc.name || acc.title || '').toLowerCase();
       const desc = (acc.description || '').toLowerCase();
-      const col = (acc.colour || acc.color || '').toLowerCase();
-      return mNo.includes(q) || mm.includes(q) || nm.includes(q) || desc.includes(q) || col.includes(q);
+      return mNo.includes(q) || mm.includes(q) || nm.includes(q) || desc.includes(q);
     });
   }, [accessoriesList, accessorySearchQuery]);
 
@@ -2719,17 +2728,15 @@ export default function FamilyDetailClient({
                       <th className="py-3 px-4 min-w-[140px]">Model No.</th>
                       <th className="py-3 px-4 min-w-[120px]">MM Code</th>
                       <th className="py-3 px-6 min-w-[240px]">Description</th>
-                      <th className="py-3 px-4 min-w-[100px]">Colour</th>
                       <th className="py-3 px-4 w-28 text-center">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 bg-white">
                     {filteredAccessoriesList.map((acc, index) => {
-                      const modelNo = acc.modelNumber || acc.modelNo || (typeof acc.product === 'object' ? acc.product?.name : '') || '?';
-                      const mmCode = acc.mmCode || '?';
-                      const title = acc.name || acc.title || (typeof acc.product === 'object' ? acc.product?.description : '') || '?';
+                      const modelNo = acc.modelNumber || acc.modelNo || (typeof acc.product === 'object' ? acc.product?.name : '') || '-';
+                      const mmCode = !isPlaceholderMmCode(acc.mmCode) ? String(acc.mmCode).trim() : '-';
+                      const title = acc.name || acc.title || (typeof acc.product === 'object' ? acc.product?.description : '') || '-';
                       const description = acc.description || '';
-                      const colour = acc.colour || acc.color || (typeof acc.product === 'object' ? acc.product?.colour : '') || '?';
 
                       const rawImage = acc.image || (typeof acc.product === 'object' ? acc.product?.images : null);
                       const imgUrl = rawImage ? getImageUrl(rawImage) : '';
@@ -2747,7 +2754,7 @@ export default function FamilyDetailClient({
                             {hasValidImg ? (
                               <button
                                 type="button"
-                                onClick={() => setPreviewAccessoryImage({ url: imgUrl, title: `${modelNo} ${title !== '?' ? `- ${title}` : ''}` })}
+                                onClick={() => setPreviewAccessoryImage({ url: imgUrl, title: `${modelNo} ${title !== '-' ? `- ${title}` : ''}` })}
                                 className="relative w-12 h-12 mx-auto bg-gray-50 border border-gray-200 rounded p-1 overflow-hidden group-hover:border-[#005288]/40 transition-all hover:scale-105 cursor-zoom-in block"
                                 title="Click to view full image"
                               >
@@ -2773,12 +2780,12 @@ export default function FamilyDetailClient({
 
                           {/* MM Code */}
                           <td className="py-3 px-4 font-mono text-gray-700 align-middle whitespace-nowrap">
-                            {mmCode !== '?' ? (
+                            {mmCode !== '-' ? (
                               <span className="px-2 py-0.5 bg-gray-100 text-gray-800 rounded text-[11px] font-mono border border-gray-200/60">
                                 {mmCode}
                               </span>
                             ) : (
-                              <span className="text-gray-400">?</span>
+                              <span className="text-gray-400">-</span>
                             )}
                           </td>
 
@@ -2792,23 +2799,12 @@ export default function FamilyDetailClient({
                             )}
                           </td>
 
-                          {/* Colour */}
-                          <td className="py-3 px-4 font-sans text-gray-700 align-middle whitespace-nowrap">
-                            {colour !== '?' ? (
-                              <span className="inline-block px-2 py-0.5 bg-slate-50 border border-slate-200 rounded text-[11px] text-slate-700">
-                                {colour}
-                              </span>
-                            ) : (
-                              <span className="text-gray-400">?</span>
-                            )}
-                          </td>
-
                           {/* Actions */}
                           <td className="py-3 px-4 text-center align-middle whitespace-nowrap">
                             {linkedProduct ? (
                               <button
                                 type="button"
-                                onClick={() => handleOpenProduct(mmCode !== '?' ? ({ ...linkedProduct, mmCode } as any) : linkedProduct)}
+                                onClick={() => handleOpenProduct(mmCode !== '-' ? ({ ...linkedProduct, mmCode } as any) : linkedProduct)}
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#005288] hover:bg-[#003e66] text-white text-[11px] font-sans font-medium rounded transition-all shadow-xs"
                               >
                                 <span>Details</span>
@@ -2817,14 +2813,14 @@ export default function FamilyDetailClient({
                             ) : hasValidImg ? (
                               <button
                                 type="button"
-                                onClick={() => setPreviewAccessoryImage({ url: imgUrl, title: `${modelNo} ${title !== '?' ? `- ${title}` : ''}` })}
+                                onClick={() => setPreviewAccessoryImage({ url: imgUrl, title: `${modelNo} ${title !== '-' ? `- ${title}` : ''}` })}
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white hover:bg-gray-50 text-gray-700 text-[11px] font-sans border border-gray-300 rounded transition-all"
                               >
                                 <FontAwesomeIcon icon={faSearch} className="text-[10px] text-gray-500" />
                                 <span>Preview</span>
                               </button>
                             ) : (
-                              <span className="text-gray-400 text-xs">?</span>
+                              <span className="text-gray-400 text-xs">-</span>
                             )}
                           </td>
                         </tr>
