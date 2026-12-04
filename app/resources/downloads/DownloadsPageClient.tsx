@@ -12,7 +12,7 @@ export interface CatalogItem {
   id: string;
   title: string;
   description?: string;
-  category: 'general' | 'lamps' | 'indoor' | 'outdoor' | 'technical' | string;
+  category: 'general' | 'lamps' | 'luminaires' | 'indoor' | 'outdoor' | 'technical' | string;
   catalogFile: {
     url: string;
     filename?: string;
@@ -33,6 +33,7 @@ const CATEGORY_MAP: Record<string, string> = {
   All: 'All Resources',
   general: 'General / Corporate',
   lamps: 'Lamps Catalogues',
+  luminaires: 'Luminaires',
   indoor: 'Indoor Lighting',
   outdoor: 'Outdoor Lighting',
   technical: 'Technical Guides',
