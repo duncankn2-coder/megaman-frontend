@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { renderWithSup } from '../../utils/text';
+import { getSiteContext } from '../../utils/siteContext';
 import Html5Module from '../../components/Html5Module';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faMapMarkerAlt, faBuilding, faSlidersH, faLightbulb, faCube, faServer } from '@fortawesome/free-solid-svg-icons';
@@ -148,11 +149,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const [project, siteContext] = await Promise.all([
+    getProject(slug),
+    getSiteContext(),
+  ]);
 
   if (!project) {
     notFound();
   }
+
+  const defaultLang: 'en' | 'zh' = siteContext === 'hk' ? 'zh' : 'en';
 
   // Helper to safely get the image URL from dynamic CMS structure
   const getImageUrl = (image: Media | string | undefined): string => {
@@ -365,7 +371,12 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {Array.isArray(project.html5Modules) && project.html5Modules.length > 0 && (
         <div className="relative z-10 mt-8">
           {project.html5Modules.map((mod: any, idx: number) => (
-            <Html5Module key={mod?.id || `project-html5-${idx}`} block={mod} largerText />
+            <Html5Module
+              key={mod?.id || `project-html5-${idx}`}
+              block={mod}
+              largerText
+              defaultLang={defaultLang}
+            />
           ))}
         </div>
       )}

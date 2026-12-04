@@ -27,11 +27,29 @@ const LARGER_TEXT_STYLE = `
   .mm-footer { font-size: 14px !important; }
 </style>`;
 
-function buildIframeSrcDoc(rawHtml: string, frameId: string, largerText = false): string {
+function buildIframeSrcDoc(
+  rawHtml: string,
+  frameId: string,
+  largerText = false,
+  defaultLang: 'en' | 'zh' = 'en',
+): string {
   const heightReporter = `
 <script>
 (function() {
   var frameId = ${JSON.stringify(frameId)};
+  var defaultLang = ${JSON.stringify(defaultLang)};
+  function applyDefaultLang() {
+    if (defaultLang === 'zh') {
+      var zhBtn = document.querySelector('[data-set-lang="zh"]');
+      if (zhBtn && document.body) {
+        document.body.classList.add('lang-zh');
+        document.querySelectorAll('[data-set-lang]').forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lang') === 'zh');
+        });
+      }
+    }
+  }
+  applyDefaultLang();
   function postHeight() {
     var body = document.body;
     var docEl = document.documentElement;
@@ -44,7 +62,8 @@ function buildIframeSrcDoc(rawHtml: string, frameId: string, largerText = false)
       window.parent.postMessage({ type: 'MEGAMAN_HTML5_HEIGHT', frameId: frameId, height: h }, '*');
     }
   }
-  window.addEventListener('load', postHeight);
+  window.addEventListener('DOMContentLoaded', function() { applyDefaultLang(); postHeight(); });
+  window.addEventListener('load', function() { applyDefaultLang(); postHeight(); });
   window.addEventListener('resize', postHeight);
   if (typeof ResizeObserver !== 'undefined' && document.body) {
     new ResizeObserver(postHeight).observe(document.body);
@@ -96,15 +115,31 @@ export interface Html5ModuleProps {
   block: any;
   embedded?: boolean;
   largerText?: boolean;
+  defaultLang?: 'en' | 'zh';
 }
 
-export default function Html5Module({ block, embedded = false, largerText = false }: Html5ModuleProps) {
+export default function Html5Module({
+  block,
+  embedded = false,
+  largerText = false,
+  defaultLang,
+}: Html5ModuleProps) {
   const frameId = useId();
   const minHeight = Math.max(120, Number(block?.minHeight) || 480);
   const [iframeHeight, setIframeHeight] = useState<number>(minHeight);
+  const [effectiveDefaultLang, setEffectiveDefaultLang] = useState<'en' | 'zh'>(defaultLang || 'en');
   const renderMode = block?.renderMode === 'inline' ? 'inline' : 'iframe';
   const fullWidth = Boolean(block?.fullWidth);
   const htmlCode = typeof block?.htmlCode === 'string' ? block.htmlCode : '';
+
+  useEffect(() => {
+    if (defaultLang) {
+      setEffectiveDefaultLang(defaultLang);
+      return;
+    }
+    const host = window.location.hostname.toLowerCase();
+    setEffectiveDefaultLang(host === 'hk.megaman.cc' || host.startsWith('hk.') ? 'zh' : 'en');
+  }, [defaultLang]);
 
   useEffect(() => {
     setIframeHeight(minHeight);
@@ -234,7 +269,7 @@ export default function Html5Module({ block, embedded = false, largerText = fals
           <div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm">
             <iframe
               title={block?.title || 'HTML5 Module'}
-              srcDoc={buildIframeSrcDoc(htmlCode, frameId, largerText)}
+              srcDoc={buildIframeSrcDoc(htmlCode, frameId, largerText, effectiveDefaultLang)}
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               style={{ width: '100%', height: `${iframeHeight}px`, border: 0, display: 'block' }}
             />
