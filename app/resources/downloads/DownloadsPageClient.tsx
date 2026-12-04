@@ -89,7 +89,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
       alert('The selected catalog is currently unavailable for download. Please contact support.');
       return;
     }
-    
+
     // Attempt elegant direct blob download to enforce file saving
     try {
       const response = await fetch(fileUrl);
@@ -162,11 +162,10 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 text-xs uppercase tracking-wider font-bold transition-all duration-300 ${
-                  activeCategory === cat
+                className={`px-4 py-2 text-xs uppercase tracking-wider font-bold transition-all duration-300 ${activeCategory === cat
                     ? 'bg-[#005288] text-white'
                     : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
-                }`}
+                  }`}
               >
                 {CATEGORY_MAP[cat] || cat}
               </button>
