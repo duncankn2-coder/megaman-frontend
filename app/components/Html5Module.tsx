@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import DOMPurify from 'isomorphic-dompurify';
 import { renderWithSup } from '../utils/text';
+import { resolveHtml5Assets } from '../utils/html5Assets';
 import {
   resolveSubtitleColor,
   resolveSubtitleSize,
@@ -131,6 +132,10 @@ export default function Html5Module({
   const renderMode = block?.renderMode === 'inline' ? 'inline' : 'iframe';
   const fullWidth = Boolean(block?.fullWidth);
   const htmlCode = typeof block?.htmlCode === 'string' ? block.htmlCode : '';
+  const resolvedHtml = useMemo(
+    () => resolveHtml5Assets(htmlCode, block?.assets),
+    [htmlCode, block?.assets],
+  );
 
   useEffect(() => {
     if (defaultLang) {
@@ -204,7 +209,7 @@ export default function Html5Module({
           <div
             className={`w-full overflow-x-auto${largerText ? ' text-base md:text-lg leading-relaxed' : ''}`}
             dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(htmlCode, {
+              __html: DOMPurify.sanitize(resolvedHtml, {
                 ADD_TAGS: [
                   'style',
                   'video',
@@ -269,7 +274,7 @@ export default function Html5Module({
           <div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm">
             <iframe
               title={block?.title || 'HTML5 Module'}
-              srcDoc={buildIframeSrcDoc(htmlCode, frameId, largerText, effectiveDefaultLang)}
+              srcDoc={buildIframeSrcDoc(resolvedHtml, frameId, largerText, effectiveDefaultLang)}
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               style={{ width: '100%', height: `${iframeHeight}px`, border: 0, display: 'block' }}
             />
