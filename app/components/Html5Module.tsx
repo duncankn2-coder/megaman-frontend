@@ -2,9 +2,9 @@
 "use client";
 
 import React, { useEffect, useId, useMemo, useState } from 'react';
-import DOMPurify from 'isomorphic-dompurify';
 import { renderWithSup } from '../utils/text';
 import { resolveHtml5Assets } from '../utils/html5Assets';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import {
   resolveSubtitleColor,
   resolveSubtitleSize,
@@ -63,7 +63,13 @@ function buildIframeSrcDoc(
       window.parent.postMessage({ type: 'MEGAMAN_HTML5_HEIGHT', frameId: frameId, height: h }, '*');
     }
   }
-  window.addEventListener('DOMContentLoaded', function() { applyDefaultLang(); postHeight(); });
+  window.addEventListener('DOMContentLoaded', function() {
+    applyDefaultLang();
+    document.querySelectorAll('img').forEach(function(img) {
+      if (!img.complete) img.addEventListener('load', postHeight);
+    });
+    postHeight();
+  });
   window.addEventListener('load', function() { applyDefaultLang(); postHeight(); });
   window.addEventListener('resize', postHeight);
   if (typeof ResizeObserver !== 'undefined' && document.body) {
@@ -209,65 +215,7 @@ export default function Html5Module({
           <div
             className={`w-full overflow-x-auto${largerText ? ' text-base md:text-lg leading-relaxed' : ''}`}
             dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(resolvedHtml, {
-                ADD_TAGS: [
-                  'style',
-                  'video',
-                  'source',
-                  'iframe',
-                  'svg',
-                  'path',
-                  'circle',
-                  'rect',
-                  'line',
-                  'polyline',
-                  'polygon',
-                  'g',
-                  'defs',
-                  'linearGradient',
-                  'stop',
-                  'text',
-                  'tspan',
-                  'canvas',
-                  'figure',
-                  'figcaption',
-                  'section',
-                  'article',
-                  'details',
-                  'summary',
-                ],
-                ADD_ATTR: [
-                  'controls',
-                  'autoplay',
-                  'muted',
-                  'loop',
-                  'playsinline',
-                  'poster',
-                  'allowfullscreen',
-                  'frameborder',
-                  'target',
-                  'viewBox',
-                  'xmlns',
-                  'fill',
-                  'stroke',
-                  'stroke-width',
-                  'd',
-                  'cx',
-                  'cy',
-                  'r',
-                  'x',
-                  'y',
-                  'x1',
-                  'y1',
-                  'x2',
-                  'y2',
-                  'width',
-                  'height',
-                  'class',
-                  'style',
-                ],
-                FORCE_BODY: true,
-              }),
+              __html: sanitizeHtml(resolvedHtml, { allowStyles: true }),
             }}
           />
         ) : (
