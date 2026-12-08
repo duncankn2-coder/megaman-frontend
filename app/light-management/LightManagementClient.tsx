@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 "use client";
 
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -53,6 +53,34 @@ export interface LightManagementSiteContent {
   compatibleFamilies?: any[] | null;
   compatibleProducts?: any[] | null;
   viewAllProductsUrl?: string | null;
+  subNavItems?: Array<{
+    id?: string;
+    label: string;
+    anchorId: string;
+    align?: 'left' | 'right' | null;
+  }> | null;
+}
+
+function isOptOutBlock(block: any): boolean {
+  const anchor = String(block?.anchorId || '').trim().toLowerCase();
+  const title = String(block?.title || '');
+  const html = String(block?.htmlCode || '');
+  return anchor === 'opt-out' || /opt[\s-]*out/i.test(title) || /opt[\s-]*out/i.test(html);
+}
+
+function slugifyAnchor(text: string, fallback: string): string {
+  const cleaned = String(text || '')
+    .trim()
+    .replace(/^#+/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || fallback;
+}
+
+function getLayoutBlockAnchorId(block: any, idx: number): string {
+  if (isOptOutBlock(block)) return 'opt-out';
+  return slugifyAnchor(block?.anchorId || block?.title || '', `section-${idx + 1}`);
 }
 
 export interface SystemDefaults {
@@ -292,6 +320,80 @@ export default function LightManagementClient({
   const viewAllProductsUrl =
     siteContent?.viewAllProductsUrl?.trim() || defaults.viewAllProductsUrl;
 
+  const subNavRef = useRef<HTMLElement | null>(null);
+  const [activeAnchor, setActiveAnchor] = useState<string>('');
+
+  const { leftNavItems, rightNavItems } = useMemo(() => {
+    const left: Array<{ label: string; anchorId: string }> = [];
+    const right: Array<{ label: string; anchorId: string }> = [];
+    const seen = new Set<string>();
+
+    const customItems = Array.isArray(siteContent?.subNavItems)
+      ? siteContent.subNavItems.filter((item) => item?.label?.trim() && item?.anchorId?.trim())
+      : [];
+
+    if (customItems.length > 0) {
+      customItems.forEach((item, idx) => {
+        const anchorId = slugifyAnchor(item.anchorId, `section-${idx + 1}`);
+        if (seen.has(anchorId)) return;
+        seen.add(anchorId);
+        const entry = { label: item.label.trim(), anchorId };
+        if (item.align === 'right') {
+          right.push(entry);
+        } else {
+          left.push(entry);
+        }
+      });
+      return { leftNavItems: left, rightNavItems: right };
+    }
+
+    if (highlights.length > 0) {
+      seen.add('features');
+      left.push({ label: 'Features', anchorId: 'features' });
+    }
+
+    layoutBlocks.forEach((block, idx) => {
+      if (isOptOutBlock(block)) {
+        if (!seen.has('opt-out')) {
+          seen.add('opt-out');
+          right.push({ label: 'Opt-out', anchorId: 'opt-out' });
+        }
+      } else if (block?.title && typeof block.title === 'string' && block.title.trim()) {
+        const anchorId = getLayoutBlockAnchorId(block, idx);
+        if (!seen.has(anchorId)) {
+          seen.add(anchorId);
+          left.push({ label: block.title.trim(), anchorId });
+        }
+      }
+    });
+
+    if (downloads.length > 0 && !seen.has('downloads')) {
+      seen.add('downloads');
+      left.push({ label: 'Downloads', anchorId: 'downloads' });
+    }
+
+    if ((compatibleFamilies.length > 0 || compatibleProducts.length > 0) && !seen.has('compatible-products')) {
+      seen.add('compatible-products');
+      left.push({ label: 'Products', anchorId: 'compatible-products' });
+    }
+
+    return { leftNavItems: left, rightNavItems: right };
+  }, [siteContent?.subNavItems, highlights.length, layoutBlocks, downloads.length, compatibleFamilies.length, compatibleProducts.length]);
+
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, anchorId: string) => {
+    e.preventDefault();
+    setActiveAnchor(anchorId);
+    const el = document.getElementById(anchorId);
+    if (el) {
+      const navHeight = subNavRef.current?.offsetHeight || 56;
+      const top = el.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', `#${anchorId}`);
+    }
+  };
+
   return (
     <div className="bg-[#fcfcfc] text-gray-800 min-h-screen flex flex-col font-sans selection:bg-[#005288] selection:text-white">
       {/* HERO & SYSTEM INTRODUCTION */}
@@ -397,9 +499,61 @@ export default function LightManagementClient({
         </section>
       )}
 
+      {/* HORIZONTAL SECTION MENU BAR BELOW BANNER */}
+      {(leftNavItems.length > 0 || rightNavItems.length > 0) && (
+        <nav
+          ref={subNavRef}
+          aria-label="Section navigation"
+          className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-xs"
+        >
+          <div className="container mx-auto px-6 md:px-12 max-w-7xl flex items-center justify-between gap-4 min-h-[52px]">
+            <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+              {leftNavItems.map((item) => {
+                const isActive = activeAnchor === item.anchorId;
+                return (
+                  <a
+                    key={item.anchorId}
+                    href={`#${item.anchorId}`}
+                    onClick={(e) => handleAnchorClick(e, item.anchorId)}
+                    className={`px-3 py-2 text-xs font-semibold uppercase tracking-widest whitespace-nowrap border-b-2 transition-colors ${
+                      isActive
+                        ? 'text-[#005288] border-[#005288]'
+                        : 'text-gray-600 border-transparent hover:text-[#005288] hover:border-[#005288]/50'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+            {rightNavItems.length > 0 && (
+              <div className="flex items-center gap-2 shrink-0 ml-auto">
+                {rightNavItems.map((item) => {
+                  const isActive = activeAnchor === item.anchorId;
+                  return (
+                    <a
+                      key={item.anchorId}
+                      href={`#${item.anchorId}`}
+                      onClick={(e) => handleAnchorClick(e, item.anchorId)}
+                      className={`px-3.5 py-2 text-xs font-bold uppercase tracking-widest whitespace-nowrap border transition-colors ${
+                        isActive
+                          ? 'bg-[#005288] text-white border-[#005288]'
+                          : 'text-[#005288] border-[#005288]/30 bg-blue-50/40 hover:bg-[#005288] hover:text-white hover:border-[#005288]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </nav>
+      )}
+
       {/* KEY FEATURES / HIGHLIGHTS GRID */}
       {highlights.length > 0 && (
-        <section className="py-14 md:py-16 border-b border-gray-200 bg-white">
+        <section id="features" className="py-14 md:py-16 border-b border-gray-200 bg-white scroll-mt-20">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
               System Capabilities
@@ -447,8 +601,10 @@ export default function LightManagementClient({
       <main className="flex-1">
         {layoutBlocks.map((block: any, idx: number) => {
           const blockKey = block?.id || `${block?.blockType}-${idx}`;
+          const anchorId = getLayoutBlockAnchorId(block, idx);
 
-          switch (block?.blockType) {
+          const blockContent = (() => {
+            switch (block?.blockType) {
             case 'html5Embed':
               return <Html5Module key={blockKey} block={block} />;
 
@@ -739,14 +895,23 @@ export default function LightManagementClient({
               );
             }
 
-            default:
-              return null;
-          }
+              default:
+                return null;
+            }
+          })();
+
+          if (!blockContent) return null;
+
+          return (
+            <div key={blockKey} id={anchorId} className="scroll-mt-20">
+              {blockContent}
+            </div>
+          );
         })}
 
         {/* DOWNLOADS & BROCHURES */}
         {downloads.length > 0 && (
-          <section className="py-12 md:py-16 bg-white border-t border-gray-200">
+          <section id="downloads" className="py-12 md:py-16 bg-white border-t border-gray-200 scroll-mt-20">
             <div className="container mx-auto px-6 md:px-12 max-w-7xl">
               <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
                 Technical Documentation
@@ -784,7 +949,7 @@ export default function LightManagementClient({
         )}
 
         {/* COMPATIBLE PRODUCT FAMILIES & PRODUCTS */}
-        <section id="compatible-products" className="py-16 md:py-20 bg-gray-50 border-t border-gray-200">
+        <section id="compatible-products" className="py-16 md:py-20 bg-gray-50 border-t border-gray-200 scroll-mt-20">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-gray-200">
               <div>
