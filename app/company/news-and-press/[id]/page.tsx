@@ -1,7 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any, @next/next/no-img-element */
 import { cache } from 'react';
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '../../../components/Footer';
@@ -138,6 +137,28 @@ function LexicalRenderer({ content }: { content: any }) {
             {children}
           </blockquote>
         );
+      case 'upload': {
+        const val = node.value;
+        if (!val || typeof val !== 'object' || !val.url) return null;
+        const payloadUrl = (process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000').replace(/\/+$/, '');
+        const src =
+          val.url.startsWith('http://') || val.url.startsWith('https://')
+            ? val.url
+            : `${payloadUrl}${val.url.startsWith('/') ? '' : '/'}${val.url}`;
+        const caption = node.fields?.caption || val.description;
+        return (
+          <figure key={index} className="my-6 border border-gray-200 bg-white overflow-hidden rounded-sm shadow-xs">
+            <img src={src} alt={val.alt || 'Article image'} className="w-full h-auto block" />
+            {caption && (
+              <figcaption className="px-4 py-2 text-xs text-gray-500 border-t border-gray-100 bg-gray-50">
+                {caption}
+              </figcaption>
+            )}
+          </figure>
+        );
+      }
+      case 'linebreak':
+        return <br key={index} />;
       default:
         return <span key={index}>{children}</span>;
     }
@@ -243,13 +264,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           <div className="lg:col-span-8 space-y-8">
             {/* Feature Image */}
             {imageUrl && (
-              <div className="relative w-full aspect-[16/9] overflow-hidden border border-gray-200 shadow-sm rounded-sm">
-                <Image
+              <div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm rounded-sm">
+                <img
                   src={imageUrl}
                   alt={typeof article.image === 'object' ? article.image.alt || article.title : article.title}
-                  fill
-                  className="object-cover"
-                  priority
+                  className="w-full h-auto block"
                 />
               </div>
             )}
