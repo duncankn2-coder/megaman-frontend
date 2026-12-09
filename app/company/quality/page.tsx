@@ -173,33 +173,33 @@ export default function QualityPage() {
           <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
-                src="/images/quality_photo_1.png"
+                src="/images/quality_photo_1.jpg"
                 alt="Megaman Quality Control Laboratory"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500"
+                className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           </div>
           <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
-                src="/images/quality_photo_2.png"
+                src="/images/quality_photo_2.jpg"
                 alt="Luminaires Rigorous Quality Testing"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500"
+                className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           </div>
           <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
-                src="/images/quality_photo_3.png"
+                src="/images/quality_photo_3.jpg"
                 alt="International Standard Quality Inspection"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-contain w-full h-full group-hover:scale-105 transition-transform duration-500"
+                className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           </div>
