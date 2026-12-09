@@ -154,13 +154,12 @@ export default function AboutMegamanPage() {
               <div className="relative aspect-square w-full max-w-[420px] mx-auto border border-gray-200 bg-white p-4 shadow-sm">
                 <div className="relative w-full h-full overflow-hidden">
                   <Image 
-                    src="/life_in_light.jpg" 
+                    src="/life_in_light.png" 
                     alt="Life in Light Philosophy"
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover"
+                    className="object-contain"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                 </div>
                 {/* Visual corners crosshairs */}
                 <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#005288] -translate-x-1 -translate-y-1"></div>
