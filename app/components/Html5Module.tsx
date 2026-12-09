@@ -28,6 +28,11 @@ const LARGER_TEXT_STYLE = `
   .mm-footer { font-size: 14px !important; }
 </style>`;
 
+const HEIGHT_FIT_STYLE = `
+<style>
+  html, body { height: auto !important; min-height: 0 !important; overflow-y: hidden; }
+</style>`;
+
 function buildIframeSrcDoc(
   rawHtml: string,
   frameId: string,
@@ -39,6 +44,8 @@ function buildIframeSrcDoc(
 (function() {
   var frameId = ${JSON.stringify(frameId)};
   var defaultLang = ${JSON.stringify(defaultLang)};
+  var lastPostedHeight = 0;
+  var lastWidth = window.innerWidth;
   function applyDefaultLang() {
     if (defaultLang === 'zh') {
       var zhBtn = document.querySelector('[data-set-lang="zh"]');
@@ -51,15 +58,31 @@ function buildIframeSrcDoc(
     }
   }
   applyDefaultLang();
-  function postHeight() {
+  function measureContentHeight() {
     var body = document.body;
-    var docEl = document.documentElement;
-    var h = Math.max(
-      body ? body.scrollHeight : 0,
-      docEl ? docEl.scrollHeight : 0,
-      body ? body.offsetHeight : 0
-    );
-    if (h > 0 && window.parent) {
+    if (!body) return 0;
+    var bodyStyle = window.getComputedStyle(body);
+    var padBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+    var maxBottom = 0;
+    var children = body.children;
+    for (var i = 0; i < children.length; i++) {
+      var el = children[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      var style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.position === 'fixed') continue;
+      var marginBottom = parseFloat(style.marginBottom) || 0;
+      var bottom = el.getBoundingClientRect().bottom + (window.scrollY || 0) + marginBottom + padBottom;
+      if (bottom > maxBottom) maxBottom = bottom;
+    }
+    if (maxBottom <= 0) {
+      maxBottom = body.getBoundingClientRect().height;
+    }
+    return Math.ceil(maxBottom);
+  }
+  function postHeight() {
+    var h = measureContentHeight();
+    if (h > 0 && Math.abs(h - lastPostedHeight) >= 2 && window.parent) {
+      lastPostedHeight = h;
       window.parent.postMessage({ type: 'MEGAMAN_HTML5_HEIGHT', frameId: frameId, height: h }, '*');
     }
   }
@@ -71,7 +94,12 @@ function buildIframeSrcDoc(
     postHeight();
   });
   window.addEventListener('load', function() { applyDefaultLang(); postHeight(); });
-  window.addEventListener('resize', postHeight);
+  window.addEventListener('resize', function() {
+    if (window.innerWidth !== lastWidth) {
+      lastWidth = window.innerWidth;
+      postHeight();
+    }
+  });
   if (typeof ResizeObserver !== 'undefined' && document.body) {
     new ResizeObserver(postHeight).observe(document.body);
   }
@@ -81,17 +109,15 @@ function buildIframeSrcDoc(
 </script>`;
 
   const trimmed = rawHtml.trim();
-  const extraStyle = largerText ? LARGER_TEXT_STYLE : '';
+  const extraStyle = `${HEIGHT_FIT_STYLE}${largerText ? LARGER_TEXT_STYLE : ''}`;
   if (/<!doctype|<html[\s>]/i.test(trimmed)) {
     let docHtml = trimmed;
-    if (extraStyle) {
-      if (/<\/head>/i.test(docHtml)) {
-        docHtml = docHtml.replace(/<\/head>/i, `${extraStyle}</head>`);
-      } else if (/<body[\s>]/i.test(docHtml)) {
-        docHtml = docHtml.replace(/<body([^>]*)>/i, `<body$1>${extraStyle}`);
-      } else {
-        docHtml = `${extraStyle}${docHtml}`;
-      }
+    if (/<\/head>/i.test(docHtml)) {
+      docHtml = docHtml.replace(/<\/head>/i, `${extraStyle}</head>`);
+    } else if (/<body[\s>]/i.test(docHtml)) {
+      docHtml = docHtml.replace(/<body([^>]*)>/i, `<body$1>${extraStyle}`);
+    } else {
+      docHtml = `${extraStyle}${docHtml}`;
     }
     if (/<\/body>/i.test(docHtml)) {
       return docHtml.replace(/<\/body>/i, `${heightReporter}</body>`);
@@ -168,7 +194,8 @@ export default function Html5Module({
         typeof data.height === 'number' &&
         data.height > 0
       ) {
-        setIframeHeight(Math.max(minHeight, Math.ceil(data.height) + 8));
+        const next = Math.max(minHeight, Math.ceil(data.height) + 2);
+        setIframeHeight((prev) => (Math.abs(next - prev) >= 2 ? next : prev));
       }
     };
     window.addEventListener('message', handleMessage);
