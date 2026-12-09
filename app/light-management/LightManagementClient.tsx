@@ -1087,6 +1087,27 @@ export default function LightManagementClient({
         </section>
       </main>
 
+      {defaults.slug === 'infinite-iot-lighting' && (
+        <section className="bg-white border-t border-gray-200 py-5 px-6 md:px-12">
+          <div className="container mx-auto max-w-7xl text-xs md:text-sm text-gray-600 font-sans">
+            <span className="font-semibold text-gray-800">Smart Systems:</span>{' '}
+            <Link
+              href="/products/smart-lighting/privacy-policy"
+              className="text-[#005288] hover:underline font-medium"
+            >
+              Privacy Policy
+            </Link>{' '}
+            and{' '}
+            <Link
+              href="/products/smart-lighting/terms-of-use"
+              className="text-[#005288] hover:underline font-medium"
+            >
+              Terms of Use
+            </Link>
+          </div>
+        </section>
+      )}
+
       <Footer />
     </div>
   );
