@@ -19,7 +19,9 @@ import {
   resolveTitleSize,
   resolveSubtitleColor,
   resolveSubtitleSize,
-  resolveDescriptionColor
+  resolveDescriptionColor,
+  resolveDescriptionSize,
+  resolveFontWeight
 } from './utils/typography';
 
 interface HeroSlide {
@@ -28,13 +30,17 @@ interface HeroSlide {
   titleColor?: string;
   titleCustomColor?: string;
   titleSize?: string;
+  titleBold?: boolean;
   subtitle?: string;
   subtitleColor?: string;
   subtitleCustomColor?: string;
   subtitleSize?: string;
+  subtitleBold?: boolean;
   description?: string;
   descriptionColor?: string;
   descriptionCustomColor?: string;
+  descriptionSize?: string;
+  descriptionBold?: boolean;
   image: any;
   hideButton?: boolean;
   ctaText?: string;
@@ -58,10 +64,12 @@ interface Block {
   titleColor?: string;
   titleCustomColor?: string;
   titleSize?: string;
+  titleBold?: boolean;
   subtitle?: string;
   subtitleColor?: string;
   subtitleCustomColor?: string;
   subtitleSize?: string;
+  subtitleBold?: boolean;
   categories?: CategoryItem[];
   content?: string;
   image?: any;
@@ -330,7 +338,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                                   style={subColor.barStyle}
                                 />
                                 <p
-                                  className={`${subSize} uppercase tracking-[0.25em] font-bold ${subColor.className}`}
+                                  className={`${subSize} uppercase tracking-[0.25em] ${resolveFontWeight(currentSlideData.subtitleBold, 'font-bold')} ${subColor.className}`}
                                   style={subColor.style}
                                 >
                                   {currentSlideData.subtitle}
@@ -345,7 +353,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             const isExplicitColor = currentSlideData.titleColor && currentSlideData.titleColor !== 'default';
                             return (
                               <h1
-                                className={`${tSize} font-light uppercase tracking-widest leading-[1.1] ${tColor.className}`}
+                                className={`${tSize} ${resolveFontWeight(currentSlideData.titleBold, 'font-light')} uppercase tracking-widest leading-[1.1] ${tColor.className}`}
                                 style={tColor.style}
                               >
                                 {currentSlideData.title.split(' ').map((word, i) => {
@@ -367,9 +375,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                               currentSlideData.descriptionCustomColor,
                               'text-gray-500'
                             );
+                            const descSize = resolveDescriptionSize(currentSlideData.descriptionSize, 'text-sm md:text-base');
+                            const descWeight = resolveFontWeight(currentSlideData.descriptionBold, 'font-light');
                             return (
                               <p
-                                className={`text-sm md:text-base font-light max-w-md leading-relaxed ${descColor.className}`}
+                                className={`${descSize} ${descWeight} max-w-md leading-relaxed ${descColor.className}`}
                                 style={descColor.style}
                               >
                                 {currentSlideData.description}
@@ -453,9 +463,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   titleColor={block.titleColor}
                   titleCustomColor={block.titleCustomColor}
                   titleSize={block.titleSize}
+                  titleBold={block.titleBold}
                   subtitleColor={block.subtitleColor}
                   subtitleCustomColor={block.subtitleCustomColor}
                   subtitleSize={block.subtitleSize}
+                  subtitleBold={block.subtitleBold}
                   categories={block.categories || []}
                   blockIdx={blockIdx}
                 />
@@ -477,7 +489,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <div>
                       {block.subtitle && (
                         <span
-                          className={`${hpSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
+                          className={`${hpSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
                           style={hpSubColor.style}
                         >
                           {block.subtitle}
@@ -485,7 +497,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       )}
                       {!block.hideTitle && block.title && (
                         <h2
-                          className={`${hpTitleSize} font-light uppercase tracking-widest ${hpTitleColor.className}`}
+                          className={`${hpTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${hpTitleColor.className}`}
                           style={hpTitleColor.style}
                         >
                           {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>
@@ -637,7 +649,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                               style={edSubColor.barStyle}
                             />
                             <p
-                              className={`${edSubSize} uppercase tracking-[0.25em] font-bold ${edSubColor.className}`}
+                              className={`${edSubSize} uppercase tracking-[0.25em] ${resolveFontWeight(block.subtitleBold, 'font-bold')} ${edSubColor.className}`}
                               style={edSubColor.style}
                             >
                               {block.subtitle}
@@ -647,7 +659,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                         {!block.hideTitle && block.title && (
                           <h2
-                            className={`${edTitleSize} font-light uppercase tracking-widest leading-snug ${edTitleColor.className}`}
+                            className={`${edTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest leading-snug ${edTitleColor.className}`}
                             style={edTitleColor.style}
                           >
                             {block.title.split(' ').map((w, idx) => {
@@ -713,7 +725,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   <div className="mb-16">
                     {block.subtitle && (
                       <span
-                        className={`${insSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
+                        className={`${insSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
                         style={insSubColor.style}
                       >
                         {block.subtitle}
@@ -721,7 +733,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     )}
                     {!block.hideTitle && block.title && (
                       <h2
-                        className={`${insTitleSize} font-light uppercase tracking-widest ${insTitleColor.className}`}
+                        className={`${insTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${insTitleColor.className}`}
                         style={insTitleColor.style}
                       >
                         {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>
@@ -786,7 +798,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   <div className="mb-16">
                     {block.subtitle && (
                       <span
-                        className={`${newsSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${newsSubColor.className}`}
+                        className={`${newsSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${newsSubColor.className}`}
                         style={newsSubColor.style}
                       >
                         {block.subtitle}
@@ -794,7 +806,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     )}
                     {!block.hideTitle && block.title && (
                       <h2
-                        className={`${newsTitleSize} font-light uppercase tracking-widest ${newsTitleColor.className}`}
+                        className={`${newsTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${newsTitleColor.className}`}
                         style={newsTitleColor.style}
                       >
                         {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>

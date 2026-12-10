@@ -10,6 +10,7 @@ import {
   resolveSubtitleSize,
   resolveTitleColor,
   resolveTitleSize,
+  resolveFontWeight,
 } from '../utils/typography';
 
 const LARGER_TEXT_STYLE = `
@@ -220,20 +221,28 @@ export default function Html5Module({
     <section className={sectionClass}>
       {!block?.hideTitle && (block?.title || block?.subtitle) && (
         <div className={headerContainerClass}>
-          {block?.subtitle && (
-            <span
-              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2 font-sans`}
-            >
-              {renderWithSup(block.subtitle)}
-            </span>
-          )}
-          {block?.title && (
-            <h2
-              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider ${resolveTitleColor(block.titleColor, block.titleCustomColor)} font-sans`}
-            >
-              {renderWithSup(block.title)}
-            </h2>
-          )}
+          {block?.subtitle && (() => {
+            const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+            return (
+              <span
+                className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2 font-sans`}
+                style={subColor.style}
+              >
+                {renderWithSup(block.subtitle)}
+              </span>
+            );
+          })()}
+          {block?.title && (() => {
+            const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+            return (
+              <h2
+                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className} font-sans`}
+                style={tColor.style}
+              >
+                {renderWithSup(block.title)}
+              </h2>
+            );
+          })()}
         </div>
       )}
 

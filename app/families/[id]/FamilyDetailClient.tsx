@@ -10,7 +10,8 @@ import {
   resolveTitleColor,
   resolveTitleSize,
   resolveSubtitleColor,
-  resolveSubtitleSize
+  resolveSubtitleSize,
+  resolveFontWeight
 } from '../../utils/typography';
 import { formatSpecValue, roundToTwoDecimals, roundEfficacyToWholeNumber } from '../../utils/formatDecimals';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -87,10 +88,12 @@ interface Block {
   titleColor?: string;
   titleCustomColor?: string;
   titleSize?: string;
+  titleBold?: boolean;
   subtitle?: string;
   subtitleColor?: string;
   subtitleCustomColor?: string;
   subtitleSize?: string;
+  subtitleBold?: boolean;
   content?: string;
   image?: any;
   linkText?: string;
@@ -1905,7 +1908,7 @@ export default function FamilyDetailClient({
                             style={edSubColor.barStyle}
                           />
                           <p
-                            className={`${edSubSize} uppercase tracking-[0.25em] font-bold ${edSubColor.className}`}
+                            className={`${edSubSize} uppercase tracking-[0.25em] ${resolveFontWeight(block.subtitleBold, 'font-bold')} ${edSubColor.className}`}
                             style={edSubColor.style}
                           >
                             {block.subtitle}
@@ -1915,7 +1918,7 @@ export default function FamilyDetailClient({
 
                       {!block.hideTitle && block.title && (
                         <h2
-                          className={`${edTitleSize} font-light uppercase tracking-widest leading-snug ${edTitleColor.className}`}
+                          className={`${edTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest leading-snug ${edTitleColor.className}`}
                           style={edTitleColor.style}
                         >
                           {block.title.split(' ').map((w, idx) => {
@@ -1981,7 +1984,7 @@ export default function FamilyDetailClient({
                 <div className="mb-16">
                   {block.subtitle && (
                     <span
-                      className={`${insSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
+                      className={`${insSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
                       style={insSubColor.style}
                     >
                       {block.subtitle}
@@ -1989,7 +1992,7 @@ export default function FamilyDetailClient({
                   )}
                   {!block.hideTitle && block.title && (
                     <h2
-                      className={`${insTitleSize} font-light uppercase tracking-widest ${insTitleColor.className}`}
+                      className={`${insTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${insTitleColor.className}`}
                       style={insTitleColor.style}
                     >
                       {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>
@@ -2052,7 +2055,7 @@ export default function FamilyDetailClient({
                   <div>
                     {block.subtitle && (
                       <span
-                        className={`${hpSubSize} font-bold uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
+                        className={`${hpSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
                         style={hpSubColor.style}
                       >
                         {block.subtitle}
@@ -2060,7 +2063,7 @@ export default function FamilyDetailClient({
                     )}
                     {!block.hideTitle && block.title && (
                       <h2
-                        className={`${hpTitleSize} font-light uppercase tracking-widest ${hpTitleColor.className}`}
+                        className={`${hpTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${hpTitleColor.className}`}
                         style={hpTitleColor.style}
                       >
                         {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>

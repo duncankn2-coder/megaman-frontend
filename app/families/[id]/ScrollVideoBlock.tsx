@@ -8,7 +8,8 @@ import {
   resolveTitleColor, 
   resolveTitleSize, 
   resolveSubtitleColor, 
-  resolveSubtitleSize 
+  resolveSubtitleSize,
+  resolveFontWeight
 } from '../../utils/typography';
 
 interface CaptionItem {
@@ -18,6 +19,7 @@ interface CaptionItem {
   titleColor?: string;
   titleCustomColor?: string;
   titleSize?: string;
+  titleBold?: boolean;
   content?: string;
   align?: 'left' | 'center' | 'right';
   startPercent?: number;
@@ -34,9 +36,11 @@ interface ScrollVideoBlockProps {
     titleColor?: string;
     titleCustomColor?: string;
     titleSize?: string;
+    titleBold?: boolean;
     subtitleColor?: string;
     subtitleCustomColor?: string;
     subtitleSize?: string;
+    subtitleBold?: boolean;
     video?: any;
     mobileVideo?: any;
     captions?: CaptionItem[];
@@ -251,7 +255,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
                 style={subColor.barStyle}
               />
               <span 
-                className={`${subSize} uppercase font-bold tracking-[0.25em] ${subColor.className}`}
+                className={`${subSize} uppercase ${resolveFontWeight(block.subtitleBold, 'font-bold')} tracking-[0.25em] ${subColor.className}`}
                 style={subColor.style}
               >
                 {block.subtitle}
@@ -293,7 +297,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
 
                 {!cap.hideTitle && cap.title && (
                   <h3 
-                    className={`${capTitleSize} font-light uppercase tracking-wider mb-4 leading-tight ${capTitleColor.className}`}
+                    className={`${capTitleSize} ${resolveFontWeight(cap.titleBold, 'font-light')} uppercase tracking-wider mb-4 leading-tight ${capTitleColor.className}`}
                     style={capTitleColor.style}
                   >
                     {cap.title}

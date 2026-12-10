@@ -22,6 +22,8 @@ import { getImageUrl } from '../utils/media';
 import { renderWithSup } from '../utils/text';
 import {
   resolveDescriptionColor,
+  resolveDescriptionSize,
+  resolveFontWeight,
   resolveSubtitleColor,
   resolveSubtitleSize,
   resolveTitleColor,
@@ -235,25 +237,43 @@ function CarouselBlock({ block }: { block: any }) {
         )}
         <div className="absolute inset-0 bg-black/35 flex items-center">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl text-white">
-            {activeSlide?.subtitle && (
-              <span className="text-xs uppercase tracking-[0.25em] text-[#e2c285] font-bold block mb-2">
-                {renderWithSup(activeSlide.subtitle)}
-              </span>
-            )}
-            {!activeSlide?.hideTitle && activeSlide?.title && (
-              <h2 className="text-2xl md:text-5xl font-light uppercase tracking-wider mb-3">
-                {renderWithSup(activeSlide.title)}
-              </h2>
-            )}
+            {activeSlide?.subtitle && (() => {
+              const subColor = resolveSubtitleColor(activeSlide.subtitleColor, activeSlide.subtitleCustomColor, 'text-[#e2c285]');
+              const subSize = resolveSubtitleSize(activeSlide.subtitleSize, 'text-xs');
+              const subWeight = resolveFontWeight(activeSlide.subtitleBold, 'font-bold');
+              return (
+                <span
+                  className={`${subSize} uppercase tracking-[0.25em] ${subColor.className} ${subWeight} block mb-2`}
+                  style={subColor.style}
+                >
+                  {renderWithSup(activeSlide.subtitle)}
+                </span>
+              );
+            })()}
+            {!activeSlide?.hideTitle && activeSlide?.title && (() => {
+              const tColor = resolveTitleColor(activeSlide.titleColor, activeSlide.titleCustomColor, 'text-white');
+              const tSize = resolveTitleSize(activeSlide.titleSize, 'text-2xl md:text-5xl');
+              const tWeight = resolveFontWeight(activeSlide.titleBold, 'font-light');
+              return (
+                <h2
+                  className={`${tSize} ${tWeight} uppercase tracking-wider mb-3 ${tColor.className}`}
+                  style={tColor.style}
+                >
+                  {renderWithSup(activeSlide.title)}
+                </h2>
+              );
+            })()}
             {activeSlide?.description && (() => {
               const descColor = resolveDescriptionColor(
                 activeSlide.descriptionColor,
                 activeSlide.descriptionCustomColor,
                 'text-gray-200'
               );
+              const descSize = resolveDescriptionSize(activeSlide.descriptionSize, 'text-sm md:text-base');
+              const descWeight = resolveFontWeight(activeSlide.descriptionBold, 'font-light');
               return (
                 <p
-                  className={`text-sm md:text-base max-w-2xl font-light mb-5 ${descColor.className}`}
+                  className={`${descSize} max-w-2xl ${descWeight} mb-5 ${descColor.className}`}
                   style={descColor.style}
                 >
                   {activeSlide.description}
@@ -625,20 +645,28 @@ export default function LightManagementClient({
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (block.title || block.subtitle) && (
                       <div className="mb-8">
-                        {block.subtitle && (
-                          <span
-                            className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2`}
-                          >
-                            {renderWithSup(block.subtitle)}
-                          </span>
-                        )}
-                        {block.title && (
-                          <h2
-                            className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider ${resolveTitleColor(block.titleColor, block.titleCustomColor)}`}
-                          >
-                            {renderWithSup(block.title)}
-                          </h2>
-                        )}
+                        {block.subtitle && (() => {
+                          const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+                          return (
+                            <span
+                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              style={subColor.style}
+                            >
+                              {renderWithSup(block.subtitle)}
+                            </span>
+                          );
+                        })()}
+                        {block.title && (() => {
+                          const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+                          return (
+                            <h2
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              style={tColor.style}
+                            >
+                              {renderWithSup(block.title)}
+                            </h2>
+                          );
+                        })()}
                       </div>
                     )}
                     <div className="prose max-w-none text-gray-700">
@@ -659,20 +687,28 @@ export default function LightManagementClient({
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {isGrid || !hasImg ? (
                       <div className="max-w-4xl">
-                        {block.subtitle && (
-                          <span
-                            className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2`}
-                          >
-                            {renderWithSup(block.subtitle)}
-                          </span>
-                        )}
-                        {!block.hideTitle && block.title && (
-                          <h2
-                            className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider mb-5 ${resolveTitleColor(block.titleColor, block.titleCustomColor)}`}
-                          >
-                            {renderWithSup(block.title)}
-                          </h2>
-                        )}
+                        {block.subtitle && (() => {
+                          const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+                          return (
+                            <span
+                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              style={subColor.style}
+                            >
+                              {renderWithSup(block.subtitle)}
+                            </span>
+                          );
+                        })()}
+                        {!block.hideTitle && block.title && (() => {
+                          const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+                          return (
+                            <h2
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider mb-5 ${tColor.className}`}
+                              style={tColor.style}
+                            >
+                              {renderWithSup(block.title)}
+                            </h2>
+                          );
+                        })()}
                         {block.content && (
                           <p className="text-sm md:text-base text-gray-600 font-light leading-relaxed whitespace-pre-line mb-6">
                             {block.content}
@@ -705,20 +741,28 @@ export default function LightManagementClient({
                           </div>
                         </div>
                         <div className={isMediaRight ? 'order-1' : 'order-2'}>
-                          {block.subtitle && (
-                            <span
-                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2`}
-                            >
-                              {renderWithSup(block.subtitle)}
-                            </span>
-                          )}
-                          {!block.hideTitle && block.title && (
-                            <h2
-                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider mb-5 ${resolveTitleColor(block.titleColor, block.titleCustomColor)}`}
-                            >
-                              {renderWithSup(block.title)}
-                            </h2>
-                          )}
+                          {block.subtitle && (() => {
+                            const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+                            return (
+                              <span
+                                className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                                style={subColor.style}
+                              >
+                                {renderWithSup(block.subtitle)}
+                              </span>
+                            );
+                          })()}
+                          {!block.hideTitle && block.title && (() => {
+                            const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+                            return (
+                              <h2
+                                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider mb-5 ${tColor.className}`}
+                                style={tColor.style}
+                              >
+                                {renderWithSup(block.title)}
+                              </h2>
+                            );
+                          })()}
                           {block.content && (
                             <p className="text-sm md:text-base text-gray-600 font-light leading-relaxed whitespace-pre-line mb-6">
                               {block.content}
@@ -756,10 +800,12 @@ export default function LightManagementClient({
                   titleColor={block.titleColor}
                   titleCustomColor={block.titleCustomColor}
                   titleSize={block.titleSize}
+                  titleBold={block.titleBold}
                   subtitle={block.subtitle}
                   subtitleColor={block.subtitleColor}
                   subtitleCustomColor={block.subtitleCustomColor}
                   subtitleSize={block.subtitleSize}
+                  subtitleBold={block.subtitleBold}
                   categories={block.categories || []}
                   blockIdx={blockKey}
                 />
@@ -775,20 +821,28 @@ export default function LightManagementClient({
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (
                       <div className="mb-8">
-                        {block.subtitle && (
-                          <span
-                            className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2`}
-                          >
-                            {renderWithSup(block.subtitle)}
-                          </span>
-                        )}
-                        {block.title && (
-                          <h2
-                            className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider ${resolveTitleColor(block.titleColor, block.titleCustomColor)}`}
-                          >
-                            {renderWithSup(block.title)}
-                          </h2>
-                        )}
+                        {block.subtitle && (() => {
+                          const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+                          return (
+                            <span
+                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              style={subColor.style}
+                            >
+                              {renderWithSup(block.subtitle)}
+                            </span>
+                          );
+                        })()}
+                        {block.title && (() => {
+                          const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+                          return (
+                            <h2
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              style={tColor.style}
+                            >
+                              {renderWithSup(block.title)}
+                            </h2>
+                          );
+                        })()}
                       </div>
                     )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -847,20 +901,28 @@ export default function LightManagementClient({
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (
                       <div className="mb-8">
-                        {block.subtitle && (
-                          <span
-                            className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]')} font-bold block mb-2`}
-                          >
-                            {renderWithSup(block.subtitle)}
-                          </span>
-                        )}
-                        {block.title && (
-                          <h2
-                            className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} font-light uppercase tracking-wider ${resolveTitleColor(block.titleColor, block.titleCustomColor)}`}
-                          >
-                            {renderWithSup(block.title)}
-                          </h2>
-                        )}
+                        {block.subtitle && (() => {
+                          const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
+                          return (
+                            <span
+                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              style={subColor.style}
+                            >
+                              {renderWithSup(block.subtitle)}
+                            </span>
+                          );
+                        })()}
+                        {block.title && (() => {
+                          const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
+                          return (
+                            <h2
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              style={tColor.style}
+                            >
+                              {renderWithSup(block.title)}
+                            </h2>
+                          );
+                        })()}
                       </div>
                     )}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

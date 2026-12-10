@@ -12,6 +12,7 @@ import {
   resolveTitleSize,
   resolveSubtitleColor,
   resolveSubtitleSize,
+  resolveFontWeight,
 } from '../utils/typography';
 
 interface CategoryItem {
@@ -28,10 +29,12 @@ interface CategoriesGridSectionProps {
   titleColor?: string;
   titleCustomColor?: string;
   titleSize?: string;
+  titleBold?: boolean;
   subtitle?: string;
   subtitleColor?: string;
   subtitleCustomColor?: string;
   subtitleSize?: string;
+  subtitleBold?: boolean;
   categories: CategoryItem[];
   blockIdx?: number | string;
 }
@@ -42,10 +45,12 @@ export default function CategoriesGridSection({
   titleColor,
   titleCustomColor,
   titleSize,
+  titleBold,
   subtitle,
   subtitleColor,
   subtitleCustomColor,
   subtitleSize,
+  subtitleBold,
   categories = [],
   blockIdx = 0,
 }: CategoriesGridSectionProps) {
@@ -192,7 +197,7 @@ export default function CategoriesGridSection({
               const subSize = resolveSubtitleSize(subtitleSize, 'text-[10px]');
               return (
                 <span 
-                  className={`${subSize} font-bold uppercase tracking-[0.25em] mb-2 block ${subStyle.className}`}
+                  className={`${subSize} ${resolveFontWeight(subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${subStyle.className}`}
                   style={subStyle.style}
                 >
                   {subtitle}
@@ -204,7 +209,7 @@ export default function CategoriesGridSection({
               const tSize = resolveTitleSize(titleSize, 'text-3xl');
               return (
                 <h2 
-                  className={`${tSize} font-light uppercase tracking-widest ${tStyle.className}`}
+                  className={`${tSize} ${resolveFontWeight(titleBold, 'font-light')} uppercase tracking-widest ${tStyle.className}`}
                   style={tStyle.style}
                 >
                   {title.split(' ')[0]} <span className="font-bold">{title.split(' ').slice(1).join(' ')}</span>

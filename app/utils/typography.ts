@@ -137,3 +137,41 @@ export function resolveDescriptionColor(
 ): TypographyStyle {
   return resolveTitleColor(color, customColor, fallbackClass);
 }
+
+/**
+ * Resolves description font size into Tailwind CSS classes.
+ */
+export function resolveDescriptionSize(
+  size?: string | null,
+  fallbackClass: string = 'text-sm md:text-base'
+): string {
+  switch (size) {
+    case 'xs':
+      return 'text-xs';
+    case 'sm':
+      return 'text-sm';
+    case 'md':
+      return 'text-base';
+    case 'lg':
+      return 'text-lg';
+    case 'xl':
+      return 'text-xl';
+    case '2xl':
+      return 'text-2xl';
+    default:
+      return fallbackClass;
+  }
+}
+
+/**
+ * Resolves a bold checkbox boolean into Tailwind CSS font-weight class,
+ * preserving the caller's default weight when unset (undefined/null).
+ */
+export function resolveFontWeight(
+  bold?: boolean | null,
+  defaultWeight: 'font-light' | 'font-normal' | 'font-bold' = 'font-light'
+): string {
+  if (bold === true) return 'font-bold';
+  if (bold === false) return defaultWeight === 'font-bold' ? 'font-normal' : defaultWeight;
+  return defaultWeight;
+}
