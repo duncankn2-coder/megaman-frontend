@@ -126,3 +126,14 @@ export function resolveSubtitleSize(
       return fallbackClass;
   }
 }
+
+/**
+ * Resolves description text color into CSS classes or inline style for custom hex colors.
+ */
+export function resolveDescriptionColor(
+  color?: string | null,
+  customColor?: string | null,
+  fallbackClass: string = 'text-gray-500'
+): TypographyStyle {
+  return resolveTitleColor(color, customColor, fallbackClass);
+}

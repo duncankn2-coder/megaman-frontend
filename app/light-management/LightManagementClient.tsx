@@ -21,6 +21,7 @@ import ScrollVideoBlock from '../families/[id]/ScrollVideoBlock';
 import { getImageUrl } from '../utils/media';
 import { renderWithSup } from '../utils/text';
 import {
+  resolveDescriptionColor,
   resolveSubtitleColor,
   resolveSubtitleSize,
   resolveTitleColor,
@@ -244,11 +245,21 @@ function CarouselBlock({ block }: { block: any }) {
                 {renderWithSup(activeSlide.title)}
               </h2>
             )}
-            {activeSlide?.description && (
-              <p className="text-sm md:text-base text-gray-200 max-w-2xl font-light mb-5">
-                {activeSlide.description}
-              </p>
-            )}
+            {activeSlide?.description && (() => {
+              const descColor = resolveDescriptionColor(
+                activeSlide.descriptionColor,
+                activeSlide.descriptionCustomColor,
+                'text-gray-200'
+              );
+              return (
+                <p
+                  className={`text-sm md:text-base max-w-2xl font-light mb-5 ${descColor.className}`}
+                  style={descColor.style}
+                >
+                  {activeSlide.description}
+                </p>
+              );
+            })()}
             {!activeSlide?.hideButton && activeSlide?.ctaLink && (
               <Link
                 href={activeSlide.ctaLink}

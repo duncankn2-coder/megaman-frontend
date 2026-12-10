@@ -18,7 +18,8 @@ import {
   resolveTitleColor,
   resolveTitleSize,
   resolveSubtitleColor,
-  resolveSubtitleSize
+  resolveSubtitleSize,
+  resolveDescriptionColor
 } from './utils/typography';
 
 interface HeroSlide {
@@ -32,6 +33,8 @@ interface HeroSlide {
   subtitleCustomColor?: string;
   subtitleSize?: string;
   description?: string;
+  descriptionColor?: string;
+  descriptionCustomColor?: string;
   image: any;
   hideButton?: boolean;
   ctaText?: string;
@@ -358,11 +361,21 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             );
                           })()}
 
-                          {currentSlideData.description && (
-                            <p className="text-sm md:text-base text-gray-500 font-light max-w-md leading-relaxed">
-                              {currentSlideData.description}
-                            </p>
-                          )}
+                          {currentSlideData.description && (() => {
+                            const descColor = resolveDescriptionColor(
+                              currentSlideData.descriptionColor,
+                              currentSlideData.descriptionCustomColor,
+                              'text-gray-500'
+                            );
+                            return (
+                              <p
+                                className={`text-sm md:text-base font-light max-w-md leading-relaxed ${descColor.className}`}
+                                style={descColor.style}
+                              >
+                                {currentSlideData.description}
+                              </p>
+                            );
+                          })()}
 
                           {/* CTA button (Visual button, whole banner is clickable) */}
                           {!currentSlideData.hideButton && currentSlideData.ctaText && (
