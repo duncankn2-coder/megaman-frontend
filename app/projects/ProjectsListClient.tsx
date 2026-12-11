@@ -17,6 +17,8 @@ interface Project {
   title: string;
   hideTitle?: boolean;
   slug: string;
+  priority?: number;
+  createdAt?: string;
   description?: string;
   location: string;
   applicationType: 'hospitality' | 'retail' | 'residential' | 'commercial';

@@ -10,6 +10,8 @@ import { renderWithSup } from '../../utils/text';
 export interface VideoItem {
   id: string;
   title: string;
+  priority?: number;
+  createdAt?: string;
   description?: string;
   youtubeId: string;
   category: string;

@@ -63,14 +63,22 @@ const FALLBACK_VIDEOS: VideoItem[] = [
 async function getVideos(): Promise<VideoItem[]> {
   try {
     const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
-    const response = await fetch(`${payloadUrl}/api/videos?limit=100`, {
+    const response = await fetch(`${payloadUrl}/api/videos?limit=100&sort=-priority,-createdAt`, {
       next: { revalidate: 300 },
     });
     if (!response.ok) {
       throw new Error(`Failed to fetch videos: ${response.status}`);
     }
     const data = await response.json();
-    return data.docs || [];
+    const docs: VideoItem[] = data.docs || [];
+    return docs.sort((a, b) => {
+      const pA = typeof a.priority === 'number' ? a.priority : 0;
+      const pB = typeof b.priority === 'number' ? b.priority : 0;
+      if (pB !== pA) return pB - pA;
+      const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return tB - tA;
+    });
   } catch (error) {
     console.error('Error fetching videos from CMS:', error);
     return FALLBACK_VIDEOS;
