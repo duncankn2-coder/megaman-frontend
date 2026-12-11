@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { renderInlineLinks } from '../../utils/text';
 import { 
   resolveTitleColor, 
   resolveTitleSize, 
@@ -306,7 +307,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
 
                 {cap.content && (
                   <p className="text-xs md:text-sm text-gray-300 font-light leading-relaxed mb-6 whitespace-pre-line">
-                    {cap.content}
+                    {renderInlineLinks(cap.content)}
                   </p>
                 )}
 

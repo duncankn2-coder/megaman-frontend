@@ -19,7 +19,7 @@ import Footer from '../components/Footer';
 import Html5Module from '../components/Html5Module';
 import ScrollVideoBlock from '../families/[id]/ScrollVideoBlock';
 import { getImageUrl } from '../utils/media';
-import { renderWithSup } from '../utils/text';
+import { renderInlineLinks, renderWithSup } from '../utils/text';
 import {
   resolveDescriptionColor,
   resolveDescriptionSize,
@@ -273,10 +273,10 @@ function CarouselBlock({ block }: { block: any }) {
               const descWeight = resolveFontWeight(activeSlide.descriptionBold, 'font-light');
               return (
                 <p
-                  className={`${descSize} max-w-2xl ${descWeight} mb-5 ${descColor.className}`}
+                  className={`${descSize} max-w-2xl ${descWeight} mb-5 whitespace-pre-line ${descColor.className}`}
                   style={descColor.style}
                 >
-                  {activeSlide.description}
+                  {renderInlineLinks(activeSlide.description)}
                 </p>
               );
             })()}
@@ -711,7 +711,9 @@ export default function LightManagementClient({
                         })()}
                         {block.content && (
                           <p className="text-sm md:text-base text-gray-600 font-light leading-relaxed whitespace-pre-line mb-6">
-                            {block.content}
+                            {renderInlineLinks(block.content, {
+                              linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                            })}
                           </p>
                         )}
                         {hasImg && (
@@ -765,7 +767,9 @@ export default function LightManagementClient({
                           })()}
                           {block.content && (
                             <p className="text-sm md:text-base text-gray-600 font-light leading-relaxed whitespace-pre-line mb-6">
-                              {block.content}
+                              {renderInlineLinks(block.content, {
+                                linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                              })}
                             </p>
                           )}
                           {block.linkUrl && (

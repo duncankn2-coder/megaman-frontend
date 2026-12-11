@@ -14,6 +14,7 @@ import {
   resolveFontWeight
 } from '../../utils/typography';
 import { formatSpecValue, roundToTwoDecimals, roundEfficacyToWholeNumber } from '../../utils/formatDecimals';
+import { renderInlineLinks } from '../../utils/text';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faDownload,
@@ -1716,8 +1717,10 @@ export default function FamilyDetailClient({
                 </h1>
 
                 {family.description ? (
-                  <p className="text-gray-500 font-light text-sm md:text-base leading-relaxed mb-8">
-                    {family.description}
+                  <p className="text-gray-500 font-light text-sm md:text-base leading-relaxed whitespace-pre-line mb-8">
+                    {renderInlineLinks(family.description, {
+                      linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                    })}
                   </p>
                 ) : (
                   <p className="text-gray-400 font-light text-sm md:text-base italic leading-relaxed mb-8">
@@ -1934,7 +1937,9 @@ export default function FamilyDetailClient({
 
                       {block.content && (
                         <p className="text-sm text-gray-500 font-light leading-relaxed whitespace-pre-line">
-                          {block.content}
+                          {renderInlineLinks(block.content, {
+                            linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                          })}
                         </p>
                       )}
 

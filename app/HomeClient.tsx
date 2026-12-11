@@ -14,6 +14,7 @@ import {
 import CategoriesGridSection from './components/CategoriesGridSection';
 import Footer from './components/Footer';
 import Html5Module from './components/Html5Module';
+import { renderInlineLinks } from './utils/text';
 import {
   resolveTitleColor,
   resolveTitleSize,
@@ -379,10 +380,10 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             const descWeight = resolveFontWeight(currentSlideData.descriptionBold, 'font-light');
                             return (
                               <p
-                                className={`${descSize} ${descWeight} max-w-md leading-relaxed ${descColor.className}`}
+                                className={`${descSize} ${descWeight} max-w-md leading-relaxed whitespace-pre-line ${descColor.className}`}
                                 style={descColor.style}
                               >
-                                {currentSlideData.description}
+                                {renderInlineLinks(currentSlideData.description)}
                               </p>
                             );
                           })()}
@@ -675,7 +676,9 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                         {block.content && (
                           <p className="text-sm text-gray-500 font-light leading-relaxed whitespace-pre-line">
-                            {block.content}
+                            {renderInlineLinks(block.content, {
+                              linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                            })}
                           </p>
                         )}
 
