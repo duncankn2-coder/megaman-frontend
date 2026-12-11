@@ -2033,8 +2033,10 @@ export default function FamilyDetailClient({
                           <Link href={`/projects/${proj.slug}`}>
                             <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mt-2 mb-3 hover:text-[#005288] transition-colors cursor-pointer">{proj.title}</h3>
                           </Link>
-                          <p className="text-xs text-gray-500 font-light leading-relaxed">
-                            {proj.description}
+                          <p className="text-xs text-gray-500 font-light leading-relaxed whitespace-pre-line">
+                            {renderInlineLinks(proj.description, {
+                              linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30',
+                            })}
                           </p>
                         </div>
                       </div>

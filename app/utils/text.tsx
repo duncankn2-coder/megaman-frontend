@@ -111,3 +111,11 @@ export const renderInlineLinks = (
 
   return nodes;
 };
+
+/**
+ * Strips Markdown hyperlink syntax (`[Label](url)` -> `Label`) for plain-text SEO metadata.
+ */
+export const stripMarkdownLinks = (text: string | null | undefined): string => {
+  if (!text) return '';
+  return text.replace(MARKDOWN_LINK_REGEX, '$1');
+};

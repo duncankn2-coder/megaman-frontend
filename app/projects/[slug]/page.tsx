@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { renderWithSup } from '../../utils/text';
+import { renderInlineLinks, stripMarkdownLinks } from '../../utils/text';
 import { getSiteContext } from '../../utils/siteContext';
 import Html5Module from '../../components/Html5Module';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -143,7 +143,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   return {
     title: `${project.title} - MEGAMAN® Case Study`,
-    description: project.description || `Case study for MEGAMAN® lighting installations in ${project.location}.`,
+    description: stripMarkdownLinks(project.description) || `Case study for MEGAMAN® lighting installations in ${project.location}.`,
   };
 }
 
@@ -238,7 +238,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               PROJECT OVERVIEW & NARRATIVE
             </h2>
             <p className="text-gray-600 font-light text-base md:text-lg leading-relaxed whitespace-pre-line">
-              {renderWithSup(project.description || "Detailed case study description is currently being formatted. MEGAMAN® high-performance optical gear delivers premium luminance control and low glare parameters.")}
+              {renderInlineLinks(
+                project.description || "Detailed case study description is currently being formatted. MEGAMAN® high-performance optical gear delivers premium luminance control and low glare parameters.",
+                { linkClassName: 'text-[#005288] hover:text-[#003c64] underline underline-offset-2 transition-colors pointer-events-auto relative z-30' }
+              )}
             </p>
           </div>
 
