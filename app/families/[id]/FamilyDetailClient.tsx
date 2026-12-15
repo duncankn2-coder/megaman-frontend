@@ -1935,7 +1935,7 @@ export default function FamilyDetailClient({
             };
 
             return (
-              <section key={`editorial-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} border-b border-gray-200 bg-white`}>
+              <section key={`editorial-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} bg-white`}>
                 <div className="max-w-7xl mx-auto px-6 md:px-12">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
@@ -2014,7 +2014,7 @@ export default function FamilyDetailClient({
             const insSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
             return (
-              <section key={`inspiration-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-gray-200">
+              <section key={`inspiration-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
                 <div className="mb-16">
                   {block.subtitle && (
                     <span
@@ -2086,7 +2086,7 @@ export default function FamilyDetailClient({
             const hpSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
             return (
-              <section key={`highlights-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-gray-200 bg-[#fafafa]/50">
+              <section key={`highlights-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#fafafa]/50">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                   <div>
                     {block.subtitle && (
