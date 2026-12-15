@@ -636,6 +636,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         width={typeof block.image === 'object' && block.image?.width ? block.image.width : 1200}
                         height={typeof block.image === 'object' && block.image?.height ? block.image.height : 800}
                         quality={95}
+                        unoptimized
                         className="w-full h-auto block sharpen-media"
                       />
                     </div>
@@ -649,6 +650,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         alt={block.title || "Editorial"}
                         fill
                         quality={95}
+                        unoptimized
                         className="object-contain p-2 sharpen-media"
                       />
                     </div>
@@ -661,6 +663,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       alt={block.title || "Editorial"}
                       fill
                       quality={95}
+                      unoptimized
                       className="object-cover sharpen-media"
                     />
                   </div>
