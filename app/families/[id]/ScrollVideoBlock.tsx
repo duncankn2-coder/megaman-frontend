@@ -10,7 +10,8 @@ import {
   resolveTitleSize, 
   resolveSubtitleColor, 
   resolveSubtitleSize,
-  resolveFontWeight
+  resolveFontWeight,
+  resolveSectionPadding
 } from '../../utils/typography';
 
 interface CaptionItem {
@@ -42,6 +43,8 @@ interface ScrollVideoBlockProps {
     subtitleCustomColor?: string;
     subtitleSize?: string;
     subtitleBold?: boolean;
+    paddingTop?: string;
+    paddingBottom?: string;
     video?: any;
     mobileVideo?: any;
     captions?: CaptionItem[];
@@ -203,10 +206,11 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
   }, [videoUrl, seekVideo]);
 
   return (
-    <section 
-      ref={containerRef} 
-      className="relative h-[320vh] w-full border-b border-gray-200 bg-black selection:bg-[#005288] selection:text-white"
-    >
+    <div className={resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-0', 'pb-0')}>
+      <section 
+        ref={containerRef} 
+        className="relative h-[320vh] w-full bg-black selection:bg-[#005288] selection:text-white"
+      >
       {/* Sticky Fullscreen Viewport Container */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-black">
         
@@ -328,6 +332,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
         </div>
 
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

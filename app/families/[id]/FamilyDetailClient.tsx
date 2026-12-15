@@ -1634,7 +1634,7 @@ export default function FamilyDetailClient({
       </nav>
 
       {/* RZB Triona-style Hero Product Showcase (RZB Dual-Column Split Grid) */}
-      <section className="border-b border-gray-200 py-16 bg-white relative">
+      <section className="py-16 bg-white relative">
 
         <div className="container mx-auto px-6 md:px-12 max-w-7xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -2014,7 +2014,7 @@ export default function FamilyDetailClient({
             const insSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
             return (
-              <section key={`inspiration-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+              <section key={`inspiration-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto`}>
                 <div className="mb-16">
                   {block.subtitle && (
                     <span
@@ -2086,7 +2086,7 @@ export default function FamilyDetailClient({
             const hpSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
             return (
-              <section key={`highlights-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#fafafa]/50">
+              <section key={`highlights-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto bg-[#fafafa]/50`}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                   <div>
                     {block.subtitle && (

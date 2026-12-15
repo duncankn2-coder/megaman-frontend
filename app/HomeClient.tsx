@@ -263,12 +263,12 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               const currentSlideData = slides[activeSlide] || slides[0];
 
               return (
-                <section
-                  key={`hero-${blockIdx}`}
-                  className={`relative bg-gray-50 border-b border-gray-200 w-full overflow-hidden group ${!currentSlideData.image ? 'min-h-[320px]' : ''} ${currentSlideData.ctaLink ? 'cursor-pointer' : ''}`}
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={() => setIsHovered(false)}
-                >
+                <div key={`hero-${blockIdx}`} className={resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-0', 'pb-0')}>
+                  <section
+                    className={`relative bg-gray-50 w-full overflow-hidden group ${!currentSlideData.image ? 'min-h-[320px]' : ''} ${currentSlideData.ctaLink ? 'cursor-pointer' : ''}`}
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
+                  >
                   {/* Clickable Banner Overlay Link */}
                   {currentSlideData.ctaLink && (
                     currentSlideData.ctaLink.startsWith('http') ? (
@@ -454,7 +454,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       ))}
                     </div>
                   )}
-                </section>
+                  </section>
+                </div>
               );
             }
 
@@ -473,6 +474,8 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   subtitleCustomColor={block.subtitleCustomColor}
                   subtitleSize={block.subtitleSize}
                   subtitleBold={block.subtitleBold}
+                  paddingTop={block.paddingTop}
+                  paddingBottom={block.paddingBottom}
                   categories={block.categories || []}
                   blockIdx={blockIdx}
                 />
@@ -489,7 +492,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               const hpSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
               return (
-                <section key={`highlights-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#fafafa]/50">
+                <section key={`highlights-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto bg-[#fafafa]/50`}>
                   <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div>
                       {block.subtitle && (
@@ -753,7 +756,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               const insSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
               return (
-                <section key={`inspiration-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+                <section key={`inspiration-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto`}>
                   <div className="mb-16">
                     {block.subtitle && (
                       <span
@@ -828,7 +831,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               const newsSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
 
               return (
-                <section key={`news-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+                <section key={`news-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto`}>
                   <div className="mb-16">
                     {block.subtitle && (
                       <span
@@ -928,7 +931,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
         // Fallback layout when there's no layout data from CMS
         <>
           {/* SECTION 2: Categories */}
-          <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-gray-200" id="categories-section">
+          <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto" id="categories-section">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-2 block">
@@ -1044,7 +1047,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
           </section>
 
           {/* SECTION 3: Projects */}
-          <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-gray-200">
+          <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
             <div className="mb-16">
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-2 block">
                 PROJECTS & REFERENCES

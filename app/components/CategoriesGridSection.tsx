@@ -13,6 +13,7 @@ import {
   resolveSubtitleColor,
   resolveSubtitleSize,
   resolveFontWeight,
+  resolveSectionPadding,
 } from '../utils/typography';
 
 interface CategoryItem {
@@ -35,6 +36,8 @@ interface CategoriesGridSectionProps {
   subtitleCustomColor?: string;
   subtitleSize?: string;
   subtitleBold?: boolean;
+  paddingTop?: string;
+  paddingBottom?: string;
   categories: CategoryItem[];
   blockIdx?: number | string;
 }
@@ -51,6 +54,8 @@ export default function CategoriesGridSection({
   subtitleCustomColor,
   subtitleSize,
   subtitleBold,
+  paddingTop,
+  paddingBottom,
   categories = [],
   blockIdx = 0,
 }: CategoriesGridSectionProps) {
@@ -187,7 +192,7 @@ export default function CategoriesGridSection({
   );
 
   return (
-    <section key={`categories-${blockIdx}`} className="py-24 px-6 md:px-12 max-w-7xl mx-auto" id="categories-section">
+    <section key={`categories-${blockIdx}`} className={`${resolveSectionPadding(paddingTop, paddingBottom, 'pt-12', 'pb-12')} px-6 md:px-12 max-w-7xl mx-auto`} id="categories-section">
       {/* Header */}
       {((!hideTitle && title) || subtitle) ? (
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">

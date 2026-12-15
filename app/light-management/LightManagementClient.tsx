@@ -225,7 +225,8 @@ function CarouselBlock({ block }: { block: any }) {
   const imgUrl = getImageUrl(activeSlide?.image, '');
 
   return (
-    <section className="relative w-full overflow-hidden bg-gray-900">
+    <div className={resolveSectionPadding(block?.paddingTop, block?.paddingBottom, 'pt-0', 'pb-0')}>
+      <section className="relative w-full overflow-hidden bg-gray-900">
       <div className="relative w-full">
         {imgUrl && imgUrl !== '/placeholder.png' ? (
           isVideoMedia(activeSlide?.image) ? (
@@ -313,7 +314,8 @@ function CarouselBlock({ block }: { block: any }) {
           </>
         )}
       </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -585,7 +587,7 @@ export default function LightManagementClient({
 
       {/* KEY FEATURES / HIGHLIGHTS GRID */}
       {highlights.length > 0 && (
-        <section id="features" className="py-14 md:py-16 border-b border-gray-200 bg-white scroll-mt-20">
+        <section id="features" className="py-14 md:py-16 bg-white scroll-mt-20">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
               System Capabilities
@@ -642,7 +644,7 @@ export default function LightManagementClient({
 
             case 'richText':
               return (
-                <section key={blockKey} className="py-12 md:py-16">
+                <section key={blockKey} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')}`}>
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (block.title || block.subtitle) && (
                       <div className="mb-8">
@@ -824,6 +826,8 @@ export default function LightManagementClient({
                   subtitleCustomColor={block.subtitleCustomColor}
                   subtitleSize={block.subtitleSize}
                   subtitleBold={block.subtitleBold}
+                  paddingTop={block.paddingTop}
+                  paddingBottom={block.paddingBottom}
                   categories={block.categories || []}
                   blockIdx={blockKey}
                 />
@@ -835,7 +839,7 @@ export default function LightManagementClient({
               );
               if (items.length === 0) return null;
               return (
-                <section key={blockKey} className="py-12 md:py-16 bg-white">
+                <section key={blockKey} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} bg-white`}>
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (
                       <div className="mb-8">
@@ -915,7 +919,7 @@ export default function LightManagementClient({
               );
               if (projects.length === 0) return null;
               return (
-                <section key={blockKey} className="py-12 md:py-16 bg-gray-50">
+                <section key={blockKey} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} bg-gray-50`}>
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {!block.hideTitle && (
                       <div className="mb-8">
@@ -1002,7 +1006,7 @@ export default function LightManagementClient({
 
         {/* DOWNLOADS & BROCHURES */}
         {downloads.length > 0 && (
-          <section id="downloads" className="py-12 md:py-16 bg-white border-t border-gray-200 scroll-mt-20">
+          <section id="downloads" className="py-12 md:py-16 bg-white scroll-mt-20">
             <div className="container mx-auto px-6 md:px-12 max-w-7xl">
               <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
                 Technical Documentation
@@ -1040,7 +1044,7 @@ export default function LightManagementClient({
         )}
 
         {/* COMPATIBLE PRODUCT FAMILIES & PRODUCTS */}
-        <section id="compatible-products" className="py-16 md:py-20 bg-gray-50 border-t border-gray-200 scroll-mt-20">
+        <section id="compatible-products" className="py-16 md:py-20 bg-gray-50 scroll-mt-20">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-gray-200">
               <div>

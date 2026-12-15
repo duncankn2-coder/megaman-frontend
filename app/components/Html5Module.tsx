@@ -11,6 +11,7 @@ import {
   resolveTitleColor,
   resolveTitleSize,
   resolveFontWeight,
+  resolveSectionPadding,
 } from '../utils/typography';
 
 const LARGER_TEXT_STYLE = `
@@ -215,7 +216,12 @@ export default function Html5Module({
     ? 'mb-6'
     : 'container mx-auto px-6 md:px-12 max-w-7xl mb-8';
 
-  const sectionClass = embedded ? 'py-4' : 'py-12 md:py-16';
+  const sectionClass = resolveSectionPadding(
+    block?.paddingTop,
+    block?.paddingBottom,
+    embedded ? 'pt-4' : 'pt-12',
+    embedded ? 'pb-4' : 'pb-12',
+  );
 
   return (
     <section className={sectionClass}>
