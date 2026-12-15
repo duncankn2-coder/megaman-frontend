@@ -24,6 +24,7 @@ import {
   resolveDescriptionColor,
   resolveDescriptionSize,
   resolveFontWeight,
+  resolveSectionPadding,
   resolveSubtitleColor,
   resolveSubtitleSize,
   resolveTitleColor,
@@ -696,7 +697,7 @@ export default function LightManagementClient({
                   : 'w-full h-auto block';
 
               return (
-                <section key={blockKey} className="py-12 md:py-16 border-b border-gray-100">
+                <section key={blockKey} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} border-b border-gray-100`}>
                   <div className="container mx-auto px-6 md:px-12 max-w-7xl">
                     {isGrid || !hasImg ? (
                       <div className="max-w-4xl">

@@ -175,3 +175,35 @@ export function resolveFontWeight(
   if (bold === false) return defaultWeight === 'font-bold' ? 'font-normal' : defaultWeight;
   return defaultWeight;
 }
+
+const TOP_PADDING_MAP: Record<string, string> = {
+  none: 'pt-0',
+  xs: 'pt-4',
+  sm: 'pt-8',
+  md: 'pt-12',
+  lg: 'pt-16',
+  xl: 'pt-24',
+};
+
+const BOTTOM_PADDING_MAP: Record<string, string> = {
+  none: 'pb-0',
+  xs: 'pb-4',
+  sm: 'pb-8',
+  md: 'pb-12',
+  lg: 'pb-16',
+  xl: 'pb-24',
+};
+
+/**
+ * Resolves Editorial / section top & bottom padding options into explicit Tailwind utility classes.
+ */
+export function resolveSectionPadding(
+  paddingTop?: string | null,
+  paddingBottom?: string | null,
+  fallbackTop: string = 'pt-12',
+  fallbackBottom: string = 'pb-12'
+): string {
+  const topClass = (paddingTop && TOP_PADDING_MAP[paddingTop]) || fallbackTop;
+  const bottomClass = (paddingBottom && BOTTOM_PADDING_MAP[paddingBottom]) || fallbackBottom;
+  return `${topClass} ${bottomClass}`;
+}

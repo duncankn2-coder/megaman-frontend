@@ -22,7 +22,8 @@ import {
   resolveSubtitleSize,
   resolveDescriptionColor,
   resolveDescriptionSize,
-  resolveFontWeight
+  resolveFontWeight,
+  resolveSectionPadding
 } from './utils/typography';
 
 interface HeroSlide {
@@ -78,6 +79,8 @@ interface Block {
   linkText?: string;
   linkUrl?: string;
   layout?: 'grid' | 'split-left' | 'split-right';
+  paddingTop?: string;
+  paddingBottom?: string;
   products?: any[];
   projects?: any[];
   source?: 'latest' | 'custom';
@@ -671,7 +674,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               };
 
               return (
-                <section key={`editorial-${blockIdx}`} className="py-24 border-b border-gray-200 bg-white">
+                <section key={`editorial-${blockIdx}`} className={`${resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-12', 'pb-12')} border-b border-gray-200 bg-white`}>
                   <div className="max-w-7xl mx-auto px-6 md:px-12">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
