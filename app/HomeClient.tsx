@@ -74,6 +74,7 @@ interface Block {
   categories?: CategoryItem[];
   content?: string;
   image?: any;
+  imageFit?: 'cover' | 'fit-width' | 'fit-height';
   linkText?: string;
   linkUrl?: string;
   layout?: 'grid' | 'split-left' | 'split-right';
@@ -624,23 +625,55 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               const edSubSize = resolveSubtitleSize(block.subtitleSize, 'text-[10px]');
               const isEdExplicitColor = block.titleColor && block.titleColor !== 'default';
 
+              const renderEditorialImage = () => {
+                if (!block.image) return null;
+                if (block.imageFit === 'fit-width') {
+                  return (
+                    <div className="lg:col-span-6 w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                      <Image
+                        src={imageUrl}
+                        alt={block.title || "Editorial"}
+                        width={typeof block.image === 'object' && block.image?.width ? block.image.width : 1200}
+                        height={typeof block.image === 'object' && block.image?.height ? block.image.height : 800}
+                        quality={95}
+                        className="w-full h-auto block sharpen-media"
+                      />
+                    </div>
+                  );
+                }
+                if (block.imageFit === 'fit-height') {
+                  return (
+                    <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                      <Image
+                        src={imageUrl}
+                        alt={block.title || "Editorial"}
+                        fill
+                        quality={95}
+                        className="object-contain p-2 sharpen-media"
+                      />
+                    </div>
+                  );
+                }
+                return (
+                  <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
+                    <Image
+                      src={imageUrl}
+                      alt={block.title || "Editorial"}
+                      fill
+                      quality={95}
+                      className="object-cover sharpen-media"
+                    />
+                  </div>
+                );
+              };
+
               return (
                 <section key={`editorial-${blockIdx}`} className="py-24 border-b border-gray-200 bg-white">
                   <div className="max-w-7xl mx-auto px-6 md:px-12">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
                       {/* Left Column (Image if split-left, otherwise text) */}
-                      {isSplitLeft && block.image && (
-                        <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
-                          <Image
-                            src={imageUrl}
-                            alt={block.title || "Editorial"}
-                            fill
-                            quality={95}
-                            className="object-cover sharpen-media"
-                          />
-                        </div>
-                      )}
+                      {isSplitLeft && renderEditorialImage()}
 
                       <div className={block.image ? "lg:col-span-6 space-y-6" : "lg:col-span-12 space-y-6 max-w-3xl mx-auto text-center"}>
                         {block.subtitle && (
@@ -696,17 +729,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       </div>
 
                       {/* Right Column (Image if split-right) */}
-                      {isSplitRight && block.image && (
-                        <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
-                          <Image
-                            src={imageUrl}
-                            alt={block.title || "Editorial"}
-                            fill
-                            quality={95}
-                            className="object-cover sharpen-media"
-                          />
-                        </div>
-                      )}
+                      {isSplitRight && renderEditorialImage()}
 
                     </div>
                   </div>

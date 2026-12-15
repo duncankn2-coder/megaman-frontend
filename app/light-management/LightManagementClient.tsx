@@ -681,6 +681,19 @@ export default function LightManagementClient({
               const hasImg = Boolean(imgUrl && imgUrl !== '/placeholder.png');
               const isMediaRight = block.layout === 'split-right';
               const isGrid = block.layout === 'grid';
+              const imageFit = block.imageFit;
+              const isFitHeight = imageFit === 'fit-height';
+              const isCover = imageFit === 'cover';
+              const edMediaWrapperClass = isFitHeight
+                ? 'relative h-[450px] w-full flex items-center justify-center overflow-hidden border border-gray-200 bg-white p-2'
+                : isCover
+                  ? 'relative h-[450px] w-full overflow-hidden border border-gray-200 bg-gray-50'
+                  : 'relative w-full overflow-hidden border border-gray-200 bg-white';
+              const edImgClass = isFitHeight
+                ? 'h-full w-auto max-w-full object-contain block'
+                : isCover
+                  ? 'w-full h-full object-cover block'
+                  : 'w-full h-auto block';
 
               return (
                 <section key={blockKey} className="py-12 md:py-16 border-b border-gray-100">
@@ -717,8 +730,8 @@ export default function LightManagementClient({
                           </p>
                         )}
                         {hasImg && (
-                          <div className="relative w-full overflow-hidden border border-gray-200 bg-white mb-6">
-                            <img src={imgUrl} alt={block.title || 'Editorial'} className="w-full h-auto block" />
+                          <div className={`${edMediaWrapperClass} mb-6`}>
+                            <img src={imgUrl} alt={block.title || 'Editorial'} className={edImgClass} />
                           </div>
                         )}
                         {block.linkUrl && (
@@ -734,11 +747,11 @@ export default function LightManagementClient({
                     ) : (
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                         <div className={isMediaRight ? 'order-2' : 'order-1'}>
-                          <div className="relative w-full overflow-hidden border border-gray-200 bg-white shadow-sm">
+                          <div className={`${edMediaWrapperClass} shadow-sm`}>
                             {isVideoMedia(block.image) ? (
                               <video src={imgUrl} controls playsInline className="w-full h-auto block" />
                             ) : (
-                              <img src={imgUrl} alt={block.title || 'System Overview'} className="w-full h-auto block" />
+                              <img src={imgUrl} alt={block.title || 'System Overview'} className={edImgClass} />
                             )}
                           </div>
                         </div>
