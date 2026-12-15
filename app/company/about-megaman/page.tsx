@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faArrowRight, 
-  faGlobe, 
-  faSeedling, 
+import {
+  faArrowRight,
+  faGlobe,
+  faSeedling,
   faHistory
 } from '@fortawesome/free-solid-svg-icons';
 import Footer from '../../components/Footer';
@@ -28,8 +28,8 @@ export default function AboutMegamanPage() {
       <section className="relative bg-slate-900 text-white min-h-[380px] flex items-center overflow-hidden border-b border-gray-200 z-10">
         {/* Background Image with dark overlay */}
         <div className="absolute inset-0 opacity-80 select-none">
-          <Image 
-            src="/technology_directing-light.jpg" 
+          <Image
+            src="/technology_directing-light.jpg"
             alt="Megaman Brand Heritage Banner"
             fill
             className="object-cover object-top"
@@ -47,11 +47,11 @@ export default function AboutMegamanPage() {
                 COMPANY BACKGROUND • BRAND PROFILE
               </span>
             </div>
-            
+
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
               ABOUT <span className="font-bold text-[#005288] text-white">MEGAMAN<sup>®</sup></span>
             </h1>
-            
+
             <p className="text-gray-300 font-light text-sm md:text-base leading-relaxed max-w-2xl">
               German-engineered lighting solutions crafted for performance, visual excellence, and circular sustainability. Shaping the future of light for over three decades.
             </p>
@@ -90,7 +90,7 @@ export default function AboutMegamanPage() {
       {/* Section 1: Corporate Overview & Video */}
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-20 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
+
           {/* Left Column: Detail & Stats */}
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-3">
@@ -130,9 +130,9 @@ export default function AboutMegamanPage() {
           {/* Right Column: Responsive Video Embed */}
           <div className="lg:col-span-6 relative">
             <div className="relative aspect-video w-full border border-gray-200 shadow-md overflow-hidden bg-slate-900">
-              <iframe 
-                className="w-full h-full object-cover" 
-                src="https://www.youtube.com/embed/0YZaNLINlVY?rel=0&amp;autohide=1&amp;showinfo=0&amp;fs=0" 
+              <iframe
+                className="w-full h-full object-cover"
+                src="https://youtu.be/REJ7RAIwyzw?si=zdVkz1S4I4J7zrjV"
                 title="MEGAMAN® Corporate Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -148,13 +148,13 @@ export default function AboutMegamanPage() {
       <section className="bg-gray-50 border-y border-gray-200 py-24 mt-24 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
+
             {/* Left Column: Image with architectural border styling */}
             <div className="lg:col-span-5 order-2 lg:order-1 relative">
               <div className="relative aspect-square w-full max-w-[420px] mx-auto border border-gray-200 bg-white p-4 shadow-sm">
                 <div className="relative w-full h-full overflow-hidden">
-                  <Image 
-                    src="/life_in_light.png" 
+                  <Image
+                    src="/life_in_light.png"
                     alt="Life in Light Philosophy"
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
@@ -223,7 +223,7 @@ export default function AboutMegamanPage() {
       <section className="bg-gray-50 border-t border-gray-200 py-24 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
+
             {/* Left Column: Narrative */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
@@ -235,11 +235,11 @@ export default function AboutMegamanPage() {
                 </h3>
                 <div className="h-[2px] w-12 bg-[#005288]"></div>
               </div>
-              
+
               <p className="text-base text-gray-700 font-light leading-relaxed font-sans">
                 Our design philosophy unites modular flexibility and intelligent control with an uncompromising commitment to sustainability and effortless convenience.
               </p>
-              
+
               <div className="grid grid-cols-2 gap-4 pt-4 text-xs font-mono uppercase tracking-wider text-gray-600">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 bg-[#005288] shrink-0"></span>
@@ -264,8 +264,8 @@ export default function AboutMegamanPage() {
             <div className="lg:col-span-7 flex justify-center">
               <div className="relative w-full aspect-[4/1] bg-white p-4 border border-gray-200 shadow-sm group overflow-hidden">
                 <div className="relative w-full h-full">
-                  <Image 
-                    src="/images/design-philosophy.png" 
+                  <Image
+                    src="/images/design-philosophy.png"
                     alt="Megaman Design Philosophy: Flexibility, Convenience, Sustainability, Intelligence"
                     fill
                     sizes="(max-width: 1024px) 100vw, 700px"
@@ -292,15 +292,15 @@ export default function AboutMegamanPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider">
-            <Link 
-              href="/company/quality" 
+            <Link
+              href="/company/quality"
               className="border border-white/20 bg-white/5 hover:bg-[#005288] hover:border-[#005288] px-5 py-3 transition-colors flex items-center gap-2"
             >
               <span>Quality Assurance</span>
               <FontAwesomeIcon icon={faArrowRight} className="text-[8px]" />
             </Link>
-            <Link 
-              href="/company/environment-and-sustainability" 
+            <Link
+              href="/company/environment-and-sustainability"
               className="border border-white/20 bg-white/5 hover:bg-[#005288] hover:border-[#005288] px-5 py-3 transition-colors flex items-center gap-2"
             >
               <span>Environment</span>
