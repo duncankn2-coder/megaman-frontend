@@ -115,9 +115,9 @@ function LexicalRenderer({ content }: { content: any }) {
       case 'heading':
         const Tag = node.tag || 'h2';
         const headingClasses: Record<string, string> = {
-          h1: 'text-3xl md:text-4xl font-extralight uppercase tracking-wider text-gray-900 mt-8 mb-4 border-b border-gray-100 pb-2',
-          h2: 'text-2xl md:text-3xl font-light uppercase tracking-wider text-gray-800 mt-8 mb-4',
-          h3: 'text-xl font-bold uppercase tracking-wider text-gray-800 mt-6 mb-3',
+          h1: 'text-3xl md:text-4xl font-extralight tracking-wider text-gray-900 mt-8 mb-4 border-b border-gray-100 pb-2',
+          h2: 'text-2xl md:text-3xl font-light tracking-wider text-gray-800 mt-8 mb-4',
+          h3: 'text-xl font-bold tracking-wider text-gray-800 mt-6 mb-3',
           h4: 'text-lg font-bold text-gray-800 mt-4 mb-2',
           h5: 'text-base font-bold text-gray-800 mt-4 mb-2',
           h6: 'text-sm font-bold text-gray-800 mt-4 mb-2',
@@ -206,7 +206,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           <div className="flex flex-col gap-4">
             <Link
               href="/company/news-and-press"
-              className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
+              className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -223,16 +223,16 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
 
             <div className="flex items-center gap-3 mt-4">
               <span className="h-[1px] w-6 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.2em] text-blue-400 font-mono">
                 {article.category || 'PRESS RELEASE'}
               </span>
             </div>
 
-            <h1 className="text-2xl md:text-4xl font-light uppercase tracking-wider leading-snug max-w-4xl">
+            <h1 className="text-2xl md:text-4xl font-light tracking-wider leading-snug max-w-4xl">
               {article.title}
             </h1>
 
-            <p className="text-[11px] font-mono text-blue-300 uppercase tracking-widest mt-2">
+            <p className="text-[11px] font-mono text-blue-300 tracking-widest mt-2">
               Published on {article.publishDate
                 ? new Date(article.publishDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
                 : '—'}
@@ -244,7 +244,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3 px-6 md:px-12">
         <div className="container mx-auto max-w-5xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li><Link href="/" className="hover:text-[#005288] transition-colors">Home</Link></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300"><span className="text-gray-400">Company</span></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300">
@@ -294,16 +294,16 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           {/* Sidebar */}
           <aside className="lg:col-span-4 space-y-6 lg:border-l lg:border-gray-200 lg:pl-8">
             <div className="bg-white border border-gray-200 p-6 rounded-sm shadow-sm">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4 pb-2 border-b border-gray-100">
+              <h3 className="text-xs font-mono tracking-widest text-gray-400 mb-4 pb-2 border-b border-gray-100">
                 Release Metadata
               </h3>
               <div className="space-y-4 text-xs">
                 <div>
-                  <p className="text-gray-400 font-mono uppercase text-[9px] tracking-wider mb-1">Category</p>
-                  <p className="font-bold text-gray-800 uppercase">{article.category}</p>
+                  <p className="text-gray-400 font-mono text-[9px] tracking-wider mb-1">Category</p>
+                  <p className="font-bold text-gray-800">{article.category}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400 font-mono uppercase text-[9px] tracking-wider mb-1">Release Date</p>
+                  <p className="text-gray-400 font-mono text-[9px] tracking-wider mb-1">Release Date</p>
                   <p className="font-bold text-[#005288]">
                     {article.publishDate
                       ? new Date(article.publishDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
@@ -316,7 +316,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
                       href={article.linkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-full px-4 py-2 bg-[#005288] hover:bg-[#003457] text-white font-bold uppercase tracking-wider text-[10px] text-center transition-colors rounded-sm"
+                      className="inline-flex items-center justify-center w-full px-4 py-2 bg-[#005288] hover:bg-[#003457] text-white font-bold tracking-wider text-[10px] text-center transition-colors rounded-sm"
                     >
                       {article.linkText || 'External Source'}
                     </a>
@@ -331,7 +331,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
               </p>
               <Link
                 href="/company/about-megaman"
-                className="text-[10px] font-bold uppercase tracking-widest text-[#005288] hover:underline"
+                className="text-[10px] font-bold tracking-widest text-[#005288] hover:underline"
               >
                 Contact Info →
               </Link>

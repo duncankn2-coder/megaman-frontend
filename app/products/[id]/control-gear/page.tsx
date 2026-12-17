@@ -276,7 +276,7 @@ export default async function ControlGearDocumentPage({ params, searchParams }: 
               </div>
               <div className="flex flex-col items-end">
                 <img src="/MEGAMAN_Logo.png" alt="MEGAMAN® Logo" className="h-8 w-auto object-contain mb-1" />
-                <h2 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
+                <h2 className="text-xs font-bold text-gray-800 tracking-wider">
                   TECHNICAL DOCUMENT- CONTROL GEAR
                 </h2>
               </div>

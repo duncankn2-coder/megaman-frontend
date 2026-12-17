@@ -65,11 +65,11 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 RESOURCES • MEDIA LIBRARY
               </span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               TUTORIALS &amp; <span className="font-bold text-white">VIDEOS</span>
             </h1>
             <p className="text-gray-300 font-light text-sm md:text-base leading-relaxed max-w-2xl">
@@ -82,7 +82,7 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li><Link href="/" className="hover:text-[#005288] transition-colors">Home</Link></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300"><span className="text-gray-400">Resources</span></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300"><span className="text-gray-800 font-bold">Videos</span></li>
@@ -101,7 +101,7 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="SEARCH VIDEOS..."
-              className="pl-8 pr-4 py-2 text-[10px] font-mono uppercase border border-gray-200 bg-gray-50 focus:outline-none focus:ring-1 focus:ring-[#005288] w-52"
+              className="pl-8 pr-4 py-2 text-[10px] font-mono border border-gray-200 bg-gray-50 focus:outline-none focus:ring-1 focus:ring-[#005288] w-52"
             />
           </div>
 
@@ -115,7 +115,7 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`px-3 py-1.5 text-[10px] font-bold tracking-wider border transition-all cursor-pointer ${
                   activeCategory === cat
                     ? 'border-[#005288] bg-[#005288] text-white'
                     : 'border-gray-200 bg-white text-gray-500 hover:border-gray-400 hover:text-gray-800'
@@ -132,7 +132,7 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
       <section className="container mx-auto px-6 md:px-12 max-w-7xl py-20">
         {filtered.length === 0 ? (
           <div className="text-center py-32 border border-dashed border-gray-300 bg-white">
-            <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-3">NO VIDEOS FOUND</p>
+            <p className="text-[10px] font-mono tracking-widest text-gray-400 mb-3">NO VIDEOS FOUND</p>
             <p className="text-sm text-gray-500">Try adjusting your search or category filter.</p>
           </div>
         ) : (
@@ -179,11 +179,11 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
                 {/* Info */}
                 <div className="p-5 flex flex-col flex-grow">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[9px] font-mono uppercase tracking-widest bg-[#005288]/10 text-[#005288] px-2 py-1 font-bold">
+                    <span className="text-[9px] font-mono tracking-widest bg-[#005288]/10 text-[#005288] px-2 py-1 font-bold">
                       {video.category}
                     </span>
                   </div>
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-2 leading-snug group-hover:text-[#005288] transition-colors line-clamp-2">
+                  <h2 className="text-sm font-bold tracking-wider text-gray-900 mb-2 leading-snug group-hover:text-[#005288] transition-colors line-clamp-2">
                     {renderWithSup(video.title)}
                   </h2>
                   {video.description && (
@@ -202,12 +202,12 @@ export default function VideosPageClient({ initialVideos }: VideosPageClientProp
       <section className="bg-[#005288] text-white py-14">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-widest text-blue-300 mb-2">TECHNICAL RESOURCES</p>
-            <h3 className="text-xl font-light uppercase tracking-widest">Looking for Data Sheets &amp; Catalogs?</h3>
+            <p className="text-[10px] font-mono tracking-widest text-blue-300 mb-2">TECHNICAL RESOURCES</p>
+            <h3 className="text-xl font-light tracking-widest">Looking for Data Sheets &amp; Catalogs?</h3>
           </div>
           <Link
             href="/resources/downloads"
-            className="border border-white/30 hover:bg-white hover:text-[#005288] text-white px-8 py-3 text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-2 self-start"
+            className="border border-white/30 hover:bg-white hover:text-[#005288] text-white px-8 py-3 text-[10px] font-bold tracking-widest transition-all flex items-center gap-2 self-start"
           >
             Go to Downloads →
           </Link>

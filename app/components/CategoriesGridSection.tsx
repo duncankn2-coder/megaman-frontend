@@ -174,7 +174,7 @@ export default function CategoriesGridSection({
       </div>
       
       <div className="pt-4 flex flex-col flex-grow">
-        <h3 className="text-base uppercase tracking-widest font-bold text-gray-900 mb-2 group-hover:text-[#005288] transition-colors">
+        <h3 className="text-base tracking-widest font-bold text-gray-900 mb-2 group-hover:text-[#005288] transition-colors">
           {cat.title}
         </h3>
         {cat.description && (
@@ -183,7 +183,7 @@ export default function CategoriesGridSection({
           </p>
         )}
         <span 
-          className="text-xs uppercase tracking-widest text-[#005288] font-bold inline-flex items-center gap-2 group-hover:text-[#003c64] transition-colors w-fit border-b border-[#005288] pb-0.5 mt-auto"
+          className="text-xs tracking-widest text-[#005288] font-bold inline-flex items-center gap-2 group-hover:text-[#003c64] transition-colors w-fit border-b border-[#005288] pb-0.5 mt-auto"
         >
           {cat.linkText || 'Explore'} &rarr;
         </span>
@@ -226,7 +226,7 @@ export default function CategoriesGridSection({
           <div>
             <Link 
               href="/products" 
-              className="text-xs uppercase tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
+              className="text-xs tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
             >
               Browse Catalogues
             </Link>
@@ -236,7 +236,7 @@ export default function CategoriesGridSection({
         <div className="flex justify-end mb-8">
           <Link 
             href="/products" 
-            className="text-xs uppercase tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
+            className="text-xs tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
           >
             Browse Catalogues
           </Link>

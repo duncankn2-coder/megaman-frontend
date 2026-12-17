@@ -70,11 +70,11 @@ export default async function NewsAndPressPage() {
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 COMPANY • MEDIA CENTRE
               </span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               NEWS &amp; <span className="font-bold text-white">PRESS</span>
             </h1>
             <p className="text-gray-300 font-light text-sm md:text-base leading-relaxed max-w-2xl">
@@ -87,7 +87,7 @@ export default async function NewsAndPressPage() {
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li><Link href="/" className="hover:text-[#005288] transition-colors">Home</Link></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300"><span className="text-gray-400">Company</span></li>
             <li className="before:content-['/'] before:mr-2 before:text-gray-300"><span className="text-gray-800 font-bold">News &amp; Press</span></li>
@@ -102,7 +102,7 @@ export default async function NewsAndPressPage() {
             {categories.map((cat) => (
               <span
                 key={cat}
-                className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider border border-gray-200 bg-gray-50 text-gray-500 cursor-default"
+                className="px-4 py-1.5 text-[10px] font-bold tracking-wider border border-gray-200 bg-gray-50 text-gray-500 cursor-default"
               >
                 {cat}
               </span>
@@ -115,7 +115,7 @@ export default async function NewsAndPressPage() {
       <section className="container mx-auto px-6 md:px-12 max-w-7xl py-20">
         {articles.length === 0 ? (
           <div className="text-center py-32 border border-dashed border-gray-300 bg-white">
-            <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-3">NO ARTICLES FOUND</p>
+            <p className="text-[10px] font-mono tracking-widest text-gray-400 mb-3">NO ARTICLES FOUND</p>
             <p className="text-sm text-gray-500">Press releases and news articles will appear here once published in the CMS.</p>
           </div>
         ) : (
@@ -142,7 +142,7 @@ export default async function NewsAndPressPage() {
                 })()}
                 <div className="p-6 flex flex-col flex-grow">
                   {/* Meta row */}
-                  <div className="flex items-center justify-between text-[9px] font-mono text-gray-400 uppercase tracking-widest mb-4 pb-3 border-b border-gray-100">
+                  <div className="flex items-center justify-between text-[9px] font-mono text-gray-400 tracking-widest mb-4 pb-3 border-b border-gray-100">
                     <span className="bg-gray-100 px-2 py-1 text-gray-500">{article.category || 'PRESS'}</span>
                     <span className="text-[#005288] font-bold">
                       {article.publishDate
@@ -152,7 +152,7 @@ export default async function NewsAndPressPage() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors line-clamp-3 flex-grow">
+                  <h2 className="text-base font-bold tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors line-clamp-3 flex-grow">
                     {article.linkUrl && article.linkUrl !== '#' ? (
                       <a href={article.linkUrl} target="_blank" rel="noopener noreferrer">
                         {article.title}
@@ -178,7 +178,7 @@ export default async function NewsAndPressPage() {
                         href={article.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[10px] uppercase font-bold text-[#005288] tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
+                        className="text-[10px] font-bold text-[#005288] tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
                       >
                         {article.linkText || 'Read Full Release'}
                         <span>→</span>
@@ -186,7 +186,7 @@ export default async function NewsAndPressPage() {
                     ) : (
                       <Link
                         href={`/company/news-and-press/${article.id}`}
-                        className="text-[10px] uppercase font-bold text-[#005288] tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
+                        className="text-[10px] font-bold text-[#005288] tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
                       >
                         {article.linkText || 'Read Full Release'}
                         <span>→</span>

@@ -164,9 +164,9 @@ const DatasheetHeader = ({ familyName, typeName, refCode, specSummaryStr }: { fa
   return (
     <div className="border-b border-[#009fe3] pb-4 mb-6 flex justify-between items-end">
       <div className="flex flex-col text-left">
-        <span className="font-bold text-2xl tracking-wide text-[#009fe3] uppercase leading-none mb-1 font-sans whitespace-nowrap">{renderWithSup(familyName)}</span>
-        <span className="text-gray-800 text-xs font-medium uppercase font-sans mb-1">{typeName}</span>
-        <span className="text-[#009fe3] font-mono text-[10px] tracking-wider uppercase">{refCode}</span>
+        <span className="font-bold text-2xl tracking-wide text-[#009fe3] leading-none mb-1 font-sans whitespace-nowrap">{renderWithSup(familyName)}</span>
+        <span className="text-gray-800 text-xs font-medium font-sans mb-1">{typeName}</span>
+        <span className="text-[#009fe3] font-mono text-[10px] tracking-wider">{refCode}</span>
       </div>
       <div className="text-right flex flex-col items-end">
         {/* MEGAMAN logo image */}
@@ -176,7 +176,7 @@ const DatasheetHeader = ({ familyName, typeName, refCode, specSummaryStr }: { fa
           className="h-7 object-contain mb-1" 
           style={{ maxHeight: '28px' }}
         />
-        <span className="text-[9px] font-mono uppercase tracking-[0.15em] text-gray-500 font-bold block mb-1">
+        <span className="text-[9px] font-mono tracking-[0.15em] text-gray-500 font-bold block mb-1">
           PRODUCT DATASHEET
         </span>
       </div>
@@ -189,13 +189,13 @@ const TechSection = ({ title, specs }: { title: string; specs: { label: string; 
   if (specs.length === 0) return null;
   return (
     <div className="mb-5 print-break-inside-avoid text-left">
-      <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
+      <h4 className="text-[10px] font-bold tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
         {title}
       </h4>
       <div className="flex flex-col text-[8.5px] font-sans">
         {specs.map((row, idx) => (
           <div key={idx} className="grid grid-cols-[55%_45%] py-1 border-b border-gray-100 items-baseline">
-            <span className="text-gray-500 font-semibold uppercase">{row.label}</span>
+            <span className="text-gray-500 font-semibold">{row.label}</span>
             <span className="text-gray-900 font-bold text-left pl-2">{renderWithSup(row.value)}</span>
           </div>
         ))}
@@ -598,7 +598,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
 
             {/* Applications list (Middle) */}
             <div className="w-[30%] h-[45mm] flex flex-col justify-start text-left pl-2">
-              <span className="text-[10px] font-bold text-[#009fe3] uppercase tracking-wider mb-2 font-sans">APPLICATIONS</span>
+              <span className="text-[10px] font-bold text-[#009fe3] tracking-wider mb-2 font-sans">APPLICATIONS</span>
               <ul className="text-[8px] text-gray-600 font-light leading-relaxed font-sans space-y-1">
                 {(applications.length > 0 ? applications : ['Commercial Areas', 'Hospitality Installations', 'Residential Lightings', 'Retail shops', 'Social Areas']).map((app, idx) => (
                   <li key={idx} className="flex items-center gap-1">
@@ -634,7 +634,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
             {/* Product features & applications of the family (Right) */}
             <div className="flex flex-col justify-start text-left">
               <div className="mb-4">
-                <span className="text-[10px] font-bold text-[#009fe3] uppercase tracking-wider mb-2 font-sans block">
+                <span className="text-[10px] font-bold text-[#009fe3] tracking-wider mb-2 font-sans block">
                   PRODUCT FEATURES
                 </span>
                 <ul className="text-[9.5px] text-gray-600 font-light leading-relaxed font-sans space-y-1.5">
@@ -648,7 +648,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
               </div>
 
               <div>
-                <span className="text-[10px] font-bold text-[#009fe3] uppercase tracking-wider mb-2 font-sans block">
+                <span className="text-[10px] font-bold text-[#009fe3] tracking-wider mb-2 font-sans block">
                   APPLICATIONS
                 </span>
                 <ul className="text-[9.5px] text-gray-600 font-light leading-relaxed font-sans space-y-1">
@@ -755,7 +755,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
             
             {/* Table 9: OPTIONAL ACCESSORIES Section with requested layout */}
             <div className="mb-5 print-break-inside-avoid text-left">
-              <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
+              <h4 className="text-[10px] font-bold tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
                 Table 9: OPTIONAL ACCESSORIES
               </h4>
               <table className="w-full text-[8px] border-collapse font-sans mt-2">
@@ -792,7 +792,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
 
             {/* Table 10: LOGISTIC INFORMATION Section with structural placeholders */}
             <div className="mb-5 print-break-inside-avoid text-left">
-              <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
+              <h4 className="text-[10px] font-bold tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-2 font-sans">
                 Table 10: LOGISTIC INFORMATION
               </h4>
               <table className="w-full text-[8px] border-collapse font-sans mt-2 text-center">
@@ -817,7 +817,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
           </div>
         ) : (
           <div className="mb-5 print-break-inside-avoid text-left">
-            <h4 className="text-[10px] font-bold uppercase tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-6 font-sans">
+            <h4 className="text-[10px] font-bold tracking-wider text-[#009fe3] border-b border-gray-250 pb-1 mb-6 font-sans">
               DIMENSIONS & WEIGHT
             </h4>
             
@@ -861,7 +861,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
                   { label: 'Weight', value: getMultiSpec(['net_weight_g', 'weight']) ? `${getMultiSpec(['net_weight_g', 'weight'])} g` : '—' }
                 ].map((row, idx) => (
                   <div key={idx} className="grid grid-cols-[50%_50%] py-2 border-b border-gray-150 items-baseline">
-                    <span className="text-gray-500 font-semibold uppercase">{row.label}</span>
+                    <span className="text-gray-500 font-semibold">{row.label}</span>
                     <span className="text-gray-900 font-bold text-left pl-2">{row.value}</span>
                   </div>
                 ))}

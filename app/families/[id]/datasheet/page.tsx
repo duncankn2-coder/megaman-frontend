@@ -231,7 +231,7 @@ const renderLexicalNode = (node: any, key: string | number): React.ReactNode => 
     case 'heading': {
       const tag = node.tag || 'h2';
       const alignClass = node.format === 'center' ? 'text-center' : node.format === 'right' ? 'text-right' : 'text-left';
-      const className = `text-sm print:text-xs font-bold uppercase tracking-wider text-[#005288] mt-3 mb-1.5 print:mt-1.5 print:mb-1 ${alignClass}`;
+      const className = `text-sm print:text-xs font-bold tracking-wider text-[#005288] mt-3 mb-1.5 print:mt-1.5 print:mb-1 ${alignClass}`;
       const children = node.children?.map((child: any, i: number) => renderLexicalNode(child, i));
       if (tag === 'h1') return <h1 key={key} className={className}>{children}</h1>;
       if (tag === 'h3') return <h3 key={key} className={className}>{children}</h3>;
@@ -297,7 +297,7 @@ const renderLexicalNode = (node: any, key: string | number): React.ReactNode => 
             key={key}
             colSpan={node.colSpan || 1}
             rowSpan={node.rowSpan || 1}
-            className="py-2 px-3 print:py-0.5 print:px-2 border-r border-gray-200 last:border-r-0 font-semibold text-gray-700 bg-gray-50/80 uppercase text-[11px] print:text-[9px] tracking-wide align-top"
+            className="py-2 px-3 print:py-0.5 print:px-2 border-r border-gray-200 last:border-r-0 font-semibold text-gray-700 bg-gray-50/80 text-[11px] print:text-[9px] tracking-wide align-top"
           >
             {node.children?.map((child: any, i: number) => renderLexicalNode(child, i))}
           </th>
@@ -1048,7 +1048,6 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
           .datasheet-custom-rich-text th {
             background-color: #f3f4f6 !important;
             font-weight: 700 !important;
-            text-transform: uppercase !important;
             color: #374151 !important;
             font-size: 9px !important;
             letter-spacing: 0.05em !important;
@@ -1094,10 +1093,10 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                   {/* Page Header */}
                   <div className="flex justify-between items-start pb-6 print:pb-3 border-b-2 border-[#005288] mb-8 print:mb-4">
                     <div>
-                      <div className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-1">
+                      <div className="text-[10px] font-bold tracking-[0.25em] text-[#005288] mb-1">
                         Product Family Datasheet
                       </div>
-                      <h1 className="text-2xl md:text-3xl print:text-xl font-light uppercase tracking-widest text-gray-900">
+                      <h1 className="text-2xl md:text-3xl print:text-xl font-light tracking-widest text-gray-900">
                         {seriesTitle}
                       </h1>
                       {seriesSubtitle && (
@@ -1260,7 +1259,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                         <div key={`table-${tIdx}`} className="w-full">
                           {/* Table Heading */}
                           <div className="mb-3 print:mb-1">
-                            <h2 className="text-sm print:text-xs font-bold uppercase tracking-wider text-[#005288]">
+                            <h2 className="text-sm print:text-xs font-bold tracking-wider text-[#005288]">
                               {tableName}
                             </h2>
                             {tableDesc && (
@@ -1276,7 +1275,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                             <div className="overflow-x-auto border border-gray-200">
                               <table className="w-full text-left text-xs print:text-[9.5px] font-mono border-collapse">
                                 <thead>
-                                  <tr className="bg-gray-100 border-b border-gray-300 text-[11px] print:text-[9px] font-bold text-gray-700 uppercase tracking-wider">
+                                  <tr className="bg-gray-100 border-b border-gray-300 text-[11px] print:text-[9px] font-bold text-gray-700 tracking-wider">
                                     <th className="py-2.5 px-4 print:py-0.5 print:px-2 border-r border-gray-200 w-2/5 md:w-1/3">
                                       Parameter
                                     </th>
@@ -1299,7 +1298,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                                         <tr key={rIdx} className={`${rowBg} hover:bg-blue-50/30 transition-colors`}>
                                           <th
                                             scope="row"
-                                            className="py-2.5 px-4 print:py-0.5 print:px-2 border-r border-gray-200 font-semibold text-gray-700 bg-gray-50/80 uppercase text-[11px] print:text-[9px] tracking-wide text-left align-middle w-2/5 md:w-1/3"
+                                            className="py-2.5 px-4 print:py-0.5 print:px-2 border-r border-gray-200 font-semibold text-gray-700 bg-gray-50/80 text-[11px] print:text-[9px] tracking-wide text-left align-middle w-2/5 md:w-1/3"
                                           >
                                             {row.label}
                                           </th>
@@ -1318,7 +1317,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                             <div className="overflow-x-auto border border-gray-200">
                               <table className="w-full text-left text-xs print:text-[9.5px] font-mono border-collapse">
                                 <thead>
-                                  <tr className="bg-gray-100 border-b border-gray-300 text-[11px] print:text-[9px] font-bold text-gray-700 uppercase tracking-wider">
+                                  <tr className="bg-gray-100 border-b border-gray-300 text-[11px] print:text-[9px] font-bold text-gray-700 tracking-wider">
                                     {horizontalParams.map((pKey) => (
                                       <th key={pKey} className="py-2.5 px-3 print:py-1 print:px-1.5 border-r border-gray-200 last:border-r-0 whitespace-nowrap align-bottom">
                                         {renderParamHeader(PARAM_LABELS[pKey] || pKey, false)}
@@ -1368,7 +1367,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="p-4 print:p-2.5 border border-gray-200 bg-white w-full">
                               {blk.title && (
-                                <h3 className="text-xs print:text-[11px] font-bold uppercase tracking-wider text-[#005288] mb-2 border-b border-gray-200 pb-1.5">
+                                <h3 className="text-xs print:text-[11px] font-bold tracking-wider text-[#005288] mb-2 border-b border-gray-200 pb-1.5">
                                   {blk.title}
                                 </h3>
                               )}
@@ -1379,7 +1378,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="bg-gray-50 p-4 print:p-2.5 border border-gray-200 w-full">
                               {blk.title && (
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
+                                <h3 className="text-xs font-bold tracking-wider text-gray-800 mb-2">
                                   {blk.title}
                                 </h3>
                               )}
@@ -1392,7 +1391,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="flex flex-col items-center p-4 border border-gray-200 bg-white w-full">
                               {blk.title && (
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#005288] mb-3 self-start">
+                                <h3 className="text-xs font-bold tracking-wider text-[#005288] mb-3 self-start">
                                   {blk.title}
                                 </h3>
                               )}
@@ -1416,7 +1415,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="flex flex-col items-center p-4 border border-gray-200 bg-white w-full">
                               {blk.title && (
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-[#005288] mb-3 self-start">
+                                <h3 className="text-xs font-bold tracking-wider text-[#005288] mb-3 self-start">
                                   {blk.title}
                                 </h3>
                               )}
@@ -1440,7 +1439,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="p-4 border border-gray-200 bg-white w-full">
                               {blk.title && (
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">
+                                <h3 className="text-xs font-bold tracking-wider text-gray-800 mb-2">
                                   {blk.title}
                                 </h3>
                               )}
@@ -1455,7 +1454,7 @@ export default async function FamilyDatasheetPage({ params }: PageProps) {
                           return (
                             <div key={`blk-${bIdx}`} className="p-4 border border-gray-200 bg-white w-full">
                               {blk.title && (
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-800 mb-3">
+                                <h3 className="text-xs font-bold tracking-wider text-gray-800 mb-3">
                                   {blk.title}
                                 </h3>
                               )}

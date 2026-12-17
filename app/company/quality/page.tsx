@@ -124,12 +124,12 @@ export default function QualityPage() {
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 ENGINEERING STANDARDS • SYSTEM COMPLIANCE
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               QUALITY <span className="font-bold text-[#005288] text-white">ASSURANCE</span>
             </h1>
 
@@ -137,7 +137,7 @@ export default function QualityPage() {
               Delivering international success through rigorous product testing, innovative engineering standards, and worldwide quality certificates.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] uppercase tracking-wider">
+            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] tracking-wider">
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">ISO 9001 CERTIFIED</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">RoHS COMPLIANT</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">SA 8000 CERTIFIED</span>
@@ -145,7 +145,7 @@ export default function QualityPage() {
           </div>
         </div>
 
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           STANDARDS: INTERNATIONAL • COMPLIANCE: 100%
         </div>
       </section>
@@ -153,7 +153,7 @@ export default function QualityPage() {
       {/* Breadcrumb Bar */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12 relative z-10">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             </li>
@@ -212,10 +212,10 @@ export default function QualityPage() {
           {/* Left Column: Heading and description */}
           <div className="lg:col-span-4 space-y-6">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                 DELIVERING CUSTOMER VALUES
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900 leading-tight">
                 Engineered for Excellence, Designed for Value
               </h2>
               <div className="h-[2px] w-12 bg-[#005288]"></div>
@@ -234,7 +234,7 @@ export default function QualityPage() {
                     <FontAwesomeIcon icon={item.icon} className="text-[10px]" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-1">{item.title}</h4>
+                    <h4 className="text-base font-bold tracking-wider text-gray-900 mb-1">{item.title}</h4>
                     <p className="text-sm text-gray-500 font-light leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
@@ -252,10 +252,10 @@ export default function QualityPage() {
           {/* Left Column: Management systems description */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                 GLOBAL COMPLIANCE STRATEGY
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900 leading-tight">
                 Rigorous Quality and Management Systems
               </h2>
               <div className="h-[2px] w-12 bg-[#005288]"></div>
@@ -281,7 +281,7 @@ export default function QualityPage() {
                 </div>
 
                 <h4 className="text-base font-bold text-gray-900 tracking-wider font-mono">{std.name}</h4>
-                <span className="text-xs text-[#005288] uppercase tracking-widest font-mono font-bold mt-1 mb-2">{std.title}</span>
+                <span className="text-xs text-[#005288] tracking-widest font-mono font-bold mt-1 mb-2">{std.title}</span>
                 <p className="text-sm text-gray-600 font-light leading-relaxed">{std.desc}</p>
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent group-hover:bg-[#005288] transition-colors"></div>
               </div>
@@ -295,10 +295,10 @@ export default function QualityPage() {
       <section className="bg-gray-50 border-y border-gray-200 py-24 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
           <div className="max-w-4xl mx-auto text-center space-y-4 mb-20">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+            <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
               HERITAGE OF PIONEERING LIGHT
             </span>
-            <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900">
+            <h2 className="text-3xl font-light tracking-widest text-gray-900">
               World-beating Product Innovation
             </h2>
             <div className="h-[2px] w-12 bg-[#005288] mx-auto"></div>
@@ -317,7 +317,7 @@ export default function QualityPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="inline-block px-3 py-1 bg-[#005288] text-white text-xs font-mono font-bold tracking-wider uppercase">
+                  <span className="inline-block px-3 py-1 bg-[#005288] text-white text-xs font-mono font-bold tracking-wider">
                     {item.year}
                   </span>
                   <p className="text-base text-gray-700 font-light leading-relaxed max-w-2xl">
@@ -334,12 +334,12 @@ export default function QualityPage() {
       <section className="bg-slate-900 text-white py-16 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
-            <h4 className="text-xl font-light uppercase tracking-widest">DISCOVER CORPORATE RESPONSIBILITY</h4>
+            <h4 className="text-xl font-light tracking-widest">DISCOVER CORPORATE RESPONSIBILITY</h4>
             <p className="text-sm text-slate-400 font-light max-w-xl">
               Learn how MEGAMAN<sup>®</sup> integrates ecological sustainability into raw material lifecycles, and our brand heritage.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider">
+          <div className="flex flex-wrap gap-4 font-mono text-[10px] tracking-wider">
             <Link
               href="/company/about-megaman"
               className="border border-white/20 bg-white/5 hover:bg-[#005288] hover:border-[#005288] px-5 py-3 transition-colors flex items-center gap-2"

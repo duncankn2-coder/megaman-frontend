@@ -78,12 +78,12 @@ export default function EnvironmentAndSustainabilityPage() {
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-emerald-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-emerald-400 font-mono">
                 SUSTAINABLE DEVELOPMENT • POLICY PROTOCOL
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               ENVIRONMENT & <span className="font-bold text-[#005288] text-white">SUSTAINABILITY</span>
             </h1>
             
@@ -91,7 +91,7 @@ export default function EnvironmentAndSustainabilityPage() {
               Emphasising a high priority in reducing environmental impact, from product development to disposal and recycling, MEGAMAN<sup>®</sup> offers lighting solutions that substantially benefit consumers as well as the planet.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] uppercase tracking-wider">
+            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] tracking-wider">
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">RoHS COMPLIANT</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">ISO 14001:2015</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">CIRCULAR LIFECYCLE</span>
@@ -99,7 +99,7 @@ export default function EnvironmentAndSustainabilityPage() {
           </div>
         </div>
 
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           POLICY: BUILDING A BETTER TOMORROW • GOAL: CO2 REDUCTION
         </div>
       </section>
@@ -107,7 +107,7 @@ export default function EnvironmentAndSustainabilityPage() {
       {/* Breadcrumb Bar */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12 relative z-10">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             </li>
@@ -127,10 +127,10 @@ export default function EnvironmentAndSustainabilityPage() {
           {/* Left: Policy overview */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                 ENVIRONMENTAL POLICY
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900 leading-tight">
                 Enhancing Quality of Life and Conserving the Planet
               </h2>
               <div className="h-[2px] w-12 bg-[#005288]"></div>
@@ -141,7 +141,7 @@ export default function EnvironmentAndSustainabilityPage() {
             </p>
 
             <div className="border-l-4 border-[#005288] bg-gray-50 p-6 space-y-2">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400 font-mono">OUR MISSION SENTENCE</span>
+              <span className="text-[9px] font-bold tracking-wider text-gray-400 font-mono">OUR MISSION SENTENCE</span>
               <h4 className="text-lg font-bold font-serif italic text-[#005288] leading-none">“BUILDING A BETTER TOMORROW”</h4>
               <p className="text-sm text-gray-600 font-light leading-relaxed">
                 Striving to incorporate sustainable protocols at every stage, assuring carbon footprint minimization and circular operations.
@@ -158,7 +158,7 @@ export default function EnvironmentAndSustainabilityPage() {
                     <FontAwesomeIcon icon={point.icon} className="text-sm text-[#005288]" />
                   </div>
                   <div>
-                    <h4 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-1">{point.title}</h4>
+                    <h4 className="text-base font-bold tracking-wider text-gray-900 mb-1">{point.title}</h4>
                     <p className="text-sm text-gray-600 font-light leading-relaxed">{point.desc}</p>
                   </div>
                 </div>
@@ -173,10 +173,10 @@ export default function EnvironmentAndSustainabilityPage() {
       <section className="bg-gray-50 border-y border-gray-200 py-24 mt-24 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
           <div className="max-w-4xl mx-auto text-center space-y-4 mb-20">
-            <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+            <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
               OPERATIONAL GOALS
             </span>
-            <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900">
+            <h2 className="text-3xl font-light tracking-widest text-gray-900">
               Environmental Objectives
             </h2>
             <div className="h-[2px] w-12 bg-[#005288] mx-auto"></div>
@@ -191,7 +191,7 @@ export default function EnvironmentAndSustainabilityPage() {
                 <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-[#005288] mb-4 group-hover:scale-110 transition-transform duration-300">
                   <FontAwesomeIcon icon={obj.icon} className="text-base" />
                 </div>
-                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-900 mb-2 leading-tight min-h-[32px] flex items-center justify-center">
+                <h4 className="text-sm font-bold tracking-wider text-gray-900 mb-2 leading-tight min-h-[32px] flex items-center justify-center">
                   {obj.title}
                 </h4>
                 <p className="text-xs text-gray-500 font-light leading-relaxed">
@@ -218,10 +218,10 @@ export default function EnvironmentAndSustainabilityPage() {
               </div>
             </div>
             <div className="md:col-span-8 space-y-4">
-              <span className="text-[9px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[9px] font-bold font-mono tracking-widest text-[#005288] block">
                 PRODUCT ENGINEERING FRAMEWORK
               </span>
-              <h3 className="text-2xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+              <h3 className="text-2xl font-light tracking-widest text-gray-900 leading-tight">
                 Sustainable Development & Design for Environment
               </h3>
               <p className="text-base text-gray-700 font-light leading-relaxed">

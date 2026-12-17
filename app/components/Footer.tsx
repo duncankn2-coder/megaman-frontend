@@ -40,7 +40,7 @@ export default function Footer() {
 
         {/* Col 2: Quick Links */}
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#005288] font-bold mb-4 font-sans">PRODUCTS</h4>
+          <h4 className="text-xs tracking-widest text-[#005288] font-bold mb-4 font-sans">PRODUCTS</h4>
           <ul className="flex flex-col gap-2.5 text-xs text-gray-500 font-light font-sans">
             <li><Link href="/products?category=Lamps" className="hover:text-[#005288] transition-colors">LED Lamps & Classic Bulbs</Link></li>
             <li><Link href="/products?category=Indoor%20Lighting" className="hover:text-[#005288] transition-colors">Architectural Downlights</Link></li>
@@ -52,7 +52,7 @@ export default function Footer() {
 
         {/* Col 3: Support */}
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#005288] font-bold mb-4 font-sans">RESOURCES</h4>
+          <h4 className="text-xs tracking-widest text-[#005288] font-bold mb-4 font-sans">RESOURCES</h4>
           <ul className="flex flex-col gap-2.5 text-xs text-gray-500 font-light font-sans">
             <li><Link href="/resources/downloads" className="hover:text-[#005288] transition-colors">Technical Download Center</Link></li>
             <li><Link href="/company/news-and-press" className="hover:text-[#005288] transition-colors">Latest News & Press</Link></li>
@@ -63,7 +63,7 @@ export default function Footer() {
 
         {/* Col 4: Newsletter */}
         <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#005288] font-bold mb-4 font-sans font-semibold">NEWSLETTER</h4>
+          <h4 className="text-xs tracking-widest text-[#005288] font-bold mb-4 font-sans font-semibold">NEWSLETTER</h4>
           <p className="text-[11px] text-gray-500 font-light mb-4 leading-relaxed font-sans">
             Sign up for professional specifications updates, DIALux models release, and design releases.
           </p>
@@ -77,11 +77,11 @@ export default function Footer() {
               }}
               placeholder="YOUR EMAIL" 
               aria-label="Email address for newsletter"
-              className="bg-transparent text-xs p-3 flex-1 focus:outline-none placeholder:text-gray-400 uppercase text-gray-700 font-mono"
+              className="bg-transparent text-xs p-3 flex-1 focus:outline-none placeholder:text-gray-400 text-gray-700 font-mono"
             />
             <button 
               type="submit"
-              className="bg-[#005288] text-white text-xs px-4 uppercase font-bold hover:bg-[#003c64] transition-colors cursor-pointer font-sans"
+              className="bg-[#005288] text-white text-xs px-4 font-bold hover:bg-[#003c64] transition-colors cursor-pointer font-sans"
             >
               JOIN
             </button>
@@ -97,7 +97,7 @@ export default function Footer() {
       {/* Copy / Legals row */}
       <div className="max-w-7xl mx-auto border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-400 font-light gap-4">
         <p>&copy; {new Date().getFullYear()} MEGAMAN<sup>®</sup>. ALL RIGHTS RESERVED. POWERED BY ARCHITECTURAL STANDARDS.</p>
-        <div className="flex gap-6 uppercase tracking-wider font-mono">
+        <div className="flex gap-6 tracking-wider font-mono">
           <span>Privacy Policy</span>
           <span>Terms of Use</span>
           <span>Cookies Config</span>

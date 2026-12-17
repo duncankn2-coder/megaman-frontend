@@ -23,13 +23,13 @@ export default function FamilyError({
       <div className="flex gap-4">
         <button
           onClick={() => reset()}
-          className="px-5 py-2.5 bg-[#005288] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#003c64] transition-colors cursor-pointer"
+          className="px-5 py-2.5 bg-[#005288] text-white text-xs font-bold tracking-wider hover:bg-[#003c64] transition-colors cursor-pointer"
         >
           Try Again
         </button>
         <Link
           href="/products"
-          className="px-5 py-2.5 border border-gray-300 text-gray-700 text-xs font-bold uppercase tracking-wider hover:border-[#005288] hover:text-[#005288] transition-colors"
+          className="px-5 py-2.5 border border-gray-300 text-gray-700 text-xs font-bold tracking-wider hover:border-[#005288] hover:text-[#005288] transition-colors"
         >
           All Products
         </Link>

@@ -348,7 +348,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                 <Link 
                                   href="/products?category=Lamps" 
                                   onClick={() => setActiveMenu(null)}
-                                  className="text-xs font-bold uppercase tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-3 block border-b border-gray-100 pb-1.5"
+                                  className="text-xs font-bold tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-3 block border-b border-gray-100 pb-1.5"
                                 >
                                   Lamps
                                 </Link>
@@ -378,7 +378,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                 <Link 
                                   href="/products?category=Indoor%20Lighting" 
                                   onClick={() => setActiveMenu(null)}
-                                  className="text-xs font-bold uppercase tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-3 block border-b border-gray-100 pb-1.5"
+                                  className="text-xs font-bold tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-3 block border-b border-gray-100 pb-1.5"
                                 >
                                   Indoor Lighting
                                 </Link>
@@ -408,7 +408,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                 <Link 
                                   href="/products?category=Outdoor%20Lighting" 
                                   onClick={() => setActiveMenu(null)}
-                                  className="text-xs font-bold uppercase tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
+                                  className="text-xs font-bold tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
                                 >
                                   Outdoor Lighting
                                 </Link>
@@ -431,7 +431,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                 <Link 
                                   href="/products?category=Emergency%20Lighting" 
                                   onClick={() => setActiveMenu(null)}
-                                  className="text-xs font-bold uppercase tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
+                                  className="text-xs font-bold tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
                                 >
                                   Emergency Lighting
                                 </Link>
@@ -460,7 +460,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                                 <Link 
                                   href="/products?category=Light%20Management" 
                                   onClick={() => setActiveMenu(null)}
-                                  className="text-xs font-bold uppercase tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
+                                  className="text-xs font-bold tracking-wider text-[#005288] hover:text-[#003c64] transition-colors mb-2 block border-b border-gray-100 pb-1.5"
                                 >
                                   Light Management
                                 </Link>
@@ -483,7 +483,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
                               </div>
 
                               <div className="pt-2">
-                                <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 block border-b border-gray-100 pb-1.5">
+                                <span className="text-xs font-bold tracking-wider text-gray-400 mb-2 block border-b border-gray-100 pb-1.5">
                                   Technical & Extras
                                 </span>
                                 <ul className="space-y-2">
@@ -552,7 +552,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
               title={`Current Location: ${currentLocationConfig.name}`}
             >
               <span className="text-sm leading-none">{currentLocationConfig.flag}</span>
-              <span className="text-[11px] font-semibold tracking-wider uppercase font-mono">
+              <span className="text-[11px] font-semibold tracking-wider font-mono">
                 {currentLocationConfig.shortCode}
               </span>
               <FontAwesomeIcon
@@ -567,7 +567,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
             {isLocationOpen && (
               <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="px-4 py-2.5 border-b border-gray-100">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-semibold">
+                  <p className="text-[10px] font-mono tracking-wider text-gray-400 font-semibold">
                     Select Region / Location
                   </p>
                   <p className="text-[11px] text-gray-500 mt-0.5">
@@ -722,7 +722,7 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
             {/* Region / Location Selector for Mobile */}
             <div className="pt-4 border-t border-[#005e9c]/50">
               <div className="flex items-center justify-between mb-2 px-1">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-blue-200/70">
+                <span className="text-[11px] font-mono tracking-wider text-blue-200/70">
                   Region / Location
                 </span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">

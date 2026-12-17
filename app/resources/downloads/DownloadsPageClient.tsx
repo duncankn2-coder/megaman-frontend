@@ -122,11 +122,11 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 TECHNICAL RESOURCES
               </span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               CATALOGUES &amp; <span className="font-bold text-white">DOWNLOADS</span>
             </h1>
             <p className="text-gray-300 font-light text-sm md:text-base leading-relaxed max-w-2xl">
@@ -139,7 +139,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             </li>
@@ -162,7 +162,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 text-xs uppercase tracking-wider font-bold transition-all duration-300 ${activeCategory === cat
+                className={`px-4 py-2 text-xs tracking-wider font-bold transition-all duration-300 ${activeCategory === cat
                     ? 'bg-[#005288] text-white'
                     : 'bg-gray-100 hover:bg-gray-200 text-gray-600'
                   }`}
@@ -180,7 +180,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search catalog title..."
-              className="w-full pl-9 pr-4 py-2 border border-gray-200 text-xs rounded-none focus:outline-none focus:border-[#005288] transition-colors font-mono uppercase tracking-wider"
+              className="w-full pl-9 pr-4 py-2 border border-gray-200 text-xs rounded-none focus:outline-none focus:border-[#005288] transition-colors font-mono tracking-wider"
             />
           </div>
         </div>
@@ -216,18 +216,18 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
                       /* Minimalist Premium Typographic Cover Placeholder when no image is uploaded */
                       <div className="absolute inset-0 bg-gradient-to-br from-[#003457] via-[#005288] to-blue-900 text-white p-6 flex flex-col justify-between select-none">
                         <div className="flex items-center justify-between">
-                          <span className="text-[9px] font-mono tracking-widest font-bold text-blue-300 uppercase">
+                          <span className="text-[9px] font-mono tracking-widest font-bold text-blue-300">
                             MEGAMAN® OFFICIAL
                           </span>
                           <FontAwesomeIcon icon={faFilePdf} className="text-blue-300 text-base" />
                         </div>
                         <div className="space-y-2">
                           <div className="h-0.5 w-8 bg-blue-400" />
-                          <h4 className="text-lg font-light leading-snug uppercase tracking-wider">
+                          <h4 className="text-lg font-light leading-snug tracking-wider">
                             {item.title}
                           </h4>
                         </div>
-                        <div className="text-[8px] font-mono text-blue-300 uppercase tracking-widest">
+                        <div className="text-[8px] font-mono text-blue-300 tracking-widest">
                           PDF DOCUMENT ARCHIVE
                         </div>
                       </div>
@@ -235,7 +235,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
 
                     {/* Quick Download Overlay on Hover */}
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                      <button className="bg-white text-gray-900 border border-gray-100 px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest shadow-md flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                      <button className="bg-white text-gray-900 border border-gray-100 px-5 py-2.5 text-[10px] font-bold tracking-widest shadow-md flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
                         <FontAwesomeIcon icon={faDownload} />
                         Download File
                       </button>
@@ -245,7 +245,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
                   {/* Card Info Content */}
                   <div className="p-6 flex-grow flex flex-col justify-between">
                     <div>
-                      <span className="text-[9px] font-mono uppercase tracking-widest text-[#005288] font-bold mb-2.5 block">
+                      <span className="text-[9px] font-mono tracking-widest text-[#005288] font-bold mb-2.5 block">
                         {CATEGORY_MAP[item.category] || item.category}
                       </span>
                       <h3 className="text-sm font-bold text-gray-900 leading-snug group-hover:text-[#005288] transition-colors line-clamp-2">
@@ -260,7 +260,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
 
                     <button
                       onClick={() => handleDownload(item.catalogFile, item.title)}
-                      className="w-full mt-6 py-2.5 bg-gray-50 hover:bg-[#005288] text-[#005288] hover:text-white border border-gray-100 hover:border-[#005288] text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 font-sans"
+                      className="w-full mt-6 py-2.5 bg-gray-50 hover:bg-[#005288] text-[#005288] hover:text-white border border-gray-100 hover:border-[#005288] text-[10px] font-bold tracking-widest transition-all flex items-center justify-center gap-2 font-sans"
                     >
                       <FontAwesomeIcon icon={faDownload} className="text-xs" />
                       Get PDF Document

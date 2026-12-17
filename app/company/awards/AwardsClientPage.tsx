@@ -136,12 +136,12 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-amber-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-amber-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-amber-400 font-mono">
                 GLOBAL RECOGNITION • BRAND HONORS
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               HONORS & <span className="font-bold text-[#005288] text-white">AWARDS</span>
             </h1>
             
@@ -149,7 +149,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
               MEGAMAN<sup>®</sup> has been endorsed globally by international bodies for Environmental Achievement, Quality Standards, Technological Innovation, and CSR Management.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] uppercase tracking-wider">
+            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] tracking-wider">
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">ESG VALUE AWARDS</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">LUX INNOVATIONS</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">GERMAN CONSUMER RATINGS</span>
@@ -157,7 +157,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
           </div>
         </div>
 
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           STANDARDS: WORLDWIDE • BRAND ENDORSEMENTS: 50+
         </div>
       </section>
@@ -165,7 +165,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
       {/* Breadcrumb Bar */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12 relative z-10">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             </li>
@@ -186,7 +186,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
+              className={`px-5 py-2.5 text-xs font-mono font-bold tracking-wider transition-all duration-300 border cursor-pointer ${
                 activeTab === tab.id 
                   ? tab.activeColor
                   : `${tab.color} border-transparent hover:border-gray-300`
@@ -202,7 +202,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
       <section className="container mx-auto px-6 md:px-12 max-w-7xl py-12 relative z-10 min-h-[400px]">
         {filteredAwards.length === 0 ? (
           <div className="text-center py-20 border border-dashed border-gray-300 bg-white">
-            <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 mb-3">No awards found</p>
+            <p className="text-[10px] font-mono tracking-widest text-gray-400 mb-3">No awards found</p>
             <p className="text-sm text-gray-500">Awards in this category will appear here once published in the CMS.</p>
           </div>
         ) : (
@@ -221,7 +221,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
                   <div className="space-y-4">
                     {/* Category badge & Year */}
                     <div className="flex justify-between items-center">
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400 font-mono">
+                      <span className="text-[9px] font-bold tracking-wider text-gray-400 font-mono">
                         {item.category === 'environmental' && 'Environmental'}
                         {item.category === 'quality' && 'Quality Recognition'}
                         {item.category === 'technological' && 'Technology'}
@@ -254,7 +254,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
                       ) : (
                         <div className="flex flex-col items-center justify-center text-gray-300 gap-1">
                           <FontAwesomeIcon icon={styles.icon} className="text-2xl" />
-                          <span className="text-[9px] font-mono uppercase tracking-wider">Award</span>
+                          <span className="text-[9px] font-mono tracking-wider">Award</span>
                         </div>
                       )}
                     </div>
@@ -289,12 +289,12 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
       <section className="bg-slate-900 text-white py-16 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
-            <h4 className="text-xl font-light uppercase tracking-widest">DISCOVER CORPORATE HERITAGE</h4>
+            <h4 className="text-xl font-light tracking-widest">DISCOVER CORPORATE HERITAGE</h4>
             <p className="text-xs text-slate-400 font-light max-w-xl">
               Learn about our brand background origin, our environment program lifecycles, and quality management standard processes.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider">
+          <div className="flex flex-wrap gap-4 font-mono text-[10px] tracking-wider">
             <Link 
               href="/company/about-megaman" 
               className="border border-white/20 bg-white/5 hover:bg-[#005288] hover:border-[#005288] px-5 py-3 transition-colors flex items-center gap-2"

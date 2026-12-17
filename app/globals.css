@@ -242,7 +242,6 @@ body {
 .datasheet-custom-rich-text th {
   background-color: #f9fafb;
   font-weight: 700;
-  text-transform: uppercase;
   color: #374151;
   font-size: 11px;
   letter-spacing: 0.05em;
@@ -261,7 +260,6 @@ body {
 .datasheet-custom-rich-text h2,
 .datasheet-custom-rich-text h3 {
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #005288;
   margin-top: 0.5rem;

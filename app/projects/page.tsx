@@ -47,7 +47,7 @@ export default async function ProjectsPage() {
     });
 
   return (
-    <Suspense fallback={<div className="container mx-auto px-6 py-24 text-center font-mono text-xs uppercase tracking-widest text-gray-400">Loading portfolio...</div>}>
+    <Suspense fallback={<div className="container mx-auto px-6 py-24 text-center font-mono text-xs tracking-widest text-gray-400">Loading portfolio...</div>}>
       <ProjectsListClient initialProjects={filteredProjects} />
     </Suspense>
   );

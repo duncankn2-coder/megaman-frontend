@@ -130,12 +130,12 @@ export default function HospitalityProjectsPage() {
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 APPLICATION STUDY • HOSPITALITY
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               LIGHT FOR <span className="font-bold text-[#005288] text-white">WELLBEING</span>
             </h1>
             
@@ -143,7 +143,7 @@ export default function HospitalityProjectsPage() {
               In premium hotel and hospitality design, light is not merely functional—it shapes the atmospheric identity, reinforces architectural spaces, and orchestrates comfort. Explore how MEGAMAN<sup>®</sup>&apos;s state-of-the-art engineering elevates emotional luxury.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-4 font-mono text-[9px] uppercase tracking-wider">
+            <div className="flex flex-wrap gap-4 pt-4 font-mono text-[9px] tracking-wider">
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">DIN-EN 12464 compliance</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">CRI ≥ 90 standard</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">CIRCADIAN BIOLOGY READY</span>
@@ -152,7 +152,7 @@ export default function HospitalityProjectsPage() {
         </div>
 
         {/* Dynamic blueprint drafting metrics */}
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           SCALE: 1:25 • BEAM SHIELD: UGR &lt; 19
         </div>
       </section>
@@ -160,16 +160,16 @@ export default function HospitalityProjectsPage() {
       {/* Dynamic Zone configurator section */}
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-20 relative z-10">
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <h2 className="text-2xl uppercase tracking-widest text-gray-900 font-light">
+          <h2 className="text-2xl tracking-widest text-gray-900 font-light">
             INTERACTIVE APPLICATION DESIGN STUDY
           </h2>
-          <p className="text-xs text-gray-500 font-mono uppercase tracking-wider leading-relaxed">
+          <p className="text-xs text-gray-500 font-mono tracking-wider leading-relaxed">
             Click on a lighting zone to explore the customized technical planning requirements and suggested product configurations.
           </p>
         </div>
 
         {/* Tab switch Navigation */}
-        <div className="flex justify-center border-b border-gray-200 mb-12 text-xs uppercase font-mono tracking-widest">
+        <div className="flex justify-center border-b border-gray-200 mb-12 text-xs font-mono tracking-widest">
           <div className="flex gap-4 md:gap-8 overflow-x-auto no-scrollbar">
             {Object.keys(ZONES).map((key) => {
               const isActive = activeZone === key;
@@ -201,14 +201,14 @@ export default function HospitalityProjectsPage() {
                 fill 
                 className="object-contain w-full h-full transition-transform duration-700 group-hover:scale-102"
               />
-              <div className="absolute bottom-4 left-4 bg-slate-950/80 text-white font-mono text-[9px] px-3 py-1 tracking-wider uppercase backdrop-blur-sm pointer-events-none">
+              <div className="absolute bottom-4 left-4 bg-slate-950/80 text-white font-mono text-[9px] px-3 py-1 tracking-wider backdrop-blur-sm pointer-events-none">
                 PLAN FILE STUDY RENDER
               </div>
             </div>
             
             {/* Architectural Concept details */}
             <div className="bg-gray-50 border border-gray-150 p-6 space-y-3 shadow-inner">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                 ARCHITECTURAL LIGHTING CONCEPT
               </span>
               <p className="text-[12px] text-gray-600 leading-relaxed font-light font-sans">
@@ -220,17 +220,17 @@ export default function HospitalityProjectsPage() {
           {/* Right: Technical specifications list */}
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-2">
-              <span className="text-[9px] font-mono font-bold uppercase tracking-[0.25em] text-[#005288]">
+              <span className="text-[9px] font-mono font-bold tracking-[0.25em] text-[#005288]">
                 {zone.subtitle}
               </span>
-              <h3 className="text-2xl uppercase tracking-widest text-gray-900 font-light font-sans leading-none">
+              <h3 className="text-2xl tracking-widest text-gray-900 font-light font-sans leading-none">
                 {zone.title}
               </h3>
             </div>
 
             {/* Zonal Key design guidelines */}
             <div className="space-y-4">
-              <h4 className="text-[10px] font-bold font-mono uppercase tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
+              <h4 className="text-[10px] font-bold font-mono tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
                 Key Design Requirements
               </h4>
               <div className="space-y-3 font-sans">
@@ -245,7 +245,7 @@ export default function HospitalityProjectsPage() {
 
             {/* Planning Specs table */}
             <div className="space-y-4">
-              <h4 className="text-[10px] font-bold font-mono uppercase tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
+              <h4 className="text-[10px] font-bold font-mono tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
                 Target Planning Parameters
               </h4>
               <table className="w-full border-collapse font-mono text-[11px] text-gray-600">
@@ -262,7 +262,7 @@ export default function HospitalityProjectsPage() {
 
             {/* Recommended Products */}
             <div className="space-y-4">
-              <h4 className="text-[10px] font-bold font-mono uppercase tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
+              <h4 className="text-[10px] font-bold font-mono tracking-widest text-gray-400 pb-1.5 border-b border-gray-150">
                 Recommended Luminaires
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -273,7 +273,7 @@ export default function HospitalityProjectsPage() {
                     className="flex justify-between items-center p-3.5 border border-gray-200 bg-white hover:border-[#005288] hover:text-[#005288] transition-all text-left font-mono text-[10px] shadow-sm group"
                   >
                     <div>
-                      <span className="font-bold block uppercase">{p.name}</span>
+                      <span className="font-bold block">{p.name}</span>
                       <span className="text-[9px] text-gray-400 mt-0.5 block">{p.type}</span>
                     </div>
                     <FontAwesomeIcon icon={faArrowRight} className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-xs" />
@@ -289,10 +289,10 @@ export default function HospitalityProjectsPage() {
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-24 relative z-10">
         <div className="bg-slate-950 border border-slate-900 text-white p-8 md:p-12 relative shadow-lg">
           <div className="max-w-3xl space-y-4 mb-12">
-            <h2 className="text-2xl uppercase tracking-widest font-light">
+            <h2 className="text-2xl tracking-widest font-light">
               HOSPITALITY DESIGN PILLARS
             </h2>
-            <p className="text-xs text-slate-400 font-mono uppercase tracking-wider">
+            <p className="text-xs text-slate-400 font-mono tracking-wider">
               Essential technical foundations governing professional architectural planning.
             </p>
           </div>
@@ -324,7 +324,7 @@ export default function HospitalityProjectsPage() {
                 <div className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400">
                   <FontAwesomeIcon icon={pillar.icon} className="text-xs" />
                 </div>
-                <h4 className="text-xs font-bold uppercase tracking-wider">{pillar.title}</h4>
+                <h4 className="text-xs font-bold tracking-wider">{pillar.title}</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-light">
                   {pillar.desc}
                 </p>
@@ -338,16 +338,16 @@ export default function HospitalityProjectsPage() {
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-24 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 border-b border-gray-200 mb-10 gap-4">
           <div>
-            <h2 className="text-2xl uppercase tracking-widest text-gray-900 font-light">
+            <h2 className="text-2xl tracking-widest text-gray-900 font-light">
               RECOMMENDED LUMINAIRE ECOSYSTEM
             </h2>
-            <p className="text-xs text-gray-500 font-mono uppercase tracking-wider mt-1">
+            <p className="text-xs text-gray-500 font-mono tracking-wider mt-1">
               German-engineered precision fixtures perfectly suited for luxury spaces.
             </p>
           </div>
           <Link 
             href="/products"
-            className="text-xs font-bold uppercase tracking-widest text-[#005288] hover:underline"
+            className="text-xs font-bold tracking-widest text-[#005288] hover:underline"
           >
             Explore Catalog &rarr;
           </Link>
@@ -391,7 +391,7 @@ export default function HospitalityProjectsPage() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-contain w-full h-full transition-transform duration-500 group-hover:scale-102"
                 />
-                <span className="absolute top-4 left-4 bg-white border border-gray-150 font-mono text-[8px] font-bold px-2.5 py-1 tracking-wider uppercase">
+                <span className="absolute top-4 left-4 bg-white border border-gray-150 font-mono text-[8px] font-bold px-2.5 py-1 tracking-wider">
                   {prod.tag}
                 </span>
               </div>
@@ -409,7 +409,7 @@ export default function HospitalityProjectsPage() {
                   <span className="text-[#005288] group-hover:underline">VIEW SPECIFICATIONS &rarr;</span>
                   <Link 
                     href={prod.link} 
-                    className="bg-[#005288] text-white hover:bg-[#003c64] px-4 py-2 uppercase tracking-widest transition-all rounded-none shadow-sm"
+                    className="bg-[#005288] text-white hover:bg-[#003c64] px-4 py-2 tracking-widest transition-all rounded-none shadow-sm"
                   >
                     CONFIGURATOR
                   </Link>
@@ -424,10 +424,10 @@ export default function HospitalityProjectsPage() {
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-24 relative z-10">
         <div className="border border-gray-250 p-8 md:p-12 bg-white flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-sm">
           <div className="max-w-2xl space-y-4">
-            <span className="text-[9px] font-mono font-bold uppercase tracking-[0.25em] text-gray-400 block">
+            <span className="text-[9px] font-mono font-bold tracking-[0.25em] text-gray-400 block">
               DIALUX PLANNING & TECHNICAL CATALOGS
             </span>
-            <h3 className="text-2xl uppercase tracking-widest text-gray-900 font-light font-sans leading-tight">
+            <h3 className="text-2xl tracking-widest text-gray-900 font-light font-sans leading-tight">
               Schedule a Professional Lighting Consultation
             </h3>
             <p className="text-xs text-gray-500 leading-relaxed font-light">
@@ -438,14 +438,14 @@ export default function HospitalityProjectsPage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <button 
               onClick={() => alert('Hospitality Lighting Plan brochure will be downloaded as a PDF.')}
-              className="border border-gray-300 hover:border-gray-400 bg-white text-gray-700 text-xs font-bold uppercase tracking-widest px-6 py-4 transition-all flex items-center justify-center gap-2 group shadow-sm rounded-none font-sans"
+              className="border border-gray-300 hover:border-gray-400 bg-white text-gray-700 text-xs font-bold tracking-widest px-6 py-4 transition-all flex items-center justify-center gap-2 group shadow-sm rounded-none font-sans"
             >
               <FontAwesomeIcon icon={faFilePdf} className="text-gray-500" />
               PLANNING BROCHURE
             </button>
             <button 
               onClick={() => alert('DIALux ULD databases are available for direct access. Please contact Megaman Engineering.')}
-              className="bg-[#005288] text-white hover:bg-[#003c64] text-xs font-bold uppercase tracking-widest px-6 py-4 transition-all flex items-center justify-center gap-2 shadow-sm rounded-none font-sans"
+              className="bg-[#005288] text-white hover:bg-[#003c64] text-xs font-bold tracking-widest px-6 py-4 transition-all flex items-center justify-center gap-2 shadow-sm rounded-none font-sans"
             >
               <FontAwesomeIcon icon={faBookOpen} />
               DOWNLOAD CAD FILES

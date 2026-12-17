@@ -205,24 +205,24 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div className="max-w-3xl space-y-6">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-blue-400 hover:text-blue-300 transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-blue-400 hover:text-blue-300 transition-colors"
             >
               <FontAwesomeIcon icon={faArrowLeft} /> Back to Projects
             </Link>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-wider text-blue-400">
+              <div className="flex items-center gap-2.5 font-mono text-[9px] tracking-wider text-blue-400">
                 <FontAwesomeIcon icon={faBuilding} className="opacity-80" />
                 <span>{getApplicationLabel(project.applicationType)} Application Study</span>
               </div>
               {!project.hideTitle && project.title && (
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-light uppercase tracking-widest leading-none">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-widest leading-none">
                   {project.title}
                 </h1>
               )}
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gray-300">
+            <div className="flex items-center gap-2 font-mono text-xs tracking-wider text-gray-300">
               <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#005288]" />
               <span>{project.location}</span>
             </div>
@@ -234,7 +234,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-16 md:mt-24 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           <div className="lg:col-span-8 space-y-6">
-            <h2 className="text-base md:text-lg font-bold font-mono uppercase tracking-[0.2em] text-[#005288]">
+            <h2 className="text-base md:text-lg font-bold font-mono tracking-[0.2em] text-[#005288]">
               PROJECT OVERVIEW & NARRATIVE
             </h2>
             <p className="text-gray-600 font-light text-base md:text-lg leading-relaxed whitespace-pre-line">
@@ -246,7 +246,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           <div className="lg:col-span-4 bg-white border border-gray-200 p-6 md:p-8 space-y-6 shadow-sm">
-            <h3 className="text-xs font-bold font-mono uppercase tracking-widest text-gray-900 border-b border-gray-150 pb-2.5">
+            <h3 className="text-xs font-bold font-mono tracking-widest text-gray-900 border-b border-gray-150 pb-2.5">
               Technical Details
             </h3>
             <div className="space-y-4 text-xs font-mono text-gray-600">
@@ -266,7 +266,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {/* Dynamic Content Image Rows Section */}
       {project.contentRows && project.contentRows.length > 0 && (
         <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-16 md:mt-24 space-y-8 md:space-y-12 relative z-10">
-          <h2 className="text-base md:text-lg font-bold font-mono uppercase tracking-[0.2em] text-[#005288] border-b border-gray-200 pb-3">
+          <h2 className="text-base md:text-lg font-bold font-mono tracking-[0.2em] text-[#005288] border-b border-gray-200 pb-3">
             GALLERY & APPLICATION DETAIL SCENES
           </h2>
 
@@ -388,10 +388,10 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-24 relative z-10">
         <div className="bg-slate-950 border border-slate-900 text-white p-8 md:p-12 relative shadow-lg">
           <div className="max-w-3xl space-y-4 mb-12">
-            <h3 className="text-2xl uppercase tracking-widest font-light">
+            <h3 className="text-2xl tracking-widest font-light">
               ARCHITECTURAL INTEGRITY
             </h3>
-            <p className="text-xs text-slate-400 font-mono uppercase tracking-wider">
+            <p className="text-xs text-slate-400 font-mono tracking-wider">
               MEGAMAN<sup>®</sup> system parameters governing advanced project layouts.
             </p>
           </div>
@@ -423,7 +423,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                 <div className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400">
                   <FontAwesomeIcon icon={pillar.icon} className="text-xs" />
                 </div>
-                <h4 className="text-xs font-bold uppercase tracking-wider">{pillar.title}</h4>
+                <h4 className="text-xs font-bold tracking-wider">{pillar.title}</h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-light">
                   {pillar.desc}
                 </p>

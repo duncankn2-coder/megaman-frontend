@@ -1623,7 +1623,7 @@ export default function FamilyDetailClient({
       {/* Dynamic Breadcrumbs with clean gray border */}
       <nav className="border-b border-gray-200 bg-gray-50 py-5 relative">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-          <div className="flex items-center space-x-3 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <div className="flex items-center space-x-3 text-sm font-bold tracking-wider text-gray-500">
             <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             <span className="text-gray-300">/</span>
             <Link href="/products" className="hover:text-[#005288] transition-colors">Products</Link>
@@ -1664,7 +1664,7 @@ export default function FamilyDetailClient({
                 ) : (
                   <div className="text-gray-300 flex flex-col items-center">
                     <FontAwesomeIcon icon={faLightbulb} className="text-5xl text-gray-300 mb-3" />
-                    <span className="text-[10px] tracking-widest uppercase font-bold text-gray-400">MEGAMAN<sup>®</sup> VISUAL GALLERY</span>
+                    <span className="text-[10px] tracking-widest font-bold text-gray-400">MEGAMAN<sup>®</sup> VISUAL GALLERY</span>
                   </div>
                 )}
 
@@ -1716,7 +1716,7 @@ export default function FamilyDetailClient({
             <div className="lg:col-span-5 flex flex-col justify-between h-full">
               <div>
 
-                <h1 className="text-4xl lg:text-5xl font-light uppercase tracking-widest text-gray-900 leading-none mb-6">
+                <h1 className="text-4xl lg:text-5xl font-light tracking-widest text-gray-900 leading-none mb-6">
                   {family.name}
                 </h1>
 
@@ -1733,7 +1733,7 @@ export default function FamilyDetailClient({
                 )}
 
                 {/* Technical Characteristics Grid (RZB Toledo Features style) */}
-                <h3 className="text-xs md:text-sm font-bold uppercase tracking-widest text-gray-400 mb-4 pb-2 border-b border-gray-150">
+                <h3 className="text-xs md:text-sm font-bold tracking-widest text-gray-400 mb-4 pb-2 border-b border-gray-150">
                   Key Features
                 </h3>
                 <div className="grid grid-cols-1 gap-3.5">
@@ -1805,7 +1805,7 @@ export default function FamilyDetailClient({
                         return (
                           <span
                             key={symbol.id}
-                            className={`px-3 py-1 text-xs md:text-sm font-mono uppercase tracking-wider ${symbol.isHighlighted
+                            className={`px-3 py-1 text-xs md:text-sm font-mono tracking-wider ${symbol.isHighlighted
                               ? 'text-[#005288] bg-[#005288]/10 font-bold'
                               : 'bg-gray-100 text-gray-700 font-medium'
                               }`}
@@ -1821,14 +1821,14 @@ export default function FamilyDetailClient({
                 <div className="flex flex-col gap-2.5">
                   <a
                     href="#variants"
-                    className="bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 transition-all duration-300 shadow-sm text-center"
+                    className="bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-wider px-6 py-3.5 transition-all duration-300 shadow-sm text-center"
                   >
                     Configure {family.products?.length || 0} Models &darr;
                   </a>
                   {accessoriesList.length > 0 && (
                     <a
                       href="#accessories"
-                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm text-center inline-flex items-center justify-center gap-2"
+                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm text-center inline-flex items-center justify-center gap-2"
                     >
                       <FontAwesomeIcon icon={faCogs} className="text-xs" />
                       View {accessoriesList.length} {accessoriesList.length === 1 ? 'Accessory' : 'Accessories'} &darr;
@@ -1838,7 +1838,7 @@ export default function FamilyDetailClient({
                     <button
                       type="button"
                       onClick={() => handleDownloadFile(family.datasheet!.uploadedPdf, `${family.name} Family Datasheet`)}
-                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center cursor-pointer"
+                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faFilePdf} className="text-xs" />
                       Family Datasheet
@@ -1847,7 +1847,7 @@ export default function FamilyDetailClient({
                     <Link
                       href={`/families/${family.slug || family.id}/datasheet`}
                       target="_blank"
-                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center"
+                      className="bg-white border border-[#005288] text-[#005288] hover:bg-[#005288] hover:text-white text-xs font-bold tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center"
                     >
                       <FontAwesomeIcon icon={faFilePdf} className="text-xs" />
                       Family Datasheet
@@ -1857,7 +1857,7 @@ export default function FamilyDetailClient({
                     <button
                       type="button"
                       onClick={() => handleDownloadFile(family.userManual, `${family.name} User Manual`)}
-                      className="bg-white border border-gray-300 text-gray-700 hover:border-[#005288] hover:text-[#005288] text-xs font-bold uppercase tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center cursor-pointer"
+                      className="bg-white border border-gray-300 text-gray-700 hover:border-[#005288] hover:text-[#005288] text-xs font-bold tracking-wider px-6 py-2.5 transition-all duration-300 shadow-sm inline-flex items-center justify-center gap-2 text-center cursor-pointer"
                     >
                       <FontAwesomeIcon icon={faDownload} className="text-xs" />
                       User Manual
@@ -1986,7 +1986,7 @@ export default function FamilyDetailClient({
                         <div className="pt-4">
                           <Link
                             href={block.linkUrl}
-                            className="bg-[#005288] hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
+                            className="bg-[#005288] hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                           >
                             <FontAwesomeIcon icon={faProjectDiagram} />
                             {block.linkText}
@@ -2055,12 +2055,12 @@ export default function FamilyDetailClient({
 
                         <div>
                           <div className="flex gap-4 items-center font-mono">
-                            <span className="text-[10px] uppercase font-bold text-[#005288] tracking-widest">PROJECT REFERENCE</span>
+                            <span className="text-[10px] font-bold text-[#005288] tracking-widest">PROJECT REFERENCE</span>
                             <span className="h-[1px] w-8 bg-gray-200"></span>
-                            <span className="text-[9px] text-gray-400 tracking-wider uppercase">{proj.location || 'GLOBAL'}</span>
+                            <span className="text-[9px] text-gray-400 tracking-wider">{proj.location || 'GLOBAL'}</span>
                           </div>
                           <Link href={`/projects/${proj.slug}`}>
-                            <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mt-2 mb-3 hover:text-[#005288] transition-colors cursor-pointer">{proj.title}</h3>
+                            <h3 className="text-xl tracking-widest font-bold text-gray-900 mt-2 mb-3 hover:text-[#005288] transition-colors cursor-pointer">{proj.title}</h3>
                           </Link>
                           <p className="text-xs text-gray-500 font-light leading-relaxed whitespace-pre-line">
                             {renderInlineLinks(proj.description, {
@@ -2161,13 +2161,13 @@ export default function FamilyDetailClient({
                               className="object-contain w-full h-full sharpen-media"
                             />
                           ) : (
-                            <div className="text-gray-300 font-mono text-xs uppercase tracking-widest">MEGAMAN<sup>®</sup> Optic</div>
+                            <div className="text-gray-300 font-mono text-xs tracking-widest">MEGAMAN<sup>®</sup> Optic</div>
                           )}
                         </div>
 
                         <div className="p-6 flex-grow flex flex-col justify-between">
                           <div>
-                            <h3 className="text-base font-bold uppercase text-gray-900 tracking-wider mb-2">{p.name}</h3>
+                            <h3 className="text-base font-bold text-gray-900 tracking-wider mb-2">{p.name}</h3>
                             {p.description && (
                               <p className="text-xs text-gray-500 font-light line-clamp-3 mb-4 leading-relaxed">
                                 {p.description}
@@ -2198,7 +2198,7 @@ export default function FamilyDetailClient({
                             {familyId && (
                               <Link
                                 href={`/families/${familyId}`}
-                                className="mt-6 w-full bg-gray-50 border border-gray-200 text-gray-700 hover:text-white hover:bg-[#005288] hover:border-[#005288] py-2.5 text-[9px] uppercase font-bold tracking-widest flex items-center justify-center gap-2 transition-all"
+                                className="mt-6 w-full bg-gray-50 border border-gray-200 text-gray-700 hover:text-white hover:bg-[#005288] hover:border-[#005288] py-2.5 text-[9px] font-bold tracking-widest flex items-center justify-center gap-2 transition-all"
                               >
                                 View Series Range &rarr;
                               </Link>
@@ -2224,8 +2224,8 @@ export default function FamilyDetailClient({
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-gray-200">
             <div>
-              <h2 className="text-xl uppercase tracking-widest text-gray-900 font-light">TECHNICAL CONFIGURATIONS</h2>
-              <p className="text-[11px] text-gray-500 mt-1 uppercase tracking-wider">Configure specific technical MM Code variants of the {family.name} series.</p>
+              <h2 className="text-xl tracking-widest text-gray-900 font-light">TECHNICAL CONFIGURATIONS</h2>
+              <p className="text-[11px] text-gray-500 mt-1 tracking-wider">Configure specific technical MM Code variants of the {family.name} series.</p>
             </div>
 
             {/* Filter controls */}
@@ -2346,13 +2346,13 @@ export default function FamilyDetailClient({
           {filteredSkus.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
               <FontAwesomeIcon icon={faSlidersH} className="text-gray-300 text-3xl mb-3" />
-              <p className="text-xs uppercase tracking-widest font-mono">No models matching the filters found.</p>
+              <p className="text-xs tracking-widest font-mono">No models matching the filters found.</p>
             </div>
           ) : (
             <div className="overflow-x-auto lg:overflow-visible">
               <table className="w-full text-left border-collapse font-mono">
                 <thead className="sticky top-[68px] lg:top-[76px] z-30 bg-gray-100 shadow-md">
-                  <tr className="border-b border-gray-300 bg-gray-100 text-xs font-bold text-gray-700 uppercase tracking-wider">
+                  <tr className="border-b border-gray-300 bg-gray-100 text-xs font-bold text-gray-700 tracking-wider">
                     {(() => {
                       const renderSortableHeaderCell = (paramKey: string, label: string, isCenter = false) => {
                         const isActive = sortConfig?.key === paramKey;
@@ -2720,12 +2720,12 @@ export default function FamilyDetailClient({
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="w-2 h-2 rounded-full bg-[#005288]"></span>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#005288] font-bold">Compatible Optional Parts</span>
+                  <span className="text-[10px] font-mono tracking-widest text-[#005288] font-bold">Compatible Optional Parts</span>
                 </div>
-                <h2 className="text-xl uppercase tracking-widest text-gray-900 font-light flex items-center gap-2.5">
+                <h2 className="text-xl tracking-widest text-gray-900 font-light flex items-center gap-2.5">
                   ACCESSORIES &amp; OPTIONAL PARTS
                 </h2>
-                <p className="text-[11px] text-gray-500 mt-1 uppercase tracking-wider">
+                <p className="text-[11px] text-gray-500 mt-1 tracking-wider">
                   Optional and compatible accessories, mounts, sensors, and optics for the {family.name} series.
                 </p>
               </div>
@@ -2762,7 +2762,7 @@ export default function FamilyDetailClient({
               <div className="overflow-x-auto border border-gray-200 shadow-xs bg-white">
                 <table className="w-full text-left border-collapse text-xs font-mono">
                   <thead>
-                    <tr className="bg-gray-50/90 border-b border-gray-200 text-gray-700 font-sans font-semibold text-[11px] uppercase tracking-wider">
+                    <tr className="bg-gray-50/90 border-b border-gray-200 text-gray-700 font-sans font-semibold text-[11px] tracking-wider">
                       <th className="py-3 px-4 w-20 text-center">Image</th>
                       <th className="py-3 px-4 min-w-[140px]">Model No.</th>
                       <th className="py-3 px-4 min-w-[120px]">MM Code</th>
@@ -2904,7 +2904,7 @@ export default function FamilyDetailClient({
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center gap-2">
                             {mmCode && mmCode !== '—' && (
-                              <span className="text-[10px] font-mono font-bold bg-[#005288]/10 text-[#005288] px-2 py-0.5 rounded tracking-wider uppercase">
+                              <span className="text-[10px] font-mono font-bold bg-[#005288]/10 text-[#005288] px-2 py-0.5 rounded tracking-wider">
                                 MM CODE: {mmCode}
                               </span>
                             )}
@@ -2925,7 +2925,7 @@ export default function FamilyDetailClient({
                   </div>
 
                   {/* Technical Drawer Tabs Bar (RZB Style Light Re-Themed) */}
-                  <div className="flex border-b border-gray-200 bg-gray-50 px-8 text-xs font-bold uppercase tracking-widest font-sans">
+                  <div className="flex border-b border-gray-200 bg-gray-50 px-8 text-xs font-bold tracking-widest font-sans">
                     <button
                       onClick={() => setActiveModalTab('overview')}
                       className={`py-4 px-6 border-b-2 transition-all cursor-pointer flex items-center gap-2 ${activeModalTab === 'overview'
@@ -3012,10 +3012,10 @@ export default function FamilyDetailClient({
                                   return (
                                     <div className="bg-gray-50 border border-gray-200 p-3 flex flex-col items-center justify-center shadow-sm relative group overflow-hidden">
                                       <div className="w-full flex items-center justify-between border-b border-gray-200/80 pb-1.5 mb-2">
-                                        <span className="text-[9px] font-bold uppercase tracking-widest text-[#005288] font-sans">
+                                        <span className="text-[9px] font-bold tracking-widest text-[#005288] font-sans">
                                           Dimensional Line Drawing
                                         </span>
-                                        <span className="text-[8px] font-mono text-gray-400 uppercase">
+                                        <span className="text-[8px] font-mono text-gray-400">
                                           CAD Outline
                                         </span>
                                       </div>
@@ -3044,7 +3044,7 @@ export default function FamilyDetailClient({
                               </div>
 
                               <div className="md:col-span-7 space-y-4">
-                                <h4 className="text-xs font-bold uppercase tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
+                                <h4 className="text-xs font-bold tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
                                   Key Features
                                 </h4>
                                 {family.features && family.features.length > 0 ? (
@@ -3078,7 +3078,7 @@ export default function FamilyDetailClient({
                                   if (drawerSymbols.length === 0) return null;
                                   return (
                                     <div className="pt-4 border-t border-gray-200 space-y-2">
-                                      <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] font-sans">
+                                      <h4 className="text-[10px] font-bold tracking-widest text-[#005288] font-sans">
                                         Certifications & Features
                                       </h4>
                                       <div className="flex flex-wrap gap-3 items-center">
@@ -3106,7 +3106,7 @@ export default function FamilyDetailClient({
                                           return (
                                             <span
                                               key={symbol.id}
-                                              className={`px-3 py-1 text-xs font-mono uppercase tracking-wider ${symbol.isHighlighted
+                                              className={`px-3 py-1 text-xs font-mono tracking-wider ${symbol.isHighlighted
                                                 ? 'text-[#005288] bg-[#005288]/10 font-bold'
                                                 : 'bg-gray-100 text-gray-700 font-medium'
                                                 }`}
@@ -3194,7 +3194,7 @@ export default function FamilyDetailClient({
                             <>
                               {/* Table 1: Electrical Data */}
                               <div className="space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
+                                <h4 className="text-[10px] font-bold tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
                                   Electrical Data
                                 </h4>
                                 <div className="border border-gray-250 overflow-hidden shadow-sm">
@@ -3220,7 +3220,7 @@ export default function FamilyDetailClient({
 
                               {/* Table 2: Product Data */}
                               <div className="space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
+                                <h4 className="text-[10px] font-bold tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
                                   Product Data
                                 </h4>
                                 <div className="border border-gray-250 overflow-hidden shadow-sm">
@@ -3258,7 +3258,7 @@ export default function FamilyDetailClient({
                               {/* Symbols & Certifications */}
                               {drawerSymbols && drawerSymbols.length > 0 && (
                                 <div className="space-y-2">
-                                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
+                                  <h4 className="text-[10px] font-bold tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
                                     Features & Certifications
                                   </h4>
                                   <div className="py-2 flex flex-wrap items-center gap-3">
@@ -3273,7 +3273,7 @@ export default function FamilyDetailClient({
                                         );
                                       }
                                       return (
-                                        <span key={symbol.id} className={`px-2.5 py-1 text-xs font-mono uppercase tracking-wider ${symbol.isHighlighted ? 'text-[#005288] bg-[#005288]/10 font-bold' : 'bg-gray-100 text-gray-700 font-medium'}`} title={symbol.name}>
+                                        <span key={symbol.id} className={`px-2.5 py-1 text-xs font-mono tracking-wider ${symbol.isHighlighted ? 'text-[#005288] bg-[#005288]/10 font-bold' : 'bg-gray-100 text-gray-700 font-medium'}`} title={symbol.name}>
                                           {symbol.name}
                                         </span>
                                       );
@@ -3284,7 +3284,7 @@ export default function FamilyDetailClient({
 
                               {/* Table 3: Performance Data */}
                               <div className="space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
+                                <h4 className="text-[10px] font-bold tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
                                   Performance Data
                                 </h4>
                                 <div className="border border-gray-250 overflow-hidden shadow-sm">
@@ -3325,7 +3325,7 @@ export default function FamilyDetailClient({
 
                               {/* Table 4: Product Dimensions */}
                               <div className="space-y-2">
-                                <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
+                                <h4 className="text-[10px] font-bold tracking-widest text-[#005288] pb-1 border-b border-gray-200 font-sans">
                                   Product Dimensions
                                 </h4>
                                 <div className="border border-gray-250 overflow-hidden shadow-sm">
@@ -3473,7 +3473,7 @@ export default function FamilyDetailClient({
                                 <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3 text-gray-400">
                                   <FontAwesomeIcon icon={faInfoCircle} className="text-xl" />
                                 </div>
-                                <h5 className="text-xs font-bold uppercase tracking-wider text-gray-600 font-sans">
+                                <h5 className="text-xs font-bold tracking-wider text-gray-600 font-sans">
                                   No Photometrics or CAD Files Available
                                 </h5>
                                 <p className="text-[11px] text-gray-400 mt-1 max-w-sm mx-auto">
@@ -3491,10 +3491,10 @@ export default function FamilyDetailClient({
                               {hasAnyDiagram && (
                                 <div className="space-y-4">
                                   <div className="flex items-center justify-between border-b border-gray-200 pb-2">
-                                    <h4 className="text-xs font-bold uppercase tracking-widest text-[#005288] font-sans">
+                                    <h4 className="text-xs font-bold tracking-widest text-[#005288] font-sans">
                                       Photometric & Technical Diagrams
                                     </h4>
-                                    <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider">
+                                    <span className="text-[10px] font-mono text-gray-400 tracking-wider">
                                       Optical Specs & Distribution
                                     </span>
                                   </div>
@@ -3519,10 +3519,10 @@ export default function FamilyDetailClient({
                                         <div key={specFile.id || `spectrum-${specIdx}-${filename}`} className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
                                           <div>
                                             <div className="flex items-center justify-between gap-2 mb-2">
-                                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-800 font-sans">
+                                              <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
                                                 Light Spectrum Graph
                                               </span>
-                                              <span className="text-[8px] font-mono uppercase bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100 font-bold whitespace-nowrap shrink-0">
+                                              <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100 font-bold whitespace-nowrap shrink-0">
                                                 {cctTag}
                                               </span>
                                             </div>
@@ -3558,10 +3558,10 @@ export default function FamilyDetailClient({
                                       <div className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
                                         <div>
                                           <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-800 font-sans">
+                                            <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
                                               Photometric Polar Diagram
                                             </span>
-                                            <span className="text-[8px] font-mono uppercase bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
+                                            <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
                                               POLAR
                                             </span>
                                           </div>
@@ -3596,10 +3596,10 @@ export default function FamilyDetailClient({
                                       <div className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
                                         <div>
                                           <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-800 font-sans">
+                                            <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
                                               Beam Angle Diagram
                                             </span>
-                                            <span className="text-[8px] font-mono uppercase bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
+                                            <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
                                               CONE
                                             </span>
                                           </div>
@@ -3640,7 +3640,7 @@ export default function FamilyDetailClient({
                                   {/* CAD & Architectural Databases */}
                                   {hasCadFiles && (
                                     <div className="space-y-4">
-                                      <h4 className="text-xs font-bold uppercase tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
+                                      <h4 className="text-xs font-bold tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
                                         CAD & Architectural Databases
                                       </h4>
 
@@ -3679,7 +3679,7 @@ export default function FamilyDetailClient({
                                   {/* Technical Documents */}
                                   {hasTechDocs && (
                                     <div className="space-y-4">
-                                      <h4 className="text-xs font-bold uppercase tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
+                                      <h4 className="text-xs font-bold tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
                                         Technical Documents
                                       </h4>
                                       <div className="grid grid-cols-1 gap-2 text-xs">
@@ -3778,7 +3778,7 @@ export default function FamilyDetailClient({
                           {userManualFile && (
                             <button
                               onClick={() => handleDownloadFile(userManualFile, `${activeDrawerProduct.name} User Manual`)}
-                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm inline-flex items-center"
+                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm inline-flex items-center"
                             >
                               <FontAwesomeIcon icon={faDownload} className="mr-2 text-gray-500" />
                               DOWNLOAD MANUAL
@@ -3787,7 +3787,7 @@ export default function FamilyDetailClient({
                           {pdfFile ? (
                             <button
                               onClick={() => handleDownloadFile(pdfFile, '')}
-                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm"
+                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm"
                             >
                               <FontAwesomeIcon icon={faFilePdf} className="mr-2 text-gray-500" />
                               DOWNLOAD DATASHEET
@@ -3796,7 +3796,7 @@ export default function FamilyDetailClient({
                             <Link
                               href={pdfLink}
                               target="_blank"
-                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm inline-flex items-center justify-center"
+                              className="bg-white border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold tracking-widest px-4 py-2.5 rounded-none transition-all cursor-pointer font-sans shadow-sm inline-flex items-center justify-center"
                             >
                               <FontAwesomeIcon icon={faFilePdf} className="mr-2 text-gray-500" />
                               DOWNLOAD DATASHEET
@@ -3825,7 +3825,7 @@ export default function FamilyDetailClient({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-full flex items-center justify-between pb-3 mb-4 border-b border-gray-200">
-              <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wider font-mono">
+              <h4 className="text-sm font-semibold text-gray-900 tracking-wider font-mono">
                 {previewAccessoryImage.title}
               </h4>
               <button

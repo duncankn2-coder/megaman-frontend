@@ -141,11 +141,11 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 APPLICATIONS IN LIGHT
               </span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               SHAPING <span className="font-bold text-[#005288] text-white">SPACES</span>
             </h1>
             <p className="text-gray-300 font-light text-sm md:text-base leading-relaxed">
@@ -154,7 +154,7 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
           </div>
         </div>
 
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           PROJECT DATABASE • GLOBAL REFERENCES
         </div>
       </section>
@@ -164,7 +164,7 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
         
         {/* Title & Description */}
         <div className="max-w-3xl space-y-4 mb-12">
-          <h2 className="text-3xl md:text-4xl font-light uppercase tracking-widest text-gray-900">
+          <h2 className="text-3xl md:text-4xl font-light tracking-widest text-gray-900">
             Projects
           </h2>
           <p className="text-gray-500 font-light text-sm md:text-base leading-relaxed">
@@ -174,7 +174,7 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
 
         {/* 3. Filter of application type */}
         <div className="border-b border-gray-200 pb-6 mb-12">
-          <div className="flex flex-wrap gap-2 md:gap-4 font-mono text-xs uppercase tracking-widest">
+          <div className="flex flex-wrap gap-2 md:gap-4 font-mono text-xs tracking-widest">
             {CATEGORY_FILTERS.map((filter) => {
               const isActive = selectedFilter === filter.value;
               return (
@@ -218,10 +218,10 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
 
                 {/* Content at the bottom-left */}
                 <div className="absolute bottom-6 left-6 right-6 flex flex-col space-y-1.5 pointer-events-none">
-                  <h3 className="text-white text-lg font-bold uppercase tracking-wide leading-tight group-hover:text-blue-300 transition-colors duration-300">
+                  <h3 className="text-white text-lg font-bold tracking-wide leading-tight group-hover:text-blue-300 transition-colors duration-300">
                     {project.title}
                   </h3>
-                  <span className="text-gray-300 text-xs font-mono uppercase tracking-wider">
+                  <span className="text-gray-300 text-xs font-mono tracking-wider">
                     {project.location}
                   </span>
                 </div>
@@ -230,7 +230,7 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
           </div>
         ) : (
           <div className="text-center py-20 bg-white border border-gray-200">
-            <span className="text-xs uppercase tracking-widest font-mono text-gray-400 block mb-2">No projects found</span>
+            <span className="text-xs tracking-widest font-mono text-gray-400 block mb-2">No projects found</span>
             <p className="text-xs text-gray-500 font-light">Add projects or select a different category filter.</p>
           </div>
         )}

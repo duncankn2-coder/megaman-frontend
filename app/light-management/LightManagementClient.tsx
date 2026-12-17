@@ -155,9 +155,9 @@ function renderLexicalNodes(nodes: any[], keyPrefix = 'lex'): React.ReactNode {
       const tag = node.tag || 'h2';
       const cls =
         tag === 'h1'
-          ? 'text-3xl font-light uppercase tracking-wide text-gray-900 mt-6 mb-3'
+          ? 'text-3xl font-light tracking-wide text-gray-900 mt-6 mb-3'
           : tag === 'h2'
-            ? 'text-2xl font-light uppercase tracking-wide text-gray-900 mt-5 mb-3'
+            ? 'text-2xl font-light tracking-wide text-gray-900 mt-5 mb-3'
             : 'text-lg font-medium text-gray-900 mt-4 mb-2';
       const Tag = (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tag) ? tag : 'h3') as keyof React.JSX.IntrinsicElements;
       return <Tag key={key} className={cls}>{renderLexicalNodes(node.children || [], key)}</Tag>;
@@ -285,7 +285,7 @@ function CarouselBlock({ block }: { block: any }) {
             {!activeSlide?.hideButton && activeSlide?.ctaLink && (
               <Link
                 href={activeSlide.ctaLink}
-                className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs uppercase font-bold tracking-widest px-6 py-3 transition-colors"
+                className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-widest px-6 py-3 transition-colors"
               >
                 {activeSlide.ctaText || 'Explore'}
                 <FontAwesomeIcon icon={faArrowRight} />
@@ -451,7 +451,7 @@ export default function LightManagementClient({
           )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent flex items-center">
             <div className="container mx-auto px-6 md:px-12 max-w-7xl text-white py-12">
-              <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-gray-300 mb-3">
+              <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.2em] text-gray-300 mb-3">
                 <Link href="/products?category=Light%20Management" className="hover:text-white transition-colors">
                   Light Management
                 </Link>
@@ -470,7 +470,7 @@ export default function LightManagementClient({
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={heroCtaLink}
-                  className="bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold uppercase tracking-widest px-7 py-3.5 transition-colors inline-flex items-center gap-2 shadow-sm"
+                  className="bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-widest px-7 py-3.5 transition-colors inline-flex items-center gap-2 shadow-sm"
                 >
                   {heroCtaText}
                   <FontAwesomeIcon icon={faArrowRight} />
@@ -480,7 +480,7 @@ export default function LightManagementClient({
                     href={brochureUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/40 text-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors inline-flex items-center gap-2"
+                    className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/40 text-white text-xs font-bold tracking-widest px-6 py-3.5 transition-colors inline-flex items-center gap-2"
                   >
                     <FontAwesomeIcon icon={faFilePdf} />
                     Download Brochure
@@ -493,7 +493,7 @@ export default function LightManagementClient({
       ) : (
         <section className="relative bg-gradient-to-br from-[#002845] via-[#003f6b] to-[#005288] text-white py-16 md:py-24 overflow-hidden">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl relative z-10">
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-blue-200 mb-4">
+            <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.2em] text-blue-200 mb-4">
               <Link href="/products?category=Light%20Management" className="hover:text-white transition-colors">
                 Light Management
               </Link>
@@ -512,7 +512,7 @@ export default function LightManagementClient({
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href={heroCtaLink}
-                className="bg-white text-[#005288] hover:bg-gray-100 text-xs font-bold uppercase tracking-widest px-7 py-3.5 transition-colors inline-flex items-center gap-2 shadow-sm"
+                className="bg-white text-[#005288] hover:bg-gray-100 text-xs font-bold tracking-widest px-7 py-3.5 transition-colors inline-flex items-center gap-2 shadow-sm"
               >
                 {heroCtaText}
                 <FontAwesomeIcon icon={faArrowRight} />
@@ -522,7 +522,7 @@ export default function LightManagementClient({
                   href={brochureUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-transparent hover:bg-white/10 border border-white/50 text-white text-xs font-bold uppercase tracking-widest px-6 py-3.5 transition-colors inline-flex items-center gap-2"
+                  className="bg-transparent hover:bg-white/10 border border-white/50 text-white text-xs font-bold tracking-widest px-6 py-3.5 transition-colors inline-flex items-center gap-2"
                 >
                   <FontAwesomeIcon icon={faFilePdf} />
                   Download Brochure
@@ -549,7 +549,7 @@ export default function LightManagementClient({
                     key={item.anchorId}
                     href={`#${item.anchorId}`}
                     onClick={(e) => handleAnchorClick(e, item.anchorId)}
-                    className={`px-3 py-2 text-xs font-semibold uppercase tracking-widest whitespace-nowrap border-b-2 transition-colors ${
+                    className={`px-3 py-2 text-xs font-semibold tracking-widest whitespace-nowrap border-b-2 transition-colors ${
                       isActive
                         ? 'text-[#005288] border-[#005288]'
                         : 'text-gray-600 border-transparent hover:text-[#005288] hover:border-[#005288]/50'
@@ -569,7 +569,7 @@ export default function LightManagementClient({
                       key={item.anchorId}
                       href={`#${item.anchorId}`}
                       onClick={(e) => handleAnchorClick(e, item.anchorId)}
-                      className={`px-3.5 py-2 text-xs font-bold uppercase tracking-widest whitespace-nowrap border transition-colors ${
+                      className={`px-3.5 py-2 text-xs font-bold tracking-widest whitespace-nowrap border transition-colors ${
                         isActive
                           ? 'bg-[#005288] text-white border-[#005288]'
                           : 'text-[#005288] border-[#005288]/30 bg-blue-50/40 hover:bg-[#005288] hover:text-white hover:border-[#005288]'
@@ -589,10 +589,10 @@ export default function LightManagementClient({
       {highlights.length > 0 && (
         <section id="features" className="py-14 md:py-16 bg-white scroll-mt-20">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-            <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
+            <span className="text-[11px] tracking-[0.25em] text-[#005288] font-bold block mb-2">
               System Capabilities
             </span>
-            <h2 className="text-2xl md:text-3xl font-light uppercase tracking-wider text-gray-900 mb-10">
+            <h2 className="text-2xl md:text-3xl font-light tracking-wider text-gray-900 mb-10">
               Key Features &amp; Advantages
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -615,7 +615,7 @@ export default function LightManagementClient({
                         />
                       </div>
                     )}
-                    <h3 className="text-base font-medium uppercase tracking-wide text-gray-900 mb-2">
+                    <h3 className="text-base font-medium tracking-wide text-gray-900 mb-2">
                       {renderWithSup(item.title)}
                     </h3>
                     {item.description && (
@@ -740,7 +740,7 @@ export default function LightManagementClient({
                         {block.linkUrl && (
                           <Link
                             href={block.linkUrl}
-                            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#005288] hover:text-[#003c64]"
+                            className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#005288] hover:text-[#003c64]"
                           >
                             {block.linkText || 'Learn More'}
                             <FontAwesomeIcon icon={faArrowRight} />
@@ -791,7 +791,7 @@ export default function LightManagementClient({
                           {block.linkUrl && (
                             <Link
                               href={block.linkUrl}
-                              className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 transition-colors"
+                              className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-widest px-6 py-3 transition-colors"
                             >
                               {block.linkText || 'Learn More'}
                               <FontAwesomeIcon icon={faArrowRight} />
@@ -900,7 +900,7 @@ export default function LightManagementClient({
                                   </p>
                                 )}
                               </div>
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#005288] mt-3 inline-flex items-center gap-1.5">
+                              <span className="text-[11px] font-bold tracking-wider text-[#005288] mt-3 inline-flex items-center gap-1.5">
                                 View Details <FontAwesomeIcon icon={faArrowRight} className="text-[10px]" />
                               </span>
                             </div>
@@ -976,7 +976,7 @@ export default function LightManagementClient({
                                 {renderWithSup(proj.title || proj.name || 'Reference Project')}
                               </h3>
                               {proj.location && (
-                                <p className="text-xs text-gray-500 mt-1 font-mono uppercase">
+                                <p className="text-xs text-gray-500 mt-1 font-mono">
                                   {proj.location}
                                 </p>
                               )}
@@ -1008,10 +1008,10 @@ export default function LightManagementClient({
         {downloads.length > 0 && (
           <section id="downloads" className="py-12 md:py-16 bg-white scroll-mt-20">
             <div className="container mx-auto px-6 md:px-12 max-w-7xl">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
+              <span className="text-[11px] tracking-[0.25em] text-[#005288] font-bold block mb-2">
                 Technical Documentation
               </span>
-              <h2 className="text-2xl md:text-3xl font-light uppercase tracking-wider text-gray-900 mb-8">
+              <h2 className="text-2xl md:text-3xl font-light tracking-wider text-gray-900 mb-8">
                 Downloads &amp; Brochures
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1048,16 +1048,16 @@ export default function LightManagementClient({
           <div className="container mx-auto px-6 md:px-12 max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-gray-200">
               <div>
-                <span className="text-[11px] uppercase tracking-[0.25em] text-[#005288] font-bold block mb-2">
+                <span className="text-[11px] tracking-[0.25em] text-[#005288] font-bold block mb-2">
                   {renderWithSup(compatibleSubtitle)}
                 </span>
-                <h2 className="text-2xl md:text-4xl font-light uppercase tracking-wider text-gray-900">
+                <h2 className="text-2xl md:text-4xl font-light tracking-wider text-gray-900">
                   {renderWithSup(compatibleTitle)}
                 </h2>
               </div>
               <Link
                 href={viewAllProductsUrl}
-                className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold uppercase tracking-widest px-6 py-3 transition-colors self-start md:self-auto"
+                className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-widest px-6 py-3 transition-colors self-start md:self-auto"
               >
                 Browse All Compatible Products
                 <FontAwesomeIcon icon={faArrowRight} />
@@ -1066,7 +1066,7 @@ export default function LightManagementClient({
 
             {compatibleFamilies.length > 0 && (
               <div className="mb-12">
-                <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 font-bold mb-5 flex items-center gap-2">
+                <h3 className="text-xs font-mono tracking-[0.2em] text-gray-500 font-bold mb-5 flex items-center gap-2">
                   <FontAwesomeIcon icon={faLayerGroup} className="text-[#005288]" />
                   Compatible Product Families
                 </h3>
@@ -1099,7 +1099,7 @@ export default function LightManagementClient({
                               </p>
                             )}
                           </div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#005288] mt-4 inline-flex items-center gap-1.5">
+                          <span className="text-[11px] font-bold tracking-wider text-[#005288] mt-4 inline-flex items-center gap-1.5">
                             Explore Series <FontAwesomeIcon icon={faArrowRight} className="text-[10px]" />
                           </span>
                         </div>
@@ -1112,7 +1112,7 @@ export default function LightManagementClient({
 
             {compatibleProducts.length > 0 && (
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 font-bold mb-5">
+                <h3 className="text-xs font-mono tracking-[0.2em] text-gray-500 font-bold mb-5">
                   Compatible Individual Products
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1140,7 +1140,7 @@ export default function LightManagementClient({
                         <div className="p-4 border-t border-gray-100 flex-1 flex flex-col justify-between">
                           <div>
                             {famObj?.name && (
-                              <span className="text-[10px] font-mono uppercase tracking-wider text-[#005288] block mb-1">
+                              <span className="text-[10px] font-mono tracking-wider text-[#005288] block mb-1">
                                 {renderWithSup(famObj.name)}
                               </span>
                             )}
@@ -1153,7 +1153,7 @@ export default function LightManagementClient({
                               </p>
                             )}
                           </div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#005288] mt-3 inline-flex items-center gap-1.5">
+                          <span className="text-[11px] font-bold tracking-wider text-[#005288] mt-3 inline-flex items-center gap-1.5">
                             View Product <FontAwesomeIcon icon={faArrowRight} className="text-[10px]" />
                           </span>
                         </div>
@@ -1171,7 +1171,7 @@ export default function LightManagementClient({
                 </p>
                 <Link
                   href={viewAllProductsUrl}
-                  className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold uppercase tracking-widest px-7 py-3.5 transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-widest px-7 py-3.5 transition-colors"
                 >
                   Browse Light Management Products
                   <FontAwesomeIcon icon={faArrowRight} />

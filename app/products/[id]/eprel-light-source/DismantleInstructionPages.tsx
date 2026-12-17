@@ -215,7 +215,7 @@ export default function DismantleInstructionPages({
             <div>
               <div className="flex justify-between items-start border-b border-gray-300 pb-2 mb-4">
                 <div className="flex flex-col text-left">
-                  <h1 className="text-xl font-extrabold text-[#009fe3] uppercase tracking-wide">
+                  <h1 className="text-xl font-extrabold text-[#009fe3] tracking-wide">
                     {familyName}
                   </h1>
                   <span className="text-xs font-bold text-gray-800 tracking-wider">
@@ -226,7 +226,7 @@ export default function DismantleInstructionPages({
               </div>
 
               <div className="p-12 border-2 border-dashed border-amber-300 rounded text-center my-12 bg-amber-50">
-                <h3 className="text-sm font-bold text-amber-800 uppercase mb-1">
+                <h3 className="text-sm font-bold text-amber-800 mb-1">
                   Unable to Render PDF Preview directly
                 </h3>
                 <p className="text-xs text-amber-700 max-w-md mx-auto mb-4">

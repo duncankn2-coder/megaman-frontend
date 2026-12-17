@@ -109,7 +109,7 @@ export default async function ProductsPage() {
     });
 
   return (
-    <Suspense fallback={<div className="container mx-auto px-6 py-24 text-center font-mono text-xs uppercase tracking-widest text-gray-400">Loading catalog...</div>}>
+    <Suspense fallback={<div className="container mx-auto px-6 py-24 text-center font-mono text-xs tracking-widest text-gray-400">Loading catalog...</div>}>
       <ProductsCatalog families={filteredFamilies} />
     </Suspense>
   );

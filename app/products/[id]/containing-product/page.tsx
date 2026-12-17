@@ -218,12 +218,12 @@ export default async function ContainingProductDocumentPage({ params, searchPara
             {/* Header */}
             <div className="flex justify-between items-start mb-3">
               <div className="flex flex-col text-left">
-                <h1 className="text-2xl font-normal text-[#009fe3] tracking-wide leading-tight uppercase">
+                <h1 className="text-2xl font-normal text-[#009fe3] tracking-wide leading-tight">
                   {familyName}
                 </h1>
                 <div className="text-xs font-bold text-gray-800 tracking-wide mt-1 flex items-center gap-1 font-mono">
                   <span>{containingProductModel}</span>
-                  <span className="font-sans font-bold uppercase">TECHNICAL DOCUMENT- CONTAINING PRODUCT</span>
+                  <span className="font-sans font-bold">TECHNICAL DOCUMENT- CONTAINING PRODUCT</span>
                 </div>
               </div>
               <div className="flex flex-col items-end">

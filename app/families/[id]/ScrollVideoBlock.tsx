@@ -296,7 +296,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
                   pointerEvents: isVisible ? 'auto' : 'none',
                 }}
               >
-                <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#005288] mb-2">
+                <span className="text-[10px] font-mono font-bold tracking-widest text-[#005288] mb-2">
                   0{idx + 1} / 0{captionsList.length}
                 </span>
 
@@ -319,7 +319,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
                   <div>
                     <Link
                       href={cap.linkUrl}
-                      className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white px-6 py-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md group"
+                      className="inline-flex items-center gap-2 bg-[#005288] hover:bg-[#003c64] text-white px-6 py-3 text-xs font-bold tracking-wider transition-all duration-300 shadow-md group"
                     >
                       <span>{cap.linkText}</span>
                       <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1" />

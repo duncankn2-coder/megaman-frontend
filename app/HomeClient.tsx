@@ -396,7 +396,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                           {!currentSlideData.hideButton && currentSlideData.ctaText && (
                             <div className="pt-2 md:pt-6">
                               <span
-                                className="bg-[#005288] group-hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
+                                className="bg-[#005288] group-hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                               >
                                 <FontAwesomeIcon icon={faArrowRight} />
                                 {currentSlideData.ctaText}
@@ -556,13 +556,13 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                                 className="object-contain w-full h-full sharpen-media"
                               />
                             ) : (
-                              <div className="text-gray-300 font-mono text-xs uppercase tracking-widest">MEGAMAN<sup>®</sup> Optic</div>
+                              <div className="text-gray-300 font-mono text-xs tracking-widest">MEGAMAN<sup>®</sup> Optic</div>
                             )}
                           </div>
 
                           <div className="p-6 flex-grow flex flex-col justify-between">
                             <div>
-                              <h3 className="text-base font-bold uppercase text-gray-900 tracking-wider mb-2">{p.name}</h3>
+                              <h3 className="text-base font-bold text-gray-900 tracking-wider mb-2">{p.name}</h3>
                               {p.description && (
                                 <p className="text-xs text-gray-500 font-light line-clamp-3 mb-4 leading-relaxed">
                                   {p.description}
@@ -605,7 +605,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                               {familyId && (
                                 <Link
                                   href={`/families/${familyId}`}
-                                  className="mt-6 w-full bg-gray-50 border border-gray-200 text-gray-700 hover:text-white hover:bg-[#005288] hover:border-[#005288] py-2.5 text-[9px] uppercase font-bold tracking-widest flex items-center justify-center gap-2 transition-all"
+                                  className="mt-6 w-full bg-gray-50 border border-gray-200 text-gray-700 hover:text-white hover:bg-[#005288] hover:border-[#005288] py-2.5 text-[9px] font-bold tracking-widest flex items-center justify-center gap-2 transition-all"
                                 >
                                   View Series Range &rarr;
                                 </Link>
@@ -728,7 +728,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                           <div className="pt-4">
                             <Link
                               href={block.linkUrl}
-                              className="bg-[#005288] hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
+                              className="bg-[#005288] hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                             >
                               <FontAwesomeIcon icon={faProjectDiagram} />
                               {block.linkText}
@@ -797,12 +797,12 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                           <div>
                             <div className="flex gap-4 items-center font-mono">
-                              <span className="text-[10px] uppercase font-bold text-[#005288] tracking-widest">PROJECT REFERENCE</span>
+                              <span className="text-[10px] font-bold text-[#005288] tracking-widest">PROJECT REFERENCE</span>
                               <span className="h-[1px] w-8 bg-gray-200"></span>
-                              <span className="text-[9px] text-gray-400 tracking-wider uppercase">{proj.location || 'GLOBAL'}</span>
+                              <span className="text-[9px] text-gray-400 tracking-wider">{proj.location || 'GLOBAL'}</span>
                             </div>
                             <Link href={`/projects/${proj.slug}`}>
-                              <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mt-2 mb-3 hover:text-[#005288] transition-colors cursor-pointer">{proj.title}</h3>
+                              <h3 className="text-xl tracking-widest font-bold text-gray-900 mt-2 mb-3 hover:text-[#005288] transition-colors cursor-pointer">{proj.title}</h3>
                             </Link>
                             <p className="text-xs text-gray-500 font-light leading-relaxed whitespace-pre-line">
                               {renderInlineLinks(proj.description, {
@@ -878,7 +878,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                               {article.publishDate ? new Date(article.publishDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'NEWS'}
                             </span>
                           </div>
-                          <h3 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors line-clamp-3">
+                          <h3 className="text-base font-bold tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors line-clamp-3">
                             {article.linkUrl && article.linkUrl !== '#' ? (
                               <a href={article.linkUrl} target="_blank" rel="noopener noreferrer">
                                 {article.title}
@@ -899,7 +899,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                             href={article.linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
+                            className="text-[10px] font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                           >
                             <span>{article.linkText || 'Read Press Release'}</span>
                             <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />
@@ -907,7 +907,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         ) : (
                           <Link
                             href={`/company/news-and-press/${article.id}`}
-                            className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
+                            className="text-[10px] font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                           >
                             <span>{article.linkText || 'Read Press Release'}</span>
                             <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />
@@ -934,16 +934,16 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
           <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto" id="categories-section">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-2 block">
+                <span className="text-[10px] font-bold tracking-[0.25em] text-[#005288] mb-2 block">
                   PORTFOLIO OVERVIEW
                 </span>
-                <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900">
+                <h2 className="text-3xl font-light tracking-widest text-gray-900">
                   PRODUCT <span className="font-bold">CATEGORIES</span>
                 </h2>
               </div>
               <Link
                 href="/products"
-                className="text-xs uppercase tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
+                className="text-xs tracking-widest font-bold border-b border-gray-300 pb-1 hover:border-[#005288] hover:text-[#005288] transition-colors"
               >
                 Browse Catalogues
               </Link>
@@ -954,20 +954,20 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               <div className="border border-gray-200 p-8 flex flex-col justify-between min-h-[380px] bg-white relative group shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="text-[#005288] font-mono text-3xl mb-6">01</div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mb-4">LED LAMPS</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mb-4">LED LAMPS</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed mb-6">
                     Classic lightbulbs, custom linear tubes, warm decorative filaments, and energy-efficient reflector lamps replacing legacy halogens.
                   </p>
                 </div>
                 <div className="border-t border-gray-150 pt-4 flex flex-col justify-between">
-                  <span className="text-[9px] font-mono text-gray-400 uppercase tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
+                  <span className="text-[9px] font-mono text-gray-400 tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
                   <div className="flex justify-between text-[10px] font-mono text-gray-500 border-b border-gray-50 pb-1 mb-2">
                     <span>TOTAL DESIGNS</span>
                     <span className="font-bold text-[#005288]">150+ Lamps</span>
                   </div>
                   <Link
                     href="/products?category=Lamps"
-                    className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
+                    className="text-xs tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
                     Explore Lamps &rarr;
                   </Link>
@@ -977,20 +977,20 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               <div className="border border-gray-200 p-8 flex flex-col justify-between min-h-[380px] bg-white relative group shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="text-[#005288] font-mono text-3xl mb-6">02</div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mb-4">INDOOR SYSTEMS</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mb-4">INDOOR SYSTEMS</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed mb-6">
                     Deep recessed low-glare downlights (UGR &lt; 19), customizable track spotlights, panels, and continuous seamless linear profiles.
                   </p>
                 </div>
                 <div className="border-t border-gray-150 pt-4 flex flex-col justify-between">
-                  <span className="text-[9px] font-mono text-gray-400 uppercase tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
+                  <span className="text-[9px] font-mono text-gray-400 tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
                   <div className="flex justify-between text-[10px] font-mono text-gray-500 border-b border-gray-50 pb-1 mb-2">
                     <span>TOTAL FIXTURES</span>
                     <span className="font-bold text-[#005288]">80+ Downlights</span>
                   </div>
                   <Link
                     href="/products?category=Indoor%20Lighting"
-                    className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
+                    className="text-xs tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
                     Explore Indoor &rarr;
                   </Link>
@@ -1000,20 +1000,20 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               <div className="border border-gray-200 p-8 flex flex-col justify-between min-h-[380px] bg-white relative group shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="text-[#005288] font-mono text-3xl mb-6">03</div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mb-4">OUTDOOR LIGHTING</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mb-4">OUTDOOR LIGHTING</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed mb-6">
                     Heavy-duty floodlights, damp-proof utility battens, bulkheads, and architectural garden bollards designed for high weatherability.
                   </p>
                 </div>
                 <div className="border-t border-gray-150 pt-4 flex flex-col justify-between">
-                  <span className="text-[9px] font-mono text-gray-400 uppercase tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
+                  <span className="text-[9px] font-mono text-gray-400 tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
                   <div className="flex justify-between text-[10px] font-mono text-gray-500 border-b border-gray-50 pb-1 mb-2">
                     <span>PROTECTION RATING</span>
                     <span className="font-bold text-[#005288]">IP65 / IP66</span>
                   </div>
                   <Link
                     href="/products?category=Outdoor%20Lighting"
-                    className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
+                    className="text-xs tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
                     Explore Outdoor &rarr;
                   </Link>
@@ -1023,20 +1023,20 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               <div className="border border-gray-200 p-8 flex flex-col justify-between min-h-[380px] bg-white relative group shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="text-[#005288] font-mono text-3xl mb-6">04</div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mb-4">SMART CONTROLS</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mb-4">SMART CONTROLS</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed mb-6">
                     INGENIUM<sup>®</sup> Matter mesh controllers, sensors, and professional TECOH<sup>®</sup> LED modules for in-fixture specifications.
                   </p>
                 </div>
                 <div className="border-t border-gray-150 pt-4 flex flex-col justify-between">
-                  <span className="text-[9px] font-mono text-gray-400 uppercase tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
+                  <span className="text-[9px] font-mono text-gray-400 tracking-widest font-bold block mb-3">SYSTEM PARAMETERS</span>
                   <div className="flex justify-between text-[10px] font-mono text-gray-500 border-b border-gray-50 pb-1 mb-2">
                     <span>DATABASE STATUS</span>
                     <span className="font-bold text-[#005288]">{productsCount || 24} Active Items</span>
                   </div>
                   <Link
                     href="/products?category=Light%20Management"
-                    className="text-xs uppercase tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
+                    className="text-xs tracking-widest text-[#005288] font-bold mt-2 inline-block hover:text-[#003c64] group-hover:translate-x-1 transition-transform"
                   >
                     Explore Smart &rarr;
                   </Link>
@@ -1049,10 +1049,10 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
           {/* SECTION 3: Projects */}
           <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
             <div className="mb-16">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-2 block">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#005288] mb-2 block">
                 PROJECTS & REFERENCES
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900">
                 CREATIVE <span className="font-bold">INSPIRATION</span>
               </h2>
             </div>
@@ -1073,11 +1073,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                 <div>
                   <div className="flex gap-4 items-center font-mono">
-                    <span className="text-[10px] uppercase font-bold text-[#005288] tracking-widest">HOSPITALITY</span>
+                    <span className="text-[10px] font-bold text-[#005288] tracking-widest">HOSPITALITY</span>
                     <span className="h-[1px] w-8 bg-gray-200"></span>
                     <span className="text-[9px] text-gray-400 tracking-wider">ATHENS, GREECE</span>
                   </div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mt-2 mb-3">The Grand Plaza Lounge</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mt-2 mb-3">The Grand Plaza Lounge</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed">
                     Utilizing low-glare deep recessed LED downlights to establish a welcoming, cozy environment with dynamic twilight dimming support. Reduces operational lighting energy by 68%.
                   </p>
@@ -1098,11 +1098,11 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                 <div>
                   <div className="flex gap-4 items-center font-mono">
-                    <span className="text-[10px] uppercase font-bold text-[#005288] tracking-widest">RETAIL</span>
+                    <span className="text-[10px] font-bold text-[#005288] tracking-widest">RETAIL</span>
                     <span className="h-[1px] w-8 bg-gray-200"></span>
                     <span className="text-[9px] text-gray-400 tracking-wider">MILAN, ITALY</span>
                   </div>
-                  <h3 className="text-xl uppercase tracking-widest font-bold text-gray-900 mt-2 mb-3">Quadrilatero Fashion Hub</h3>
+                  <h3 className="text-xl tracking-widest font-bold text-gray-900 mt-2 mb-3">Quadrilatero Fashion Hub</h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed">
                     Implementing high-CRI 97 track spot luminaires. Meticulously engineered optics deliver striking high-contrast visual display while accurately rendering fine fabrics and textures.
                   </p>
@@ -1115,10 +1115,10 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
           {/* SECTION 4: News */}
           <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
             <div className="mb-16">
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] mb-2 block">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-[#005288] mb-2 block">
                 PRESS & MEDIA
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900">
                 LATEST <span className="font-bold">NEWS</span>
               </h2>
             </div>
@@ -1131,7 +1131,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>MATTER SMART HOME</span>
                     <span className="font-bold text-[#005288]">24 MAY 2026</span>
                   </div>
-                  <h3 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
+                  <h3 className="text-base font-bold tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
                     INGENIUM<sup>®</sup> Matter Smart Lighting Mesh Rolled Out Globally
                   </h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed">
@@ -1141,7 +1141,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                 <button
                   onClick={() => alert('Matter Smart release press release download initiated.')}
-                  className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
+                  className="text-[10px] font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
                   <span>Read Press Release</span>
                   <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />
@@ -1154,7 +1154,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>ECO SYSTEM</span>
                     <span className="font-bold text-[#005288]">12 MAY 2026</span>
                   </div>
-                  <h3 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
+                  <h3 className="text-base font-bold tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
                     Carbon Neutral Target: 100% Recyclable Casings by 2027
                   </h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed">
@@ -1164,7 +1164,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                 <button
                   onClick={() => alert('Eco Targets document downloaded.')}
-                  className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
+                  className="text-[10px] font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
                   <span>Read Environmental Report</span>
                   <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />
@@ -1177,7 +1177,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                     <span>NEW ARRIVALS</span>
                     <span className="font-bold text-[#005288]">05 MAY 2026</span>
                   </div>
-                  <h3 className="text-base font-bold uppercase tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
+                  <h3 className="text-base font-bold tracking-wider text-gray-900 mb-3 leading-snug group-hover:text-[#005288] transition-colors">
                     SIENA Ultra-Slim Series Achieves Complete IP65 Ingress Rating
                   </h3>
                   <p className="text-xs text-gray-500 font-light leading-relaxed">
@@ -1187,7 +1187,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                 <button
                   onClick={() => alert('SIENA IP65 Datasheet opened.')}
-                  className="text-[10px] uppercase font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
+                  className="text-[10px] font-bold text-gray-700 tracking-widest mt-6 pt-4 border-t border-gray-100 flex items-center justify-between group-hover:text-[#005288] transition-colors cursor-pointer w-full text-left font-sans"
                 >
                   <span>View Product Specifications</span>
                   <FontAwesomeIcon icon={faArrowRight} className="transform group-hover:translate-x-1 transition-transform" />

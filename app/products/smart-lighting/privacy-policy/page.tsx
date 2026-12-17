@@ -17,7 +17,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           <div className="flex flex-col gap-4">
             <Link
               href="/light-management/infinite-iot-lighting"
-              className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
+              className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -34,15 +34,15 @@ export default function SmartLightingPrivacyPolicyPage() {
 
             <div className="flex items-center gap-3 mt-2">
               <span className="h-[1px] w-8 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-blue-400 font-mono">
                 SMART SYSTEMS • LEGAL &amp; COMPLIANCE
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-light uppercase tracking-wider leading-tight">
+            <h1 className="text-3xl md:text-5xl font-light tracking-wider leading-tight">
               Privacy Policy – <span className="font-bold">Smart Systems</span>
             </h1>
-            <p className="text-xs font-mono uppercase tracking-widest text-blue-200">
+            <p className="text-xs font-mono tracking-widest text-blue-200">
               Updated: May 2018
             </p>
           </div>
@@ -52,7 +52,7 @@ export default function SmartLightingPrivacyPolicyPage() {
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3 px-6 md:px-12">
         <div className="container mx-auto max-w-5xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">
                 Home
@@ -83,7 +83,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </div>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               What this policy covers
             </h2>
             <p>This Policy informs you of our policies regarding:</p>
@@ -102,7 +102,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               Ownership of Data and Consent
             </h2>
             <p>
@@ -118,7 +118,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               What Data we collect
             </h2>
             <p>
@@ -127,7 +127,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-4">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               How and why we collect Personal (and other types of) Data
             </h2>
             <p>
@@ -185,7 +185,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               How we use Personal Data
             </h2>
             <p>The data that is collected is being used for different purposes, including:</p>
@@ -203,7 +203,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               Transfer of Data
             </h2>
             <p>
@@ -221,7 +221,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               Circumstances under which we would share Personal Data / Third Parties with access to Personal Data
             </h2>
             <p>
@@ -241,7 +241,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               How we secure your Personal Data
             </h2>
             <p>
@@ -250,7 +250,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               Children’s Privacy
             </h2>
             <p>
@@ -262,7 +262,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               What are your Responsibilities and what are your Choices
             </h2>
             <p>
@@ -280,7 +280,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               The use of Cookies and Other Tracking Technologies
             </h2>
             <p>
@@ -292,7 +292,7 @@ export default function SmartLightingPrivacyPolicyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg md:text-xl font-semibold text-[#005288] uppercase tracking-wider">
+            <h2 className="text-lg md:text-xl font-semibold text-[#005288] tracking-wider">
               Changes of Privacy Policy
             </h2>
             <p>
@@ -302,7 +302,7 @@ export default function SmartLightingPrivacyPolicyPage() {
 
           <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-gray-500">
             <span>Updated: May 2018</span>
-            <Link href="/products/smart-lighting/terms-of-use" className="text-[#005288] font-bold uppercase tracking-wider hover:underline">
+            <Link href="/products/smart-lighting/terms-of-use" className="text-[#005288] font-bold tracking-wider hover:underline">
               Read Terms of Use &rarr;
             </Link>
           </div>

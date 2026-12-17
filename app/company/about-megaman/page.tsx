@@ -43,12 +43,12 @@ export default function AboutMegamanPage() {
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-blue-400"></span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.3em] text-blue-400 font-mono">
                 COMPANY BACKGROUND • BRAND PROFILE
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight uppercase tracking-widest leading-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight tracking-widest leading-none">
               ABOUT <span className="font-bold text-[#005288] text-white">MEGAMAN<sup>®</sup></span>
             </h1>
 
@@ -56,7 +56,7 @@ export default function AboutMegamanPage() {
               German-engineered lighting solutions crafted for performance, visual excellence, and circular sustainability. Shaping the future of light for over three decades.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] uppercase tracking-wider">
+            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[9px] tracking-wider">
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">Established 1994</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">GERMAN HERITAGE</span>
               <span className="border border-white/20 bg-white/5 px-3 py-1.5 rounded-none backdrop-blur-sm">100% ECO-LIGHTING</span>
@@ -65,7 +65,7 @@ export default function AboutMegamanPage() {
         </div>
 
         {/* Dynamic blueprint drafting metrics */}
-        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 uppercase tracking-widest">
+        <div className="absolute bottom-6 right-8 hidden lg:block text-[9px] font-mono text-white/30 tracking-widest">
           SYSTEM: LIFE IN LIGHT • SCALE: GLOBAL
         </div>
       </section>
@@ -73,7 +73,7 @@ export default function AboutMegamanPage() {
       {/* Breadcrumb Bar */}
       <div className="bg-gray-100 border-b border-gray-200 py-3.5 px-6 md:px-12 relative z-10">
         <div className="container mx-auto max-w-7xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">Home</Link>
             </li>
@@ -94,10 +94,10 @@ export default function AboutMegamanPage() {
           {/* Left Column: Detail & Stats */}
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-3">
-              <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+              <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                 GLOBAL LEADER IN ECO-LIGHTING
               </span>
-              <h2 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+              <h2 className="text-3xl font-light tracking-widest text-gray-900 leading-tight">
                 MEGAMAN<sup>®</sup> - Leading the World in Energy Efficient Lighting
               </h2>
               <div className="h-[2px] w-12 bg-[#005288]"></div>
@@ -112,17 +112,17 @@ export default function AboutMegamanPage() {
               <div className="border border-gray-200 bg-white p-4 text-center shadow-sm">
                 <FontAwesomeIcon icon={faHistory} className="text-[#005288] text-lg mb-2" />
                 <span className="block text-xl font-bold text-gray-900 font-mono">1994</span>
-                <span className="text-[11px] uppercase tracking-wider text-gray-500 font-mono">incorporated</span>
+                <span className="text-[11px] tracking-wider text-gray-500 font-mono">incorporated</span>
               </div>
               <div className="border border-gray-200 bg-white p-4 text-center shadow-sm">
                 <FontAwesomeIcon icon={faGlobe} className="text-[#005288] text-lg mb-2" />
                 <span className="block text-xl font-bold text-gray-900 font-mono">GERMANY</span>
-                <span className="text-[11px] uppercase tracking-wider text-gray-500 font-mono">originated</span>
+                <span className="text-[11px] tracking-wider text-gray-500 font-mono">originated</span>
               </div>
               <div className="border border-gray-200 bg-white p-4 text-center shadow-sm">
                 <FontAwesomeIcon icon={faSeedling} className="text-[#005288] text-lg mb-2" />
                 <span className="block text-xl font-bold text-gray-900 font-mono">100%</span>
-                <span className="text-[11px] uppercase tracking-wider text-gray-500 font-mono">committed to sustainability</span>
+                <span className="text-[11px] tracking-wider text-gray-500 font-mono">committed to sustainability</span>
               </div>
             </div>
           </div>
@@ -170,10 +170,10 @@ export default function AboutMegamanPage() {
             {/* Right Column: Philosophy Narrative */}
             <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
               <div className="space-y-2">
-                <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-[#005288] block">
+                <span className="text-[10px] font-bold font-mono tracking-widest text-[#005288] block">
                   BRAND ESSENCE
                 </span>
-                <h3 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-none">
+                <h3 className="text-3xl font-light tracking-widest text-gray-900 leading-none">
                   Our Philosophy – <span className="font-bold font-serif italic text-[#005288]">“Life in Light!”</span>
                 </h3>
               </div>
@@ -203,13 +203,13 @@ export default function AboutMegamanPage() {
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 bg-[#005288]"></span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#005288] font-mono">
+            <span className="text-[10px] font-bold tracking-[0.25em] text-[#005288] font-mono">
               SUSTAINABILITY & COMPLIANCE
             </span>
             <span className="h-[2px] w-8 bg-[#005288]"></span>
           </div>
 
-          <h3 className="text-2xl md:text-3xl font-light uppercase tracking-widest text-gray-900 leading-snug">
+          <h3 className="text-2xl md:text-3xl font-light tracking-widest text-gray-900 leading-snug">
             MEGAMAN<sup>®</sup> - The light that lights up the world in a <span className="font-bold text-[#005288]">sustainable</span> and <span className="font-bold text-[#005288]">socially responsible</span> way.
           </h3>
 
@@ -227,10 +227,10 @@ export default function AboutMegamanPage() {
             {/* Left Column: Narrative */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
-                <span className="text-[10px] font-bold font-mono uppercase tracking-[0.2em] text-[#005288] block">
+                <span className="text-[10px] font-bold font-mono tracking-[0.2em] text-[#005288] block">
                   PRODUCT VISION
                 </span>
-                <h3 className="text-3xl font-light uppercase tracking-widest text-gray-900 leading-tight">
+                <h3 className="text-3xl font-light tracking-widest text-gray-900 leading-tight">
                   Design Philosophy
                 </h3>
                 <div className="h-[2px] w-12 bg-[#005288]"></div>
@@ -240,7 +240,7 @@ export default function AboutMegamanPage() {
                 Our design philosophy unites modular flexibility and intelligent control with an uncompromising commitment to sustainability and effortless convenience.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 pt-4 text-xs font-mono uppercase tracking-wider text-gray-600">
+              <div className="grid grid-cols-2 gap-4 pt-4 text-xs font-mono tracking-wider text-gray-600">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 bg-[#005288] shrink-0"></span>
                   <span>Flexibility</span>
@@ -286,12 +286,12 @@ export default function AboutMegamanPage() {
       <section className="bg-slate-900 text-white py-16 relative z-10">
         <div className="container mx-auto px-6 md:px-12 max-w-7xl flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2">
-            <h4 className="text-xl font-light uppercase tracking-widest">WANT TO DISCOVER MORE?</h4>
+            <h4 className="text-xl font-light tracking-widest">WANT TO DISCOVER MORE?</h4>
             <p className="text-sm text-slate-400 font-light max-w-xl">
               Learn about our certification systems, environmental report metrics, quality standards, and the awards MEGAMAN<sup>®</sup> has won over the years.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-wider">
+          <div className="flex flex-wrap gap-4 font-mono text-[10px] tracking-wider">
             <Link
               href="/company/quality"
               className="border border-white/20 bg-white/5 hover:bg-[#005288] hover:border-[#005288] px-5 py-3 transition-colors flex items-center gap-2"

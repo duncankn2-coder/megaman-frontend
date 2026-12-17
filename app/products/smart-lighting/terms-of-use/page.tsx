@@ -17,7 +17,7 @@ export default function SmartLightingTermsOfUsePage() {
           <div className="flex flex-col gap-4">
             <Link
               href="/light-management/infinite-iot-lighting"
-              className="inline-flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
+              className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-blue-300 hover:text-white transition-colors w-fit group"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -34,15 +34,15 @@ export default function SmartLightingTermsOfUsePage() {
 
             <div className="flex items-center gap-3 mt-2">
               <span className="h-[1px] w-8 bg-blue-400" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-blue-400 font-mono">
+              <span className="text-[10px] font-bold tracking-[0.25em] text-blue-400 font-mono">
                 SMART SYSTEMS • LEGAL &amp; COMPLIANCE
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-light uppercase tracking-wider leading-tight">
+            <h1 className="text-3xl md:text-5xl font-light tracking-wider leading-tight">
               Terms of Use – <span className="font-bold">Smart Systems</span>
             </h1>
-            <p className="text-xs font-mono uppercase tracking-widest text-blue-200">
+            <p className="text-xs font-mono tracking-widest text-blue-200">
               Updated: May 2022
             </p>
           </div>
@@ -52,7 +52,7 @@ export default function SmartLightingTermsOfUsePage() {
       {/* Breadcrumb */}
       <div className="bg-gray-100 border-b border-gray-200 py-3 px-6 md:px-12">
         <div className="container mx-auto max-w-5xl">
-          <ol className="flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-gray-500">
+          <ol className="flex items-center space-x-2 text-sm font-bold tracking-wider text-gray-500">
             <li>
               <Link href="/" className="hover:text-[#005288] transition-colors">
                 Home
@@ -191,7 +191,7 @@ export default function SmartLightingTermsOfUsePage() {
 
           <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-gray-500">
             <span>Updated: May 2022</span>
-            <Link href="/products/smart-lighting/privacy-policy" className="text-[#005288] font-bold uppercase tracking-wider hover:underline">
+            <Link href="/products/smart-lighting/privacy-policy" className="text-[#005288] font-bold tracking-wider hover:underline">
               Read Privacy Policy &rarr;
             </Link>
           </div>

@@ -294,7 +294,7 @@ export default async function EprelLightSourceDocumentPage({ params, searchParam
           {/* Top Banner Header */}
           <div className="flex justify-between items-start border-b border-gray-300 pb-2 mb-3">
             <div className="flex flex-col text-left">
-              <h1 className="text-xl font-extrabold uppercase text-[#009fe3] tracking-wide font-sans leading-tight">
+              <h1 className="text-xl font-extrabold text-[#009fe3] tracking-wide font-sans leading-tight">
                 {familyName}
               </h1>
               <span className="text-xs font-bold text-gray-700 font-mono tracking-wider">
@@ -308,7 +308,7 @@ export default async function EprelLightSourceDocumentPage({ params, searchParam
                 className="h-7 object-contain mb-1" 
                 style={{ maxHeight: '28px' }}
               />
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-gray-800 font-sans">
+              <span className="text-[11px] font-extrabold tracking-wider text-gray-800 font-sans">
                 TECHNICAL DOCUMENT- LIGHT SOURCE
               </span>
             </div>
@@ -336,7 +336,7 @@ export default async function EprelLightSourceDocumentPage({ params, searchParam
 
           {/* Technical Document Table */}
           <div className="mb-3">
-            <h2 className="text-[10px] font-bold text-[#009fe3] uppercase border-b border-[#009fe3] pb-0.5 mb-1.5">
+            <h2 className="text-[10px] font-bold text-[#009fe3] border-b border-[#009fe3] pb-0.5 mb-1.5">
               Technical Document
             </h2>
             <table className="w-full text-[8.5px] border-collapse font-sans">
@@ -374,7 +374,7 @@ export default async function EprelLightSourceDocumentPage({ params, searchParam
 
           {/* CALCULATIONS - GENERAL RULE */}
           <div className="mt-2 text-[8px] text-gray-800 font-sans">
-            <h3 className="text-[9px] font-bold uppercase text-[#009fe3] tracking-wide mb-1">
+            <h3 className="text-[9px] font-bold text-[#009fe3] tracking-wide mb-1">
               CALCULATIONS - GENERAL RULE
             </h3>
             <p className="text-gray-600 italic mb-1">Refer to Annex II of Energy Labelling (EU) 2019/2015</p>
@@ -447,7 +447,7 @@ export default async function EprelLightSourceDocumentPage({ params, searchParam
 
             {/* ADDITIONAL PART */}
             <div className="mt-8 text-[9px] font-sans border-t border-gray-200 pt-4">
-              <h3 className="font-bold text-[10px] uppercase text-[#009fe3] tracking-wide mb-2">
+              <h3 className="font-bold text-[10px] text-[#009fe3] tracking-wide mb-2">
                 ADDITIONAL PART
               </h3>
               <p className="text-gray-800 mb-2">

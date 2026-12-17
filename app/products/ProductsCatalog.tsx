@@ -598,7 +598,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
                 </div>
               )}
               <div className="max-w-2xl">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#005288] mb-3 block">
+                <span className="text-xs font-bold tracking-widest text-[#005288] mb-3 block">
                   {selectedCategory === 'All' ? 'MEGAMAN® PRODUCT CATALOG' : `MEGAMAN® ${selectedCategory.toUpperCase()}`}
                 </span>
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight mb-4">
@@ -648,7 +648,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
                 <button
                   key={category}
                   onClick={() => handleCategoryChange(category)}
-                  className={`px-5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                  className={`px-5 py-2.5 text-xs font-semibold tracking-wider rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-[#005288] text-white shadow-md shadow-blue-500/10'
                       : 'bg-gray-50 text-gray-500 border border-gray-200 hover:border-gray-400 hover:bg-white'
@@ -666,7 +666,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
       <main className="container mx-auto px-6 max-w-7xl mt-12">
         {/* Count and Filters Summary */}
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
-          <p className="text-xs text-gray-400 font-semibold tracking-wider uppercase">
+          <p className="text-xs text-gray-400 font-semibold tracking-wider">
             Showing {filteredFamilies.length} of {enrichedFamilies.length} product families
           </p>
           {(selectedCategory !== 'All' || searchQuery) && (
@@ -714,7 +714,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
                     <div className="border-b border-gray-150 pb-4 mb-8">
                       <div className="flex items-center gap-3">
                         <span className="h-5 w-1 bg-[#005288]" />
-                        <h2 className="text-xl md:text-2xl font-bold uppercase tracking-wider text-gray-900">
+                        <h2 className="text-xl md:text-2xl font-bold tracking-wider text-gray-900">
                           {category}
                         </h2>
                         <span className="text-xs text-gray-400 font-mono font-bold bg-gray-100 px-2 py-0.5 rounded">
@@ -776,7 +776,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
                               
                               {/* Corner Tag */}
                               <div className="absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-sm border border-gray-100 px-3 py-1 rounded-full shadow-sm">
-                                <span className="text-[10px] font-bold text-black tracking-wider uppercase">
+                                <span className="text-[10px] font-bold text-black tracking-wider">
                                   {categoryTag}
                                 </span>
                               </div>
