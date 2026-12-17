@@ -260,7 +260,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
                 style={subColor.barStyle}
               />
               <span 
-                className={`${subSize} uppercase ${resolveFontWeight(block.subtitleBold, 'font-bold')} tracking-[0.25em] ${subColor.className}`}
+                className={`${subSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} tracking-[0.25em] ${subColor.className}`}
                 style={subColor.style}
               >
                 {block.subtitle}
@@ -302,7 +302,7 @@ export default function ScrollVideoBlock({ block }: ScrollVideoBlockProps) {
 
                 {!cap.hideTitle && cap.title && (
                   <h3 
-                    className={`${capTitleSize} ${resolveFontWeight(cap.titleBold, 'font-light')} uppercase tracking-wider mb-4 leading-tight ${capTitleColor.className}`}
+                    className={`${capTitleSize} ${resolveFontWeight(cap.titleBold, 'font-light')} tracking-wider mb-4 leading-tight ${capTitleColor.className}`}
                     style={capTitleColor.style}
                   >
                     {cap.title}

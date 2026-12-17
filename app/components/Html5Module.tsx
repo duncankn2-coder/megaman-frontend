@@ -231,7 +231,7 @@ export default function Html5Module({
             const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
             return (
               <span
-                className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2 font-sans`}
+                className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2 font-sans`}
                 style={subColor.style}
               >
                 {renderWithSup(block.subtitle)}
@@ -242,7 +242,7 @@ export default function Html5Module({
             const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
             return (
               <h2
-                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className} font-sans`}
+                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider ${tColor.className} font-sans`}
                 style={tColor.style}
               >
                 {renderWithSup(block.title)}

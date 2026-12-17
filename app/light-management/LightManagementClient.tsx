@@ -245,7 +245,7 @@ function CarouselBlock({ block }: { block: any }) {
               const subWeight = resolveFontWeight(activeSlide.subtitleBold, 'font-bold');
               return (
                 <span
-                  className={`${subSize} uppercase tracking-[0.25em] ${subColor.className} ${subWeight} block mb-2`}
+                  className={`${subSize} tracking-[0.25em] ${subColor.className} ${subWeight} block mb-2`}
                   style={subColor.style}
                 >
                   {renderWithSup(activeSlide.subtitle)}
@@ -258,7 +258,7 @@ function CarouselBlock({ block }: { block: any }) {
               const tWeight = resolveFontWeight(activeSlide.titleBold, 'font-light');
               return (
                 <h2
-                  className={`${tSize} ${tWeight} uppercase tracking-wider mb-3 ${tColor.className}`}
+                  className={`${tSize} ${tWeight} tracking-wider mb-3 ${tColor.className}`}
                   style={tColor.style}
                 >
                   {renderWithSup(activeSlide.title)}
@@ -458,10 +458,10 @@ export default function LightManagementClient({
                 <span>/</span>
                 <span className="text-[#e2c285]">{renderWithSup(title)}</span>
               </div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[#e2c285] font-bold block mb-2">
+              <span className="text-xs tracking-[0.25em] text-[#e2c285] font-bold block mb-2">
                 {renderWithSup(subtitle)}
               </span>
-              <h1 className="text-3xl md:text-5xl font-light uppercase tracking-wider mb-4 max-w-3xl">
+              <h1 className="text-3xl md:text-5xl font-light tracking-wider mb-4 max-w-3xl">
                 {renderWithSup(title)}
               </h1>
               <p className="text-sm md:text-base text-gray-200 font-light leading-relaxed max-w-2xl mb-8">
@@ -500,10 +500,10 @@ export default function LightManagementClient({
               <span>/</span>
               <span className="text-[#e2c285]">{renderWithSup(title)}</span>
             </div>
-            <span className="text-xs uppercase tracking-[0.25em] text-[#e2c285] font-bold block mb-3">
+            <span className="text-xs tracking-[0.25em] text-[#e2c285] font-bold block mb-3">
               {renderWithSup(subtitle)}
             </span>
-            <h1 className="text-3xl md:text-5xl font-light uppercase tracking-wider mb-5 max-w-3xl">
+            <h1 className="text-3xl md:text-5xl font-light tracking-wider mb-5 max-w-3xl">
               {renderWithSup(title)}
             </h1>
             <p className="text-sm md:text-base text-blue-100/90 font-light leading-relaxed max-w-3xl mb-8">
@@ -652,7 +652,7 @@ export default function LightManagementClient({
                           const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
                           return (
                             <span
-                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
                               style={subColor.style}
                             >
                               {renderWithSup(block.subtitle)}
@@ -663,7 +663,7 @@ export default function LightManagementClient({
                           const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
                           return (
                             <h2
-                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider ${tColor.className}`}
                               style={tColor.style}
                             >
                               {renderWithSup(block.title)}
@@ -707,7 +707,7 @@ export default function LightManagementClient({
                           const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
                           return (
                             <span
-                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
                               style={subColor.style}
                             >
                               {renderWithSup(block.subtitle)}
@@ -718,7 +718,7 @@ export default function LightManagementClient({
                           const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
                           return (
                             <h2
-                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider mb-5 ${tColor.className}`}
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider mb-5 ${tColor.className}`}
                               style={tColor.style}
                             >
                               {renderWithSup(block.title)}
@@ -763,7 +763,7 @@ export default function LightManagementClient({
                             const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
                             return (
                               <span
-                                className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                                className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
                                 style={subColor.style}
                               >
                                 {renderWithSup(block.subtitle)}
@@ -774,7 +774,7 @@ export default function LightManagementClient({
                             const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
                             return (
                               <h2
-                                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider mb-5 ${tColor.className}`}
+                                className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider mb-5 ${tColor.className}`}
                                 style={tColor.style}
                               >
                                 {renderWithSup(block.title)}
@@ -847,7 +847,7 @@ export default function LightManagementClient({
                           const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
                           return (
                             <span
-                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
                               style={subColor.style}
                             >
                               {renderWithSup(block.subtitle)}
@@ -858,7 +858,7 @@ export default function LightManagementClient({
                           const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
                           return (
                             <h2
-                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider ${tColor.className}`}
                               style={tColor.style}
                             >
                               {renderWithSup(block.title)}
@@ -927,7 +927,7 @@ export default function LightManagementClient({
                           const subColor = resolveSubtitleColor(block.subtitleColor, block.subtitleCustomColor, 'text-[#005288]');
                           return (
                             <span
-                              className={`${resolveSubtitleSize(block.subtitleSize)} uppercase tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
+                              className={`${resolveSubtitleSize(block.subtitleSize)} tracking-[0.25em] ${subColor.className} ${resolveFontWeight(block.subtitleBold, 'font-bold')} block mb-2`}
                               style={subColor.style}
                             >
                               {renderWithSup(block.subtitle)}
@@ -938,7 +938,7 @@ export default function LightManagementClient({
                           const tColor = resolveTitleColor(block.titleColor, block.titleCustomColor);
                           return (
                             <h2
-                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-wider ${tColor.className}`}
+                              className={`${resolveTitleSize(block.titleSize, 'text-2xl md:text-4xl')} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-wider ${tColor.className}`}
                               style={tColor.style}
                             >
                               {renderWithSup(block.title)}

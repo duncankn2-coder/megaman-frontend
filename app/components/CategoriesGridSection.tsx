@@ -202,7 +202,7 @@ export default function CategoriesGridSection({
               const subSize = resolveSubtitleSize(subtitleSize, 'text-[10px]');
               return (
                 <span 
-                  className={`${subSize} ${resolveFontWeight(subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${subStyle.className}`}
+                  className={`${subSize} ${resolveFontWeight(subtitleBold, 'font-bold')} tracking-[0.25em] mb-2 block ${subStyle.className}`}
                   style={subStyle.style}
                 >
                   {subtitle}
@@ -214,7 +214,7 @@ export default function CategoriesGridSection({
               const tSize = resolveTitleSize(titleSize, 'text-3xl');
               return (
                 <h2 
-                  className={`${tSize} ${resolveFontWeight(titleBold, 'font-light')} uppercase tracking-widest ${tStyle.className}`}
+                  className={`${tSize} ${resolveFontWeight(titleBold, 'font-light')} tracking-widest ${tStyle.className}`}
                   style={tStyle.style}
                 >
                   {title.split(' ')[0]} <span className="font-bold">{title.split(' ').slice(1).join(' ')}</span>

@@ -1950,7 +1950,7 @@ export default function FamilyDetailClient({
                             style={edSubColor.barStyle}
                           />
                           <p
-                            className={`${edSubSize} uppercase tracking-[0.25em] ${resolveFontWeight(block.subtitleBold, 'font-bold')} ${edSubColor.className}`}
+                            className={`${edSubSize} tracking-[0.25em] ${resolveFontWeight(block.subtitleBold, 'font-bold')} ${edSubColor.className}`}
                             style={edSubColor.style}
                           >
                             {block.subtitle}
@@ -1960,7 +1960,7 @@ export default function FamilyDetailClient({
 
                       {!block.hideTitle && block.title && (
                         <h2
-                          className={`${edTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest leading-snug ${edTitleColor.className}`}
+                          className={`${edTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-widest leading-snug ${edTitleColor.className}`}
                           style={edTitleColor.style}
                         >
                           {block.title.split(' ').map((w, idx) => {
@@ -2018,7 +2018,7 @@ export default function FamilyDetailClient({
                 <div className="mb-16">
                   {block.subtitle && (
                     <span
-                      className={`${insSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${insSubColor.className}`}
+                      className={`${insSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} tracking-[0.25em] mb-2 block ${insSubColor.className}`}
                       style={insSubColor.style}
                     >
                       {block.subtitle}
@@ -2026,7 +2026,7 @@ export default function FamilyDetailClient({
                   )}
                   {!block.hideTitle && block.title && (
                     <h2
-                      className={`${insTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${insTitleColor.className}`}
+                      className={`${insTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-widest ${insTitleColor.className}`}
                       style={insTitleColor.style}
                     >
                       {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>
@@ -2091,7 +2091,7 @@ export default function FamilyDetailClient({
                   <div>
                     {block.subtitle && (
                       <span
-                        className={`${hpSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} uppercase tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
+                        className={`${hpSubSize} ${resolveFontWeight(block.subtitleBold, 'font-bold')} tracking-[0.25em] mb-2 block ${hpSubColor.className}`}
                         style={hpSubColor.style}
                       >
                         {block.subtitle}
@@ -2099,7 +2099,7 @@ export default function FamilyDetailClient({
                     )}
                     {!block.hideTitle && block.title && (
                       <h2
-                        className={`${hpTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} uppercase tracking-widest ${hpTitleColor.className}`}
+                        className={`${hpTitleSize} ${resolveFontWeight(block.titleBold, 'font-light')} tracking-widest ${hpTitleColor.className}`}
                         style={hpTitleColor.style}
                       >
                         {block.title.split(' ')[0]} <span className="font-bold">{block.title.split(' ').slice(1).join(' ')}</span>
