@@ -3051,26 +3051,104 @@ export default function FamilyDetailClient({
 
                               <div className="md:col-span-7 space-y-4">
                                 <h4 className="text-xs font-bold tracking-widest text-[#005288] pb-2 border-b border-gray-200 font-sans">
-                                  Key Features
+                                  Key Specifications
                                 </h4>
-                                {family.features && family.features.length > 0 ? (
-                                  <div className="grid grid-cols-1 gap-2.5">
-                                    {family.features.map((f, idx) => (
-                                      <div key={f.id || idx} className="flex items-start gap-2.5">
-                                        <div className="w-4 h-4 rounded-full bg-[#005288]/10 flex items-center justify-center mt-0.5 flex-shrink-0">
-                                          <FontAwesomeIcon icon={faCheck} className="text-[#005288] text-[8px]" />
+                                {(() => {
+                                  const sku = activeDrawerProduct;
+                                  const cleanUnit = (val: string, unitRe: RegExp) => val.replace(unitRe, '').trim();
+                                  const rawPower = getSkuSpec(sku, ['on_mode_power_w', 'power', 'System power', 'wattage'], '');
+                                  const rawFlux = getSkuSpec(sku, ['total_luminous_flux_lm', 'useful_luminous_flux_lm', 'luminousFlux', 'Luminous flux', 'flux', 'lumens'], '');
+                                  const rawCct = getSkuSpec(sku, ['correlated_colour_temperature', 'cct_k', 'colourTemperature', 'Color Temperature', 'CCT', 'colour_temperature'], '');
+                                  const parsedCcts = rawCct ? parseCcts(rawCct) : [];
+                                  const formattedCct = parsedCcts.length > 0 ? parsedCcts.join(' / ') : rawCct;
+
+                                  let formattedEfficacy = getSkuSpec(sku, ['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy'], '');
+                                  if (!formattedEfficacy && rawFlux && rawPower) {
+                                    const fluxParts = rawFlux.split(/[\/+]/).map(s => s.trim()).filter(Boolean);
+                                    const powerParts = rawPower.split(/[\/+]/).map(s => s.trim()).filter(Boolean);
+                                    const efficacies = fluxParts.map((f, idx) => {
+                                      const p = powerParts[idx] || powerParts[0];
+                                      const numF = parseInt(f);
+                                      const numP = parseFloat(p);
+                                      return (!isNaN(numF) && !isNaN(numP) && numP > 0) ? Math.round(numF / numP) : null;
+                                    }).filter((v): v is number => v !== null);
+                                    if (efficacies.length > 1) {
+                                      const uniqueEff = Array.from(new Set(efficacies));
+                                      formattedEfficacy = uniqueEff.length === 1 ? `${uniqueEff[0]}` : efficacies.join('/');
+                                    } else if (efficacies.length === 1) {
+                                      formattedEfficacy = `${efficacies[0]}`;
+                                    }
+                                  }
+                                  if (formattedEfficacy) {
+                                    formattedEfficacy = roundEfficacyToWholeNumber(
+                                      formattedEfficacy.replace(/\s*(?:lm\/w|lmw)\b/gi, '').trim()
+                                    );
+                                  }
+
+                                  const rawThd = getRawSkuSpec(sku, ['thd']);
+                                  const specDefs: Array<{ key: string; label: string; value: string }> = [
+                                    { key: 'colour', label: 'Finish / Colour', value: getSkuSpec(sku, ['fitting_colour', 'colour', 'color', 'luminaires_color'], '') },
+                                    { key: 'wattage', label: 'Power (W)', value: rawPower },
+                                    { key: 'luminousFlux', label: 'Luminous Flux (lm)', value: rawFlux },
+                                    { key: 'usefulLuminousFlux', label: 'Useful Luminous Flux (lm)', value: getSkuSpec(sku, ['useful_luminous_flux_90_cone', 'useful_luminous_flux_120_cone'], '') },
+                                    { key: 'colourTemperature', label: 'CCT (K)', value: formattedCct },
+                                    { key: 'cri', label: 'CRI (Ra)', value: getSkuSpec(sku, ['ra', 'cri', 'CRI', 'Colour rendering index'], '') },
+                                    { key: 'efficacy', label: 'Efficacy (lm/W)', value: formattedEfficacy },
+                                    { key: 'beamAngle', label: 'Beam Angle (°)', value: formatBeamAngle(getSkuSpec(sku, ['beam_angle', 'beamAngle', 'beam_angle_deg'], '')) },
+                                    { key: 'ip', label: 'IP', value: formatIpRating(getSkuSpec(sku, ['ip', 'ipRating', 'IP rating', 'IP Rating', 'ip_rating'], '')) },
+                                    { key: 'ik', label: 'IK Rating', value: getSkuSpec(sku, ['ik', 'ikRating', 'ik_rating'], '') },
+                                    { key: 'length', label: 'Length (mm)', value: cleanUnit(getSkuSpec(sku, ['length_mm', 'length'], ''), /\s*\(?mm\)?\b/gi) },
+                                    { key: 'width', label: 'Width (mm)', value: cleanUnit(getSkuSpec(sku, ['width_mm', 'width', 'width_w', 'light_source_outer_dimensions_width_mm'], ''), /\s*\(?mm\)?\b/gi) },
+                                    { key: 'height', label: 'Height (mm)', value: cleanUnit(getSkuSpec(sku, ['height_mm', 'height', 'height_h', 'depth_mm', 'depth_d', 'light_source_outer_dimensions_high_mm'], ''), /\s*\(?mm\)?\b/gi) },
+                                    { key: 'diameter', label: 'Diameter (mm)', value: cleanUnit(getSkuSpec(sku, ['diameter_mm', 'diameter'], ''), /\s*\(?mm\)?\b/gi) },
+                                    { key: 'dimensions', label: 'Dimensions (mm)', value: cleanUnit(getSkuSpec(sku, ['dimensions', 'dimension_mm'], ''), /\s*\(?mm\)?\b/gi) },
+                                    { key: 'recessedCutOut', label: 'Cut-out (mm)', value: cleanUnit(getSkuSpec(sku, ['recessed_cut_out_mm', 'recessed_cut_out', 'cut_out_mm'], ''), /\s*mm\b/gi) },
+                                    { key: 'weight', label: 'Weight (g)', value: cleanUnit(getSkuSpec(sku, ['net_weight_g', 'weight'], ''), /\s*g\b/gi) },
+                                    { key: 'connector', label: 'Control Gear', value: getSkuSpec(sku, ['control_gear', 'driver_type', 'driver_model', 'dimming_type', 'type_terminal block', 'controlGear', 'connector'], '') },
+                                    { key: 'lampBase', label: 'Lamp Base', value: getSkuSpec(sku, ['cap_type', 'lamp_holder_type', 'lamp_source', 'lampBase'], '') },
+                                    { key: 'voltage', label: 'Voltage (V)', value: getSkuSpec(sku, ['rated_voltage_v', 'voltage', 'Voltage'], '') },
+                                    { key: 'inrushCurrent', label: 'Inrush Current (A)', value: getRawSkuSpec(sku, ['inrush_current_a', 'inrushCurrent']) },
+                                    { key: 'inrushDuration', label: 'Inrush Duration (µs)', value: getRawSkuSpec(sku, ['inrush_current_duration_uS', 'inrushDuration']) },
+                                    { key: 'maxNoOfLuminaire', label: 'Max. Luminaires on MCB', value: getRawSkuSpec(sku, ['max_no_lum', 'maxNoOfLuminaire']) },
+                                    { key: 'mcbB10', label: 'MCB B10', value: getRawSkuSpec(sku, ['mcb_b10', 'mcbB10']) },
+                                    { key: 'mcbB16', label: 'MCB B16', value: getRawSkuSpec(sku, ['mcb_b16', 'mcbB16']) },
+                                    { key: 'mcbC10', label: 'MCB C10', value: getRawSkuSpec(sku, ['mcb_c10', 'mcbC10']) },
+                                    { key: 'mcbC16', label: 'MCB C16', value: getRawSkuSpec(sku, ['mcb_c16', 'mcbC16']) },
+                                    { key: 'thd', label: 'THD (%)', value: rawThd ? cleanUnit(rawThd, /\s*%/g) : '' },
+                                  ];
+
+                                  const keySpecs = specDefs.filter((item) => {
+                                    if (!activeParams.includes(item.key)) return false;
+                                    const trimmed = String(item.value || '').trim();
+                                    return Boolean(trimmed && trimmed !== '—' && trimmed !== '-' && trimmed !== '/');
+                                  });
+
+                                  if (keySpecs.length === 0) {
+                                    return (
+                                      <p className="text-sm text-gray-500 font-light">
+                                        No specifications available.
+                                      </p>
+                                    );
+                                  }
+
+                                  return (
+                                    <div className="divide-y divide-gray-200/70 border border-gray-200 bg-white">
+                                      {keySpecs.map((spec) => (
+                                        <div
+                                          key={spec.key}
+                                          className="flex items-center justify-between gap-4 px-3.5 py-2.5"
+                                        >
+                                          <span className="text-xs text-gray-500 font-medium">
+                                            {spec.label}
+                                          </span>
+                                          <span className="text-sm text-gray-900 font-semibold text-right">
+                                            {spec.value}
+                                          </span>
                                         </div>
-                                        <span className="text-sm text-gray-700 font-light leading-relaxed">
-                                          {f.feature}
-                                        </span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                ) : (
-                                  <p className="text-sm md:text-base text-gray-600 font-light leading-relaxed whitespace-pre-line">
-                                    {family.description || activeDrawerProduct.description || parent?.description || ''}
-                                  </p>
-                                )}
+                                      ))}
+                                    </div>
+                                  );
+                                })()}
 
                                 {/* SKU / Product Feature Symbols */}
                                 {(() => {
