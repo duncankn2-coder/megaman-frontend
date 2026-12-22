@@ -55,10 +55,13 @@ interface Product {
   userManual?: MediaFile | null;
   photometryLdt?: MediaFile | null;
   photometryIes?: MediaFile | null;
+  photometryIesFiles?: (MediaFile | any)[] | null;
   lightSpectrumGraph?: MediaFile | null;
   lightSpectrumGraphs?: (MediaFile | any)[] | null;
   photometricPolarDiagram?: MediaFile | null;
+  photometricPolarDiagrams?: (MediaFile | any)[] | null;
   beamAngleDiagram?: MediaFile | null;
+  beamAngleDiagrams?: (MediaFile | any)[] | null;
   lineDrawing?: MediaFile | null;
   techDocControlGear?: MediaFile | null;
   techDocContainingProduct?: MediaFile | null;
@@ -147,6 +150,9 @@ interface Family {
   spectrumImage?: MediaFile | null;
   photometryLdt?: MediaFile | null;
   photometryIes?: MediaFile | null;
+  photometryIesFiles?: (MediaFile | any)[] | null;
+  photometricPolarDiagrams?: (MediaFile | any)[] | null;
+  beamAngleDiagrams?: (MediaFile | any)[] | null;
   datasheet?: {
     enabled?: boolean;
     mode?: 'editor' | 'upload' | null;
@@ -3355,52 +3361,65 @@ export default function FamilyDetailClient({
                         {(() => {
                           const parent = typeof activeDrawerProduct.product === 'object' ? activeDrawerProduct.product : null;
 
-                          // Spectrum graphs: supports single and multiple graphs (for Multi-CCT luminaires)
-                          const rawSpectrumList: any[] = [];
-                          const addSpectrums = (source: any) => {
-                            if (!source) return;
-                            if (Array.isArray(source.lightSpectrumGraphs)) {
-                              source.lightSpectrumGraphs.forEach((item: any) => {
-                                if (isValidFile(item)) rawSpectrumList.push(item);
-                              });
+                          // Collect unique media files across SKU -> Parent Product -> Family fallback chain
+                          const collectUniqueFiles = (
+                            sources: any[],
+                            arrayKeys: string[],
+                            singleKeys: string[]
+                          ): any[] => {
+                            const collected: any[] = [];
+                            for (const source of sources) {
+                              if (!source) continue;
+                              for (const key of arrayKeys) {
+                                const arr = source[key];
+                                if (Array.isArray(arr)) {
+                                  arr.forEach((item: any) => {
+                                    if (isValidFile(item)) collected.push(item);
+                                  });
+                                }
+                              }
+                              for (const key of singleKeys) {
+                                const val = source[key];
+                                if (isValidFile(val)) collected.push(val);
+                              }
+                              if (collected.length > 0) break;
                             }
-                            if (Array.isArray(source.spectrumImages)) {
-                              source.spectrumImages.forEach((item: any) => {
-                                if (isValidFile(item)) rawSpectrumList.push(item);
-                              });
-                            }
-                            if (isValidFile(source.lightSpectrumGraph)) {
-                              rawSpectrumList.push(source.lightSpectrumGraph);
-                            }
-                            if (isValidFile(source.spectrumImage)) {
-                              rawSpectrumList.push(source.spectrumImage);
-                            }
+                            const seenKeys = new Set<string>();
+                            return collected.filter((f) => {
+                              const key = f?.id || f?.url || f?.filename || (typeof f === 'string' ? f : '');
+                              if (!key || seenKeys.has(key)) return false;
+                              seenKeys.add(key);
+                              return true;
+                            });
                           };
 
-                          addSpectrums(activeDrawerProduct);
-                          if (rawSpectrumList.length === 0 && parent) {
-                            addSpectrums(parent);
-                          }
-                          if (rawSpectrumList.length === 0 && family) {
-                            addSpectrums(family);
-                          }
+                          const getDiagramTag = (file: any, fallbackTag: string): string => {
+                            const descText = typeof file?.description === 'string' ? file.description.trim() : '';
+                            if (descText) return descText;
+                            const combined = `${file?.filename || ''} ${file?.alt || ''}`;
+                            const cctOrBeam = combined.match(/\b(2700K|3000K|3500K|4000K|5000K|5700K|6500K|\d{4}K|\d{1,3}(?:°|deg))\b/i);
+                            return cctOrBeam ? cctOrBeam[1].toUpperCase() : fallbackTag;
+                          };
 
-                          const seenSpectrumKeys = new Set<string>();
-                          const spectrumFiles = rawSpectrumList.filter((f) => {
-                            const key = f?.id || f?.url || f?.filename || (typeof f === 'string' ? f : '');
-                            if (!key || seenSpectrumKeys.has(key)) return false;
-                            seenSpectrumKeys.add(key);
-                            return true;
-                          });
-                          const spectrumFile = spectrumFiles.length > 0 ? spectrumFiles[0] : null;
+                          const fallbackSources = [activeDrawerProduct, parent, family];
 
-                          const rawPolar = activeDrawerProduct.photometricPolarDiagram || parent?.photometricPolarDiagram;
-                          const polarFile = isValidFile(rawPolar) ? rawPolar : null;
+                          const spectrumFiles = collectUniqueFiles(
+                            fallbackSources,
+                            ['lightSpectrumGraphs', 'spectrumImages'],
+                            ['lightSpectrumGraph', 'spectrumImage']
+                          );
+                          const polarFiles = collectUniqueFiles(
+                            fallbackSources,
+                            ['photometricPolarDiagrams'],
+                            ['photometricPolarDiagram']
+                          );
+                          const beamFiles = collectUniqueFiles(
+                            fallbackSources,
+                            ['beamAngleDiagrams'],
+                            ['beamAngleDiagram']
+                          );
 
-                          const rawBeam = activeDrawerProduct.beamAngleDiagram || parent?.beamAngleDiagram;
-                          const beamFile = isValidFile(rawBeam) ? rawBeam : null;
-
-                          const hasAnyDiagram = Boolean(spectrumFiles.length > 0 || polarFile || beamFile);
+                          const hasAnyDiagram = Boolean(spectrumFiles.length > 0 || polarFiles.length > 0 || beamFiles.length > 0);
 
                           // CAD / Databases files: product level first, if none use family level
                           const productLdt = (isValidFile(activeDrawerProduct.photometryLdt) ? activeDrawerProduct.photometryLdt : null)
@@ -3410,19 +3429,18 @@ export default function FamilyDetailClient({
                           const rawLdt = productLdt || family?.photometryLdt || (family as any)?.photometryLdtZip;
                           const ldtFile = isValidFile(rawLdt) ? rawLdt : null;
 
-                          const productIes = (isValidFile(activeDrawerProduct.photometryIes) ? activeDrawerProduct.photometryIes : null)
-                            || (isValidFile((activeDrawerProduct as any)?.photometryIesZip) ? (activeDrawerProduct as any)?.photometryIesZip : null)
-                            || (isValidFile(parent?.photometryIes) ? parent.photometryIes : null)
-                            || (isValidFile((parent as any)?.photometryIesZip) ? (parent as any)?.photometryIesZip : null);
-                          const rawIes = productIes || family?.photometryIes || (family as any)?.photometryIesZip;
-                          const iesFile = isValidFile(rawIes) ? rawIes : null;
+                          const iesFiles = collectUniqueFiles(
+                            fallbackSources,
+                            ['photometryIesFiles'],
+                            ['photometryIes', 'photometryIesZip']
+                          );
 
                           const productLineDrawing = (isValidFile(activeDrawerProduct.lineDrawing) ? activeDrawerProduct.lineDrawing : null)
                             || (isValidFile(parent?.lineDrawing) ? parent.lineDrawing : null);
                           const rawLineDrawing = productLineDrawing || family?.lineDrawing;
                           const lineDrawingFile = isValidFile(rawLineDrawing) ? rawLineDrawing : null;
 
-                          const hasCadFiles = Boolean(lineDrawingFile || ldtFile || iesFile);
+                          const hasCadFiles = Boolean(lineDrawingFile || ldtFile || iesFiles.length > 0);
 
                           const famObj = family || (parent && typeof parent.families === 'object' ? parent.families : null);
                           const familyDi = famObj?.dismantleInstructionPdf || null;
@@ -3483,7 +3501,7 @@ export default function FamilyDetailClient({
                             );
                           }
 
-                          const activeDiagramCount = spectrumFiles.length + [polarFile, beamFile].filter(Boolean).length;
+                          const activeDiagramCount = spectrumFiles.length + polarFiles.length + beamFiles.length;
 
                           return (
                             <>
@@ -3553,81 +3571,87 @@ export default function FamilyDetailClient({
                                       );
                                     })}
 
-                                    {/* 2. Photometric Polar Diagram */}
-                                    {polarFile && (
-                                      <div className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
-                                        <div>
-                                          <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
-                                              Photometric Polar Diagram
-                                            </span>
-                                            <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
-                                              POLAR
-                                            </span>
+                                    {/* 2. Photometric Polar Diagram(s) */}
+                                    {polarFiles.map((polarFile, polarIdx) => {
+                                      const polarTag = getDiagramTag(polarFile, 'POLAR');
+                                      return (
+                                        <div key={polarFile.id || `polar-${polarIdx}-${polarFile.filename || ''}`} className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
+                                          <div>
+                                            <div className="flex items-center justify-between gap-2 mb-2">
+                                              <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
+                                                Photometric Polar Diagram
+                                              </span>
+                                              <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100 font-bold whitespace-nowrap shrink-0">
+                                                {polarTag}
+                                              </span>
+                                            </div>
+                                            <p className="text-[9px] text-gray-400 font-mono mb-3">Luminous Intensity (cd/klm)</p>
+
+                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                              <img
+                                                src={getImageUrl(polarFile)}
+                                                alt={`Photometric Polar Diagram ${polarTag}`}
+                                                className="max-h-full max-w-full object-contain"
+                                              />
+                                            </div>
                                           </div>
-                                          <p className="text-[9px] text-gray-400 font-mono mb-3">Luminous Intensity (cd/klm)</p>
 
-                                          <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
-                                            <img
-                                              src={getImageUrl(polarFile)}
-                                              alt="Photometric Polar Diagram"
-                                              className="max-h-full max-w-full object-contain"
-                                            />
-                                          </div>
-                                        </div>
-
-                                        <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                                          <span className="text-[8px] font-mono text-gray-400 truncate max-w-[160px]">
-                                            {polarFile.filename || 'Uploaded File'}
-                                          </span>
-                                          <button
-                                            onClick={() => handleDownloadFile(polarFile, 'Photometric Polar Diagram')}
-                                            className="inline-flex items-center gap-1 text-[10px] font-bold text-[#005288] hover:underline cursor-pointer"
-                                          >
-                                            <FontAwesomeIcon icon={faDownload} className="text-[9px]" />
-                                            <span>Download</span>
-                                          </button>
-                                        </div>
-                                      </div>
-                                    )}
-
-                                    {/* 3. Beam Angle Diagram */}
-                                    {beamFile && (
-                                      <div className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
-                                        <div>
-                                          <div className="flex items-center justify-between mb-2">
-                                            <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
-                                              Beam Angle Diagram
+                                          <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
+                                            <span className="text-[8px] font-mono text-gray-400 truncate max-w-[160px]" title={polarFile.filename || ''}>
+                                              {polarFile.filename || 'Uploaded File'}
                                             </span>
-                                            <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100">
-                                              CONE
-                                            </span>
-                                          </div>
-                                          <p className="text-[9px] text-gray-400 font-mono mb-3">Illuminance Cone & Distance</p>
-
-                                          <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
-                                            <img
-                                              src={getImageUrl(beamFile)}
-                                              alt="Beam Angle Diagram"
-                                              className="max-h-full max-w-full object-contain"
-                                            />
+                                            <button
+                                              onClick={() => handleDownloadFile(polarFile, `Photometric Polar Diagram ${polarTag}`)}
+                                              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#005288] hover:underline cursor-pointer"
+                                            >
+                                              <FontAwesomeIcon icon={faDownload} className="text-[9px]" />
+                                              <span>Download</span>
+                                            </button>
                                           </div>
                                         </div>
+                                      );
+                                    })}
 
-                                        <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                                          <span className="text-[8px] font-mono text-gray-400 truncate max-w-[160px]">
-                                            {beamFile.filename || 'Uploaded File'}
-                                          </span>
-                                          <button
-                                            onClick={() => handleDownloadFile(beamFile, 'Beam Angle Diagram')}
-                                            className="inline-flex items-center gap-1 text-[10px] font-bold text-[#005288] hover:underline cursor-pointer"
-                                          >
-                                            <FontAwesomeIcon icon={faDownload} className="text-[9px]" />
-                                            <span>Download</span>
-                                          </button>
+                                    {/* 3. Beam Angle Diagram(s) */}
+                                    {beamFiles.map((beamFile, beamIdx) => {
+                                      const beamTag = getDiagramTag(beamFile, 'CONE');
+                                      return (
+                                        <div key={beamFile.id || `beam-${beamIdx}-${beamFile.filename || ''}`} className="border border-gray-200 bg-white p-4 flex flex-col justify-between shadow-sm hover:border-[#005288]/40 transition-all group">
+                                          <div>
+                                            <div className="flex items-center justify-between gap-2 mb-2">
+                                              <span className="text-[10px] font-bold tracking-wider text-gray-800 font-sans">
+                                                Beam Angle Diagram
+                                              </span>
+                                              <span className="text-[8px] font-mono bg-blue-50 text-[#005288] px-1.5 py-0.5 rounded border border-blue-100 font-bold whitespace-nowrap shrink-0">
+                                                {beamTag}
+                                              </span>
+                                            </div>
+                                            <p className="text-[9px] text-gray-400 font-mono mb-3">Illuminance Cone & Distance</p>
+
+                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                              <img
+                                                src={getImageUrl(beamFile)}
+                                                alt={`Beam Angle Diagram ${beamTag}`}
+                                                className="max-h-full max-w-full object-contain"
+                                              />
+                                            </div>
+                                          </div>
+
+                                          <div className="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
+                                            <span className="text-[8px] font-mono text-gray-400 truncate max-w-[160px]" title={beamFile.filename || ''}>
+                                              {beamFile.filename || 'Uploaded File'}
+                                            </span>
+                                            <button
+                                              onClick={() => handleDownloadFile(beamFile, `Beam Angle Diagram ${beamTag}`)}
+                                              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#005288] hover:underline cursor-pointer"
+                                            >
+                                              <FontAwesomeIcon icon={faDownload} className="text-[9px]" />
+                                              <span>Download</span>
+                                            </button>
+                                          </div>
                                         </div>
-                                      </div>
-                                    )}
+                                      );
+                                    })}
 
                                   </div>
                                 </div>
@@ -3663,15 +3687,25 @@ export default function FamilyDetailClient({
                                             <FontAwesomeIcon icon={faDownload} />
                                           </button>
                                         )}
-                                        {iesFile && (
-                                          <button
-                                            onClick={() => handleDownloadFile(iesFile, 'IES Data Sheet Calculations (IES)')}
-                                            className="w-full flex justify-between items-center p-3 border border-gray-200 bg-white hover:border-[#005288] hover:text-[#005288] transition-all text-left font-mono cursor-pointer shadow-sm"
-                                          >
-                                            <span>IES DATA SHEET CALCULATIONS [IES]{((typeof iesFile === 'object' && iesFile?.filename?.toLowerCase().endsWith('.zip')) || (typeof iesFile === 'string' && iesFile.toLowerCase().endsWith('.zip'))) ? ' [.ZIP]' : ''}</span>
-                                            <FontAwesomeIcon icon={faDownload} />
-                                          </button>
-                                        )}
+                                        {iesFiles.map((iesFile, iesIdx) => {
+                                          const isZip = (typeof iesFile === 'object' && iesFile?.filename?.toLowerCase().endsWith('.zip')) || (typeof iesFile === 'string' && iesFile.toLowerCase().endsWith('.zip'));
+                                          const iesLabel = typeof iesFile === 'object' && iesFile
+                                            ? (iesFile.description?.trim() || iesFile.alt?.trim() || iesFile.filename?.trim() || `File ${iesIdx + 1}`)
+                                            : `File ${iesIdx + 1}`;
+                                          return (
+                                            <button
+                                              key={iesFile?.id || `ies-${iesIdx}-${iesFile?.filename || ''}`}
+                                              onClick={() => handleDownloadFile(iesFile, `IES Data Sheet Calculations (${iesLabel})`)}
+                                              className="w-full flex justify-between items-center p-3 border border-gray-200 bg-white hover:border-[#005288] hover:text-[#005288] transition-all text-left font-mono cursor-pointer shadow-sm"
+                                            >
+                                              <span className="truncate pr-2">
+                                                IES DATA SHEET CALCULATIONS [IES]{isZip ? ' [.ZIP]' : ''}
+                                                {iesFiles.length > 1 ? ` — ${iesLabel}` : ''}
+                                              </span>
+                                              <FontAwesomeIcon icon={faDownload} className="shrink-0" />
+                                            </button>
+                                          );
+                                        })}
                                       </div>
                                     </div>
                                   )}

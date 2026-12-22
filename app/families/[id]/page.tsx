@@ -20,6 +20,12 @@ interface Product {
   userManual?: any;
   lightSpectrumGraph?: any;
   lightSpectrumGraphs?: any[];
+  photometryIes?: any;
+  photometryIesFiles?: any[];
+  photometricPolarDiagram?: any;
+  photometricPolarDiagrams?: any[];
+  beamAngleDiagram?: any;
+  beamAngleDiagrams?: any[];
 }
 
 interface MediaItem {
@@ -54,6 +60,9 @@ interface Family {
   lightSpectrumGraphs?: any[];
   photometryLdt?: any;
   photometryIes?: any;
+  photometryIesFiles?: any[];
+  photometricPolarDiagrams?: any[];
+  beamAngleDiagrams?: any[];
   features?: { id?: string; feature: string }[];
   symbols?: SymbolItem[];
   layout?: any[];
