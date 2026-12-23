@@ -588,7 +588,7 @@ export default function ProductsCatalog({ families }: ProductsCatalogProps) {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="flex flex-col md:flex-row gap-6 md:items-center max-w-4xl">
               {selectedCategoryObj && (
-                <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-gray-50 border border-gray-100 overflow-hidden rounded-xl shadow-sm group">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-gray-50 overflow-hidden rounded-xl group">
                   <Image
                     src={getImageUrl(selectedCategoryObj.image)}
                     alt={selectedCategoryObj.name}

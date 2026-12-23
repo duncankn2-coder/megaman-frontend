@@ -170,7 +170,7 @@ export default function QualityPage() {
       {/* Grid of Quality Images */}
       <section className="container mx-auto px-6 md:px-12 max-w-7xl mt-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-video md:aspect-[4/3] w-full bg-white group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
                 src="/images/quality_photo_1.jpg"
@@ -181,7 +181,7 @@ export default function QualityPage() {
               />
             </div>
           </div>
-          <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-video md:aspect-[4/3] w-full bg-white group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
                 src="/images/quality_photo_2.jpg"
@@ -192,7 +192,7 @@ export default function QualityPage() {
               />
             </div>
           </div>
-          <div className="relative aspect-video md:aspect-[4/3] w-full border border-gray-200 bg-white shadow-sm group overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-video md:aspect-[4/3] w-full bg-white group overflow-hidden flex items-center justify-center">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
               <Image
                 src="/images/quality_photo_3.jpg"

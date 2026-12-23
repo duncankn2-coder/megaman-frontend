@@ -201,7 +201,7 @@ export default function ProjectsListClient({ initialProjects }: ProjectsListClie
               <Link
                 key={project.id}
                 href={`/projects/${project.slug}`}
-                className="group relative aspect-square w-full overflow-hidden bg-slate-900 border border-gray-150 shadow-sm transition-transform duration-300 flex items-center justify-center"
+                className="group relative aspect-square w-full overflow-hidden bg-slate-900 transition-transform duration-300 flex items-center justify-center"
               >
                 {/* Image background */}
                 <Image

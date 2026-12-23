@@ -278,7 +278,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
               if (layout === 'full') {
                 return (
-                  <div key={idx} className="w-full relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-gray-50 border border-gray-200 shadow-sm">
+                  <div key={idx} className="w-full relative aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-gray-50">
                     <Image
                       src={leftSrc}
                       alt={`${project.title} detailed scene full width ${idx}`}
@@ -292,7 +292,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               if (layout === 'one-third-two-thirds') {
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 md:items-stretch">
-                    <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       <Image
                         src={leftSrc}
                         alt={`${project.title} detailed scene 1/3 layout ${idx}`}
@@ -300,7 +300,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         className="object-cover"
                       />
                     </div>
-                    <div className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-full w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-full w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       {rightSrc && (
                         <Image
                           src={rightSrc}
@@ -317,7 +317,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               if (layout === 'two-thirds-one-third') {
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 md:items-stretch">
-                    <div className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-full w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="md:col-span-8 relative aspect-[4/3] md:aspect-auto md:h-full w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       <Image
                         src={leftSrc}
                         alt={`${project.title} detailed scene 2/3 layout ${idx}`}
@@ -325,7 +325,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         className="object-cover"
                       />
                     </div>
-                    <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="md:col-span-4 relative aspect-[4/3] md:aspect-square w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       {rightSrc && (
                         <Image
                           src={rightSrc}
@@ -342,7 +342,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               if (layout === 'half-half') {
                 return (
                   <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                    <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       <Image
                         src={leftSrc}
                         alt={`${project.title} detailed scene left half ${idx}`}
@@ -350,7 +350,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         className="object-contain w-full h-full"
                       />
                     </div>
-                    <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 border border-gray-200 shadow-sm flex items-center justify-center">
+                    <div className="relative aspect-[4/3] md:aspect-[16/10] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       {rightSrc && (
                         <Image
                           src={rightSrc}

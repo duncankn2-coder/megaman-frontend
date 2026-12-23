@@ -129,7 +129,7 @@ export default async function NewsAndPressPage() {
                   const imgUrl = getImageUrl(article.image);
                   if (!imgUrl) return null;
                   return (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                       <Image
                         src={imgUrl}
                         alt={article.title}

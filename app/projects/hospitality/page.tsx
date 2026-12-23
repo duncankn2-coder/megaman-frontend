@@ -194,7 +194,7 @@ export default function HospitalityProjectsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start bg-white border border-gray-200 p-8 shadow-sm">
           {/* Left: Render Image with dynamic overlay */}
           <div className="lg:col-span-6 flex flex-col space-y-4">
-            <div className="relative aspect-video w-full border border-gray-200 overflow-hidden bg-gray-50 shadow-inner group flex items-center justify-center">
+            <div className="relative aspect-video w-full overflow-hidden bg-gray-50 group flex items-center justify-center">
               <Image 
                 src={zone.image} 
                 alt={zone.title} 
@@ -382,7 +382,7 @@ export default function HospitalityProjectsPage() {
               className="group flex flex-col bg-white border border-gray-200 hover:shadow-lg transition-all duration-300"
             >
               {/* Aspect Square Image */}
-              <div className="relative aspect-square w-full bg-gray-50 border-b border-gray-150 flex items-center justify-center overflow-hidden">
+              <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center overflow-hidden">
                 {/* Fallback to generated default placeholder if not resolved */}
                 <Image 
                   src={prod.img.includes('/media/') && !idx ? '/original (3).png' : prod.img} 

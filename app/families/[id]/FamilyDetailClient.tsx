@@ -1647,7 +1647,7 @@ export default function FamilyDetailClient({
 
             {/* Left Column: Interactive Product Gallery (Sidelite Optical Vibe) */}
             <div className="lg:col-span-7 flex flex-col space-y-6">
-              <div className="relative aspect-video w-full bg-gray-50 border border-gray-200 overflow-hidden flex items-center justify-center shadow-sm">
+              <div className="relative aspect-video w-full bg-gray-50 overflow-hidden flex items-center justify-center">
                 {activeMedia ? (
                   activeMedia.type === 'image' ? (
                     <Image
@@ -1694,9 +1694,9 @@ export default function FamilyDetailClient({
                       key={media.id}
                       onClick={() => setActiveMediaIndex(idx)}
                       title={media.description || media.alt || ''}
-                      className={`relative aspect-video w-full bg-white border focus:outline-none transition-all cursor-pointer shadow-sm ${activeMediaIndex === idx
-                        ? 'border-[#005288] ring-1 ring-[#005288]/30 bg-[#005288]/5'
-                        : 'border-gray-250 hover:border-gray-400'
+                      className={`relative aspect-video w-full bg-white focus:outline-none transition-all cursor-pointer ${activeMediaIndex === idx
+                        ? 'ring-2 ring-[#005288]/50 bg-[#005288]/5'
+                        : 'opacity-80 hover:opacity-100'
                         }`}
                     >
                       {media.type === 'image' ? (
@@ -1770,8 +1770,8 @@ export default function FamilyDetailClient({
                   const rawHeroSymbols = (family.symbols && family.symbols.length > 0)
                     ? family.symbols
                     : (family.products || []).flatMap((p: any) =>
-                        p && typeof p === 'object' && Array.isArray(p.symbols) ? p.symbols : []
-                      );
+                      p && typeof p === 'object' && Array.isArray(p.symbols) ? p.symbols : []
+                    );
                   const seenHeroSymIds = new Set<string>();
                   const heroSymbols = rawHeroSymbols
                     .map(resolveSymbol)
@@ -1899,7 +1899,7 @@ export default function FamilyDetailClient({
               if (!block.image) return null;
               if (block.imageFit === 'fit-width') {
                 return (
-                  <div className="lg:col-span-6 w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                  <div className="lg:col-span-6 w-full bg-white overflow-hidden">
                     <Image
                       src={imageUrl}
                       alt={block.title || "Editorial"}
@@ -1914,7 +1914,7 @@ export default function FamilyDetailClient({
               }
               if (block.imageFit === 'fit-height') {
                 return (
-                  <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                  <div className="lg:col-span-6 relative h-[450px] w-full bg-white overflow-hidden">
                     <Image
                       src={imageUrl}
                       alt={block.title || "Editorial"}
@@ -1927,7 +1927,7 @@ export default function FamilyDetailClient({
                 );
               }
               return (
-                <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
+                <div className="lg:col-span-6 relative h-[450px] w-full bg-gray-50 overflow-hidden">
                   <Image
                     src={imageUrl}
                     alt={block.title || "Editorial"}
@@ -2047,7 +2047,7 @@ export default function FamilyDetailClient({
                     return (
                       <div key={proj.id || idx} className="flex flex-col gap-6 group">
                         <Link href={`/projects/${proj.slug}`} className="block">
-                          <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 cursor-pointer flex items-center justify-center">
+                          <div className="relative h-[420px] w-full overflow-hidden bg-gray-50 cursor-pointer flex items-center justify-center">
                             <Image
                               src={imageUrl}
                               alt={proj.title}
@@ -2157,7 +2157,7 @@ export default function FamilyDetailClient({
                         key={p.id || idx}
                         className="bg-white border border-gray-200 rounded-none overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between flex-shrink-0 w-[290px] md:w-[340px] snap-start"
                       >
-                        <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center border-b border-gray-100 overflow-hidden">
+                        <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center overflow-hidden">
                           {imageUrl && imageUrl !== '/placeholder.png' ? (
                             <Image
                               src={imageUrl}
@@ -2667,7 +2667,7 @@ export default function FamilyDetailClient({
                                           return (
                                             <div
                                               key={symbol.id}
-                                              className="relative h-6 w-10 bg-white flex items-center justify-center p-0.5 shadow-xs border border-gray-200 rounded hover:border-[#005288]/40 transition-colors"
+                                              className="relative h-6 w-10 bg-white flex items-center justify-center p-0.5 transition-colors"
                                               title={symbol.name}
                                             >
                                               <Image
@@ -2800,7 +2800,7 @@ export default function FamilyDetailClient({
                               <button
                                 type="button"
                                 onClick={() => setPreviewAccessoryImage({ url: imgUrl, title: `${modelNo} ${title !== '-' ? `- ${title}` : ''}` })}
-                                className="relative w-12 h-12 mx-auto bg-gray-50 border border-gray-200 rounded p-1 overflow-hidden group-hover:border-[#005288]/40 transition-all hover:scale-105 cursor-zoom-in block"
+                                className="relative w-12 h-12 mx-auto bg-gray-50 p-1 overflow-hidden transition-all hover:scale-105 cursor-zoom-in block"
                                 title="Click to view full image"
                               >
                                 <Image
@@ -2812,7 +2812,7 @@ export default function FamilyDetailClient({
                                 />
                               </button>
                             ) : (
-                              <div className="w-12 h-12 mx-auto bg-gray-50 border border-gray-200 rounded flex items-center justify-center text-gray-400 group-hover:text-[#005288] transition-colors">
+                              <div className="w-12 h-12 mx-auto bg-gray-50 flex items-center justify-center text-gray-400 group-hover:text-[#005288] transition-colors">
                                 <FontAwesomeIcon icon={faCogs} className="text-sm opacity-60" />
                               </div>
                             )}
@@ -2993,7 +2993,7 @@ export default function FamilyDetailClient({
                           return (
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
                               <div className="md:col-span-5 flex flex-col space-y-4">
-                                <div className="relative aspect-square w-full bg-gray-50 border border-gray-200 rounded-none overflow-hidden flex items-center justify-center shadow-sm">
+                                <div className="relative aspect-square w-full bg-gray-50 rounded-none overflow-hidden flex items-center justify-center">
                                   {hasValidImage ? (
                                     <Image
                                       src={finalImageUrl}
@@ -3026,7 +3026,7 @@ export default function FamilyDetailClient({
                                         </span>
                                       </div>
 
-                                      <div className="relative aspect-[4/3] w-full bg-white border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                      <div className="relative aspect-[4/3] w-full bg-white flex items-center justify-center p-2 overflow-hidden">
                                         <img
                                           src={getImageUrl(lineDrawingFile)}
                                           alt="Line Drawing"
@@ -3596,10 +3596,10 @@ export default function FamilyDetailClient({
                                   </div>
 
                                   <div className={`grid grid-cols-1 ${activeDiagramCount === 1
-                                      ? 'max-w-md'
-                                      : activeDiagramCount === 2
-                                        ? 'md:grid-cols-2'
-                                        : 'md:grid-cols-2 lg:grid-cols-3'
+                                    ? 'max-w-md'
+                                    : activeDiagramCount === 2
+                                      ? 'md:grid-cols-2'
+                                      : 'md:grid-cols-2 lg:grid-cols-3'
                                     } gap-4`}>
 
                                     {/* 1. Light Spectrum Graph(s) (Supports Multi-CCT) */}
@@ -3624,7 +3624,7 @@ export default function FamilyDetailClient({
                                             </div>
                                             <p className="text-[9px] text-gray-400 font-mono mb-3">Visible Wavelength Spectrum (380 - 780nm)</p>
 
-                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 flex items-center justify-center p-2 overflow-hidden">
                                               <img
                                                 src={getImageUrl(specFile)}
                                                 alt={`Light Spectrum Graph ${cctTag}`}
@@ -3665,7 +3665,7 @@ export default function FamilyDetailClient({
                                             </div>
                                             <p className="text-[9px] text-gray-400 font-mono mb-3">Luminous Intensity (cd/klm)</p>
 
-                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 flex items-center justify-center p-2 overflow-hidden">
                                               <img
                                                 src={getImageUrl(polarFile)}
                                                 alt={`Photometric Polar Diagram ${polarTag}`}
@@ -3706,7 +3706,7 @@ export default function FamilyDetailClient({
                                             </div>
                                             <p className="text-[9px] text-gray-400 font-mono mb-3">Illuminance Cone & Distance</p>
 
-                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 border border-gray-150 rounded flex items-center justify-center p-2 overflow-hidden">
+                                            <div className="relative aspect-[4/3] w-full bg-gray-50/80 flex items-center justify-center p-2 overflow-hidden">
                                               <img
                                                 src={getImageUrl(beamFile)}
                                                 alt={`Beam Angle Diagram ${beamTag}`}
@@ -3948,7 +3948,7 @@ export default function FamilyDetailClient({
                 <FontAwesomeIcon icon={faTimes} className="text-base" />
               </button>
             </div>
-            <div className="relative w-full h-80 sm:h-96 bg-gray-50 rounded border border-gray-200 flex items-center justify-center overflow-hidden p-4">
+            <div className="relative w-full h-80 sm:h-96 bg-gray-50 flex items-center justify-center overflow-hidden p-4">
               <Image
                 src={previewAccessoryImage.url}
                 alt={previewAccessoryImage.title}

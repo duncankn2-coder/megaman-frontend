@@ -203,7 +203,7 @@ export default function DownloadsPageClient({ initialCatalogs }: DownloadsPageCl
                   className="bg-white border border-gray-200 flex flex-col group hover:shadow-lg transition-all duration-500 overflow-hidden relative"
                 >
                   {/* Card Cover Wrapper */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                     {coverUrl ? (
                       <Image
                         src={coverUrl}

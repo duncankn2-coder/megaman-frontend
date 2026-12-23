@@ -194,7 +194,7 @@ function renderLexicalNodes(nodes: any[], keyPrefix = 'lex'): React.ReactNode {
           <img
             src={url}
             alt={node.value?.alt || 'Content Image'}
-            className="max-w-full h-auto border border-gray-200"
+            className="max-w-full h-auto"
           />
         </div>
       );
@@ -696,10 +696,10 @@ export default function LightManagementClient({
               const isFitHeight = imageFit === 'fit-height';
               const isCover = imageFit === 'cover';
               const edMediaWrapperClass = isFitHeight
-                ? 'relative h-[450px] w-full flex items-center justify-center overflow-hidden border border-gray-200 bg-white p-2'
+                ? 'relative h-[450px] w-full flex items-center justify-center overflow-hidden bg-white p-2'
                 : isCover
-                  ? 'relative h-[450px] w-full overflow-hidden border border-gray-200 bg-gray-50'
-                  : 'relative w-full overflow-hidden border border-gray-200 bg-white';
+                  ? 'relative h-[450px] w-full overflow-hidden bg-gray-50'
+                  : 'relative w-full overflow-hidden bg-white';
               const edImgClass = isFitHeight
                 ? 'h-full w-auto max-w-full object-contain block'
                 : isCover
@@ -758,7 +758,7 @@ export default function LightManagementClient({
                     ) : (
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                         <div className={isMediaRight ? 'order-2' : 'order-1'}>
-                          <div className={`${edMediaWrapperClass} shadow-sm`}>
+                          <div className={edMediaWrapperClass}>
                             {isVideoMedia(block.image) ? (
                               <video src={imgUrl} controls playsInline className="w-full h-auto block" />
                             ) : (

@@ -571,7 +571,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                           key={p.id || idx}
                           className="bg-white border border-gray-200 rounded-none overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between flex-shrink-0 w-[290px] md:w-[340px] snap-start"
                         >
-                          <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center border-b border-gray-100 overflow-hidden">
+                          <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center overflow-hidden">
                             {imageItem ? (
                               <Image
                                 src={imageUrl}
@@ -660,7 +660,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 if (!block.image) return null;
                 if (block.imageFit === 'fit-width') {
                   return (
-                    <div className="lg:col-span-6 w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                    <div className="lg:col-span-6 w-full bg-white overflow-hidden">
                       <Image
                         src={imageUrl}
                         alt={block.title || "Editorial"}
@@ -675,7 +675,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                 }
                 if (block.imageFit === 'fit-height') {
                   return (
-                    <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-white shadow-sm overflow-hidden">
+                    <div className="lg:col-span-6 relative h-[450px] w-full bg-white overflow-hidden">
                       <Image
                         src={imageUrl}
                         alt={block.title || "Editorial"}
@@ -688,7 +688,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                   );
                 }
                 return (
-                  <div className="lg:col-span-6 relative h-[450px] w-full border border-gray-200 bg-gray-50 shadow-sm overflow-hidden">
+                  <div className="lg:col-span-6 relative h-[450px] w-full bg-gray-50 overflow-hidden">
                     <Image
                       src={imageUrl}
                       alt={block.title || "Editorial"}
@@ -808,7 +808,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       return (
                         <div key={proj.id || idx} className="flex flex-col gap-6 group">
                           <Link href={`/projects/${proj.slug}`} className="block">
-                            <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 cursor-pointer flex items-center justify-center">
+                            <div className="relative h-[420px] w-full overflow-hidden bg-gray-50 cursor-pointer flex items-center justify-center">
                               <Image
                                 src={imageUrl}
                                 alt={proj.title}
@@ -881,7 +881,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       <div key={article.id || idx} className="border border-gray-200 p-6 bg-white flex flex-col justify-between min-h-[450px] shadow-sm hover:shadow-md transition-all duration-300 group">
                         <div>
                           {/* News Image */}
-                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-white border border-gray-200/50 mb-4 flex items-center justify-center">
+                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-white mb-4 flex items-center justify-center">
                             {article.image ? (
                               <Image
                                 src={getImageUrl(article.image)}
@@ -1085,7 +1085,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
 
               <div className="flex flex-col gap-6 group">
-                <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 flex items-center justify-center">
+                <div className="relative h-[420px] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                   <Image
                     src="/hospitality_project_lobby.png"
                     alt="Hospitality Lounge Project Showcase"
@@ -1110,7 +1110,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               </div>
 
               <div className="flex flex-col gap-6 group">
-                <div className="relative h-[420px] w-full overflow-hidden border border-gray-200 shadow-sm bg-gray-50 flex items-center justify-center">
+                <div className="relative h-[420px] w-full overflow-hidden bg-gray-50 flex items-center justify-center">
                   <Image
                     src="/retail_project_showroom.png"
                     alt="Luxury Retail Showroom Showcase"

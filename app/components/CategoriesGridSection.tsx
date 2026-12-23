@@ -157,7 +157,7 @@ export default function CategoriesGridSection({
       onClick={handleCardClick}
       className="flex flex-col group h-full select-none"
     >
-      <div className="relative aspect-square w-full overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-300 border border-gray-200 bg-gray-50 flex items-center justify-center">
+      <div className="relative aspect-square w-full overflow-hidden transition-all duration-300 bg-gray-50 flex items-center justify-center">
         {cat.image ? (
           <Image
             src={getImageUrl(cat.image)}

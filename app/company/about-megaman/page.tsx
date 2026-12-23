@@ -129,7 +129,7 @@ export default function AboutMegamanPage() {
 
           {/* Right Column: Responsive Video Embed */}
           <div className="lg:col-span-6 relative">
-            <div className="relative aspect-video w-full border border-gray-200 shadow-md overflow-hidden bg-slate-900">
+            <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
               <iframe
                 className="w-full h-full object-cover"
                 src="https://youtu.be/REJ7RAIwyzw?si=zdVkz1S4I4J7zrjV"
@@ -151,7 +151,7 @@ export default function AboutMegamanPage() {
 
             {/* Left Column: Image with architectural border styling */}
             <div className="lg:col-span-5 order-2 lg:order-1 relative">
-              <div className="relative aspect-square w-full max-w-[420px] mx-auto border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="relative aspect-square w-full max-w-[420px] mx-auto bg-white p-4">
                 <div className="relative w-full h-full overflow-hidden">
                   <Image
                     src="/life_in_light.png"
@@ -262,7 +262,7 @@ export default function AboutMegamanPage() {
 
             {/* Right Column: Image Display */}
             <div className="lg:col-span-7 flex justify-center">
-              <div className="relative w-full aspect-[4/1] bg-white p-4 border border-gray-200 shadow-sm group overflow-hidden">
+              <div className="relative w-full aspect-[4/1] bg-white p-4 group overflow-hidden">
                 <div className="relative w-full h-full">
                   <Image
                     src="/images/design-philosophy.png"

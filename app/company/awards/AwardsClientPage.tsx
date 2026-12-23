@@ -233,7 +233,7 @@ export default function AwardsClientPage({ initialAwards }: AwardsClientPageProp
                     </div>
 
                     {/* Logo Image */}
-                    <div className="w-full h-24 flex items-center justify-center overflow-hidden bg-slate-50 border border-gray-100 p-3 shadow-inner">
+                    <div className="w-full h-24 flex items-center justify-center overflow-hidden bg-slate-50 p-3">
                       {logoUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img 

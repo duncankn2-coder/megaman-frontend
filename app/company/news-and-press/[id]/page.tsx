@@ -147,7 +147,7 @@ function LexicalRenderer({ content }: { content: any }) {
             : `${payloadUrl}${val.url.startsWith('/') ? '' : '/'}${val.url}`;
         const caption = node.fields?.caption || val.description;
         return (
-          <figure key={index} className="my-6 border border-gray-200 bg-white overflow-hidden rounded-sm shadow-xs">
+          <figure key={index} className="my-6 bg-white overflow-hidden">
             <img src={src} alt={val.alt || 'Article image'} className="w-full h-auto block" />
             {caption && (
               <figcaption className="px-4 py-2 text-xs text-gray-500 border-t border-gray-100 bg-gray-50">
@@ -264,7 +264,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           <div className="lg:col-span-8 space-y-8">
             {/* Feature Image */}
             {imageUrl && (
-              <div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm rounded-sm">
+              <div className="w-full overflow-hidden bg-white">
                 <img
                   src={imageUrl}
                   alt={typeof article.image === 'object' ? article.image.alt || article.title : article.title}
