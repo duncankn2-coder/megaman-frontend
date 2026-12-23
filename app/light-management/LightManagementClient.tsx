@@ -223,6 +223,12 @@ function CarouselBlock({ block }: { block: any }) {
   if (slides.length === 0) return null;
   const activeSlide = slides[current] || slides[0];
   const imgUrl = getImageUrl(activeSlide?.image, '');
+  const hasOverlayContent = Boolean(
+    activeSlide?.subtitle ||
+    (!activeSlide?.hideTitle && activeSlide?.title) ||
+    activeSlide?.description ||
+    (!activeSlide?.hideButton && activeSlide?.ctaLink)
+  );
 
   return (
     <div className={resolveSectionPadding(block?.paddingTop, block?.paddingBottom, 'pt-0', 'pb-0')}>
@@ -237,7 +243,29 @@ function CarouselBlock({ block }: { block: any }) {
         ) : (
           <div className="w-full h-[360px] bg-gradient-to-r from-[#003b63] to-[#005288]" />
         )}
-        <div className="absolute inset-0 bg-black/35 flex items-center">
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous slide"
+              onClick={() => setCurrent((prev) => (prev - 1 + slides.length) % slides.length)}
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+            >
+              <FontAwesomeIcon icon={faChevronLeft} />
+            </button>
+            <button
+              type="button"
+              aria-label="Next slide"
+              onClick={() => setCurrent((prev) => (prev + 1) % slides.length)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+            >
+              <FontAwesomeIcon icon={faChevronRight} />
+            </button>
+          </>
+        )}
+      </div>
+      {hasOverlayContent && (
+        <div className="relative md:absolute md:inset-0 bg-[#003c64] md:bg-black/35 flex items-center py-6 md:py-0 z-10">
           <div className="container mx-auto px-6 md:px-12 max-w-7xl text-white">
             {activeSlide?.subtitle && (() => {
               const subColor = resolveSubtitleColor(activeSlide.subtitleColor, activeSlide.subtitleCustomColor, 'text-[#e2c285]');
@@ -293,27 +321,7 @@ function CarouselBlock({ block }: { block: any }) {
             )}
           </div>
         </div>
-        {slides.length > 1 && (
-          <>
-            <button
-              type="button"
-              aria-label="Previous slide"
-              onClick={() => setCurrent((prev) => (prev - 1 + slides.length) % slides.length)}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <FontAwesomeIcon icon={faChevronLeft} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              onClick={() => setCurrent((prev) => (prev + 1) % slides.length)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <FontAwesomeIcon icon={faChevronRight} />
-            </button>
-          </>
-        )}
-      </div>
+      )}
       </section>
     </div>
   );

@@ -44,15 +44,15 @@ export function resolveTitleSize(
 ): string {
   switch (size) {
     case 'sm':
-      return 'text-2xl';
+      return 'text-xl md:text-2xl';
     case 'md':
-      return 'text-3xl';
+      return 'text-2xl md:text-3xl';
     case 'lg':
-      return 'text-4xl';
+      return 'text-2xl md:text-4xl';
     case 'xl':
-      return 'text-4xl md:text-5xl';
+      return 'text-3xl md:text-5xl';
     case '2xl':
-      return 'text-5xl md:text-6xl';
+      return 'text-3xl md:text-5xl lg:text-6xl';
     default:
       return fallbackClass;
   }
@@ -151,13 +151,13 @@ export function resolveDescriptionSize(
     case 'sm':
       return 'text-sm';
     case 'md':
-      return 'text-base';
+      return 'text-sm md:text-base';
     case 'lg':
-      return 'text-lg';
+      return 'text-base md:text-lg';
     case 'xl':
-      return 'text-xl';
+      return 'text-base md:text-xl';
     case '2xl':
-      return 'text-2xl';
+      return 'text-lg md:text-2xl';
     default:
       return fallbackClass;
   }

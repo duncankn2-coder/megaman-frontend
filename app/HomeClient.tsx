@@ -261,6 +261,23 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
               if (slides.length === 0) return null;
 
               const currentSlideData = slides[activeSlide] || slides[0];
+              const hasOverlayContent = Boolean(
+                currentSlideData.subtitle ||
+                (!currentSlideData.hideTitle && currentSlideData.title) ||
+                currentSlideData.description ||
+                (!currentSlideData.hideButton && currentSlideData.ctaText)
+              );
+              const isWhiteHex = (hex?: string | null) => {
+                const h = (hex || '').trim().toLowerCase();
+                return h === '#fff' || h === '#ffffff' || h === 'white';
+              };
+              const usesLightText =
+                currentSlideData.titleColor === 'white' ||
+                isWhiteHex(currentSlideData.titleCustomColor) ||
+                currentSlideData.subtitleColor === 'white' ||
+                isWhiteHex(currentSlideData.subtitleCustomColor) ||
+                currentSlideData.descriptionColor === 'white' ||
+                isWhiteHex(currentSlideData.descriptionCustomColor);
 
               return (
                 <div key={`hero-${blockIdx}`} className={resolveSectionPadding(block.paddingTop, block.paddingBottom, 'pt-0', 'pb-0')}>
@@ -325,9 +342,59 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                         );
                       }
                     })()}
+
+                    {/* Sidebar Chevrons for Slides Navigation */}
+                    {slides.length > 1 && (
+                      <>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handlePrevSlide();
+                          }}
+                          className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 border border-gray-200 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm z-30 pointer-events-auto"
+                        >
+                          <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
+                        </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleNextSlide();
+                          }}
+                          className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 border border-gray-200 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm z-30 pointer-events-auto"
+                        >
+                          <FontAwesomeIcon icon={faChevronRight} className="text-xs" />
+                        </button>
+                      </>
+                    )}
+
+                    {/* Bottom Slide Indicators */}
+                    {slides.length > 1 && (
+                      <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-30 pointer-events-auto">
+                        {slides.map((_, idx) => (
+                          <button
+                            key={idx}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveSlide(idx);
+                            }}
+                            className={`h-1 cursor-pointer transition-all duration-300 rounded-none focus:outline-none ${activeSlide === idx
+                              ? 'bg-[#005288] w-10'
+                              : 'bg-gray-300 w-6 hover:bg-gray-400'
+                              }`}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="absolute inset-0 z-20 flex items-center pointer-events-none">
+                  {hasOverlayContent && (
+                  <div
+                    className={`relative md:absolute md:inset-0 z-20 flex items-center md:pointer-events-none py-6 md:py-0 ${
+                      usesLightText
+                        ? 'bg-[#003c64] md:bg-transparent'
+                        : 'bg-white border-b border-gray-100 md:bg-transparent md:border-b-0'
+                    }`}
+                  >
                     <div className="container mx-auto max-w-7xl px-6 md:px-12 w-full">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
 
@@ -354,7 +421,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
 
                           {!currentSlideData.hideTitle && currentSlideData.title && (() => {
                             const tColor = resolveTitleColor(currentSlideData.titleColor, currentSlideData.titleCustomColor, 'text-gray-900');
-                            const tSize = resolveTitleSize(currentSlideData.titleSize, 'text-4xl md:text-5xl');
+                            const tSize = resolveTitleSize(currentSlideData.titleSize, 'text-2xl md:text-5xl');
                             const isExplicitColor = currentSlideData.titleColor && currentSlideData.titleColor !== 'default';
                             return (
                               <h1
@@ -396,7 +463,7 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                           {!currentSlideData.hideButton && currentSlideData.ctaText && (
                             <div className="pt-2 md:pt-6">
                               <span
-                                className="bg-[#005288] group-hover:bg-[#003c64] text-white py-3.5 px-8 text-xs font-bold tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
+                                className="bg-[#005288] group-hover:bg-[#003c64] text-white py-2.5 px-6 md:py-3.5 md:px-8 text-xs font-bold tracking-widest inline-flex items-center gap-2 transition-all shadow-sm"
                               >
                                 <FontAwesomeIcon icon={faArrowRight} />
                                 {currentSlideData.ctaText}
@@ -411,48 +478,6 @@ export default function HomeClient({ layoutData, initialProductsCount, initialLa
                       </div>
                     </div>
                   </div>
-
-                  {/* Sidebar Chevrons for Slides Navigation */}
-                  {slides.length > 1 && (
-                    <>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handlePrevSlide();
-                        }}
-                        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 border border-gray-200 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm z-30 pointer-events-auto"
-                      >
-                        <FontAwesomeIcon icon={faChevronLeft} className="text-xs" />
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleNextSlide();
-                        }}
-                        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-8 h-8 md:w-10 md:h-10 border border-gray-200 hover:border-gray-400 bg-white hover:bg-gray-50 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-all cursor-pointer focus:outline-none shadow-sm z-30 pointer-events-auto"
-                      >
-                        <FontAwesomeIcon icon={faChevronRight} className="text-xs" />
-                      </button>
-                    </>
-                  )}
-
-                  {/* Bottom Slide Indicators */}
-                  {slides.length > 1 && (
-                    <div className="absolute bottom-3 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-30 pointer-events-auto">
-                      {slides.map((_, idx) => (
-                        <button
-                          key={idx}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setActiveSlide(idx);
-                          }}
-                          className={`h-1 cursor-pointer transition-all duration-300 rounded-none focus:outline-none ${activeSlide === idx
-                            ? 'bg-[#005288] w-10'
-                            : 'bg-gray-300 w-6 hover:bg-gray-400'
-                            }`}
-                        />
-                      ))}
-                    </div>
                   )}
                   </section>
                 </div>
