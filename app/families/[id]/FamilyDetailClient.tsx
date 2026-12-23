@@ -2357,7 +2357,7 @@ export default function FamilyDetailClient({
           ) : (
             <div className="overflow-x-auto lg:overflow-visible">
               <table className="w-full text-left border-collapse font-mono">
-                <thead className="sticky top-[68px] lg:top-[76px] z-30 bg-gray-100 shadow-md">
+                <thead className="lg:sticky lg:top-[76px] lg:z-30 bg-gray-100 shadow-md">
                   <tr className="border-b border-gray-300 bg-gray-100 text-xs font-bold text-gray-700 tracking-wider">
                     {(() => {
                       const renderSortableHeaderCell = (paramKey: string, label: string, isCenter = false) => {
@@ -2375,7 +2375,7 @@ export default function FamilyDetailClient({
                             onClick={() => handleSort(paramKey)}
                             aria-sort={ariaSort}
                             title={`Sort by ${label}`}
-                            className={`sticky top-[68px] lg:top-[76px] z-30 bg-gray-100 py-3 px-4 border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom cursor-pointer select-none hover:bg-gray-200/70 transition-colors group ${isCenter ? 'text-center' : ''} ${isActive ? 'text-[#005288]' : ''}`}
+                            className={`lg:sticky lg:top-[76px] lg:z-30 bg-gray-100 py-3 px-4 border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom cursor-pointer select-none hover:bg-gray-200/70 transition-colors group ${isCenter ? 'text-center' : ''} ${isActive ? 'text-[#005288]' : ''}`}
                           >
                             <div className={`inline-flex items-end gap-1.5 ${isCenter ? 'justify-center' : 'justify-start'}`}>
                               {renderParamHeader(label, isCenter)}
@@ -2420,7 +2420,7 @@ export default function FamilyDetailClient({
                           {activeParams.includes('mcbC10') && renderSortableHeaderCell('mcbC10', 'MCB C10', true)}
                           {activeParams.includes('mcbC16') && renderSortableHeaderCell('mcbC16', 'MCB C16', true)}
                           {activeParams.includes('thd') && renderSortableHeaderCell('thd', 'THD (%)', true)}
-                          {showSymbolsColumn && <th className="sticky top-[68px] lg:top-[76px] z-30 bg-gray-100 py-3 px-4 text-center border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom">{renderParamHeader('Features', true)}</th>}
+                          {showSymbolsColumn && <th className="lg:sticky lg:top-[76px] lg:z-30 bg-gray-100 py-3 px-4 text-center border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom">{renderParamHeader('Features', true)}</th>}
                         </>
                       );
                     })()}
