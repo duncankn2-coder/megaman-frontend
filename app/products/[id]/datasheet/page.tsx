@@ -351,6 +351,51 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     return val.replace(unitPattern, '').trim();
   };
 
+  const formatCctDisplay = (rawCct: string): string => {
+    if (!rawCct || rawCct === '—' || rawCct === 'null' || rawCct === 'undefined') return '—';
+    const clean = String(rawCct).trim();
+    const digitsOnly = clean.replace(/[kK\s]+$/g, '');
+    if (/^\d{8,16}$/.test(digitsOnly) && digitsOnly.length % 4 === 0) {
+      const parts: string[] = [];
+      for (let i = 0; i < digitsOnly.length; i += 4) {
+        parts.push(`${digitsOnly.substring(i, i + 4)}K`);
+      }
+      return parts.join(' / ');
+    }
+    const splitParts = clean
+      .split(/[\/,;+]/)
+      .map(p => p.trim())
+      .filter(Boolean)
+      .map(p => {
+        const num = parseInt(p, 10);
+        if (!isNaN(num) && num < 1000) return '';
+        if (/^\d+$/.test(p)) return `${p}K`;
+        if (/^\d+k$/i.test(p)) return p.toUpperCase();
+        return p;
+      })
+      .filter(Boolean);
+    return splitParts.length > 0 ? splitParts.join(' / ') : clean;
+  };
+
+  const formatOperatingTemp = (val: string): string => {
+    if (!val || val === '—' || val === 'null' || val === 'undefined') return '—';
+    const s = String(val).trim().replace(/℃/g, '°C');
+    const rangeMatch = s.match(/^([-+]?\d+(?:\.\d+)?)\s*(?:°\s*C)?\s*(?:to|~|–|—|-)\s*([-+]?\d+(?:\.\d+)?)\s*(?:°\s*C)?$/i);
+    if (rangeMatch) {
+      const low = rangeMatch[1];
+      const rawHigh = rangeMatch[2];
+      const high = !rawHigh.startsWith('-') && !rawHigh.startsWith('+') ? `+${rawHigh}` : rawHigh;
+      return `${low}°C to ${high}°C`;
+    }
+    if (/^-?\d+$/.test(s)) {
+      const num = parseInt(s, 10);
+      if (num >= 500 || num <= -100) return '—';
+      const high = num > 0 && !s.startsWith('+') ? `+${s}` : s;
+      return `-20°C to ${high}°C`;
+    }
+    return s;
+  };
+
   const totalFlux = getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm'], '—');
   const rawEfficacy = getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy'], '');
   const rawPower = getMultiSpec(['power', 'wattage', 'on_mode_power_w'], '');
@@ -384,7 +429,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   if (totalFlux !== '—') specSummaryParts.push(`${totalFlux}lm`);
   
   const cctVal = getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']);
-  if (cctVal) specSummaryParts.push(cctVal.includes('K') ? cctVal : `${cctVal}K`);
+  if (cctVal && cctVal !== '—') specSummaryParts.push(formatCctDisplay(cctVal));
   
   const criVal = getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index']);
   if (criVal) specSummaryParts.push(`Ra${criVal}`);
@@ -435,7 +480,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   const luminairePhotometricalSpecs = filterSpecs([
     { label: 'Luminous Flux (lm)', value: stripUnit(getSpec('useful_luminous_flux_lm') !== '—' ? getSpec('useful_luminous_flux_lm') : getSpec('total_luminous_flux_lm'), /\s*lm\b/gi) },
     { label: 'Luminous Efficacy (lm/W)', value: roundEfficacyToWholeNumber(stripUnit(getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy']), /\s*(?:lm\/w|lmw)\b/gi)) },
-    { label: 'Colour Temp (K)', value: stripUnit(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']), /\s*k\b/gi) },
+    { label: 'Colour Temp (K)', value: formatCctDisplay(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT'])) },
     { label: 'CRI (Ra)', value: stripUnit(getSpec('ra'), /^ra\s*/i) },
     { label: 'Beam Angle (°)', value: stripUnit(getSpec('beam_angle'), /°|\s*deg\b/gi) },
     { label: 'Colour Consistency', value: getSpec('colour_consistency') },
@@ -485,7 +530,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'Dimmable', value: getMultiSpec(['dimmable', 'light_source_dimmable']) },
     { label: 'Warm Up Time 60% of Full Light (s)', value: stripUnit(getMultiSpec(['warm_up_time_sec', 'warmup_time', 'warm_up_time_up_to_60_of_the_full_light_output_sec']), /\s*(?:sec(?:onds?)?|s)\b/gi) },
     { label: 'Starting Time (s)', value: stripUnit(getMultiSpec(['starting_time_sec', 'starting_time', 'start_time']), /\s*(?:sec(?:onds?)?|s)\b/gi) },
-    { label: 'Working Temperature (°C)', value: stripUnit(getMultiSpec(['operating_temperature', 'working_temperature', 'temperature_of_ambient']), /\s*(?:°\s*c|℃)\b/gi) },
+    { label: 'Working Temperature (°C)', value: formatOperatingTemp(getMultiSpec(['operating_temperature', 'working_temperature', 'temperature_of_ambient'])) },
     { label: 'Housing Colour', value: getMultiSpec(['fitting_colour', 'colour', 'color']) },
     { label: 'Cover Design', value: getMultiSpec(['diffuser_material', 'cover_design']) },
     { label: 'Flammability of Plastic Component', value: getMultiSpec(['glow_wire', 'flammability_of_plastic_component']) },
@@ -531,7 +576,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   const lightSourcePhotometricalSpecs = filterSpecs([
     { label: 'Luminous Flux (lm)', value: stripUnit(getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm']), /\s*lm\b/gi) },
     { label: 'Luminous Efficacy (lm/W)', value: efficacyVal },
-    { label: 'Colour Temperature (K)', value: stripUnit(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']), /\s*k\b/gi) },
+    { label: 'Colour Temperature (K)', value: formatCctDisplay(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT'])) },
     { label: 'Colour Consistency (SDCM)', value: stripUnit(getMultiSpec(['colour_consistency', 'color_consistency', 'sdcm']), /\s*sdcm\b/gi) },
     { label: 'CRI (Ra)', value: stripUnit(getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index']), /^ra\s*/i) },
     { label: 'SVM', value: getMultiSpec(['svm', 'stroboscopic_effect_metric_svm']) },
