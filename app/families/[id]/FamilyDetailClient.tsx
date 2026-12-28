@@ -950,19 +950,22 @@ export default function FamilyDetailClient({
   initialAccessorySkus,
   initialSymbols,
 }: FamilyDetailClientProps) {
-  const activeParams = family.selectedParameters || [
-    'mmCode',
-    'modelNo',
-    'colour',
-    'wattage',
-    'luminousFlux',
-    'colourTemperature',
-    'cri',
-    'efficacy',
-    'ip',
-    'connector',
-    'symbols',
-  ];
+  const activeParams = useMemo(() => {
+    const raw = family.selectedParameters || [
+      'mmCode',
+      'modelNo',
+      'colour',
+      'wattage',
+      'luminousFlux',
+      'colourTemperature',
+      'cri',
+      'efficacy',
+      'ip',
+      'connector',
+      'symbols',
+    ];
+    return Array.from(new Set(raw));
+  }, [family.selectedParameters]);
 
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
@@ -1612,6 +1615,14 @@ export default function FamilyDetailClient({
 
   const showSymbolsColumn = activeParams.includes('symbols') || hasAnyProductSymbols;
 
+  const orderedTableColumns = useMemo(() => {
+    const cols = [...activeParams];
+    if (showSymbolsColumn && !cols.includes('symbols')) {
+      cols.push('symbols');
+    }
+    return cols;
+  }, [activeParams, showSymbolsColumn]);
+
   return (
     <div className="bg-[#fcfcfc] text-gray-800 min-h-screen pb-24 relative font-sans selection:bg-[#005288] selection:text-white">
 
@@ -2248,103 +2259,117 @@ export default function FamilyDetailClient({
                 <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-3.5 text-gray-400 text-xs" />
               </div>
 
-              {/* Power Filter */}
-              {activeParams.includes('wattage') && filtersData.powers.length > 0 && (
-                <select
-                  value={powerFilter}
-                  onChange={(e) => setPowerFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All Power (W)</option>
-                  {filtersData.powers.map(p => (
-                    <option key={p} value={p}>{p}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* Color Temp Filter */}
-              {activeParams.includes('colourTemperature') && filtersData.colorTemps.length > 0 && (
-                <select
-                  value={colorTempFilter}
-                  onChange={(e) => setColorTempFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All CCT (K)</option>
-                  {filtersData.colorTemps.map(ct => (
-                    <option key={ct} value={ct}>{ct}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* Finish Filter */}
-              {activeParams.includes('colour') && filtersData.finishes.length > 0 && (
-                <select
-                  value={finishFilter}
-                  onChange={(e) => setFinishFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All Finishes</option>
-                  {filtersData.finishes.map(col => (
-                    <option key={col} value={col}>{col}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* IP Rating Filter */}
-              {activeParams.includes('ip') && filtersData.ips.length > 0 && (
-                <select
-                  value={ipFilter}
-                  onChange={(e) => setIpFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All IP Ratings</option>
-                  {filtersData.ips.map(ipVal => (
-                    <option key={ipVal} value={ipVal}>{ipVal}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* Cap / Base Filter */}
-              {activeParams.includes('lampBase') && filtersData.bases.length > 0 && (
-                <select
-                  value={baseFilter}
-                  onChange={(e) => setBaseFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All Bases</option>
-                  {filtersData.bases.map(baseVal => (
-                    <option key={baseVal} value={baseVal}>{baseVal}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* Voltage Filter */}
-              {activeParams.includes('voltage') && filtersData.voltages.length > 0 && (
-                <select
-                  value={voltageFilter}
-                  onChange={(e) => setVoltageFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All Voltages (V)</option>
-                  {filtersData.voltages.map(voltVal => (
-                    <option key={voltVal} value={voltVal}>{voltVal}</option>
-                  ))}
-                </select>
-              )}
-
-              {/* Control Gear Filter */}
-              {activeParams.includes('connector') && filtersData.gears.length > 0 && (
-                <select
-                  value={gearFilter}
-                  onChange={(e) => setGearFilter(e.target.value)}
-                  className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
-                >
-                  <option value="All">All Control Gear</option>
-                  {filtersData.gears.map(gearVal => (
-                    <option key={gearVal} value={gearVal}>{gearVal}</option>
-                  ))}
-                </select>
-              )}
+              {activeParams.map((paramKey) => {
+                switch (paramKey) {
+                  case 'wattage':
+                    if (filtersData.powers.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={powerFilter}
+                        onChange={(e) => setPowerFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All Power (W)</option>
+                        {filtersData.powers.map(p => (
+                          <option key={p} value={p}>{p}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'colourTemperature':
+                    if (filtersData.colorTemps.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={colorTempFilter}
+                        onChange={(e) => setColorTempFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All CCT (K)</option>
+                        {filtersData.colorTemps.map(ct => (
+                          <option key={ct} value={ct}>{ct}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'colour':
+                    if (filtersData.finishes.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={finishFilter}
+                        onChange={(e) => setFinishFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All Finishes</option>
+                        {filtersData.finishes.map(col => (
+                          <option key={col} value={col}>{col}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'ip':
+                    if (filtersData.ips.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={ipFilter}
+                        onChange={(e) => setIpFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All IP Ratings</option>
+                        {filtersData.ips.map(ipVal => (
+                          <option key={ipVal} value={ipVal}>{ipVal}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'lampBase':
+                    if (filtersData.bases.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={baseFilter}
+                        onChange={(e) => setBaseFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All Bases</option>
+                        {filtersData.bases.map(baseVal => (
+                          <option key={baseVal} value={baseVal}>{baseVal}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'voltage':
+                    if (filtersData.voltages.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={voltageFilter}
+                        onChange={(e) => setVoltageFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All Voltages (V)</option>
+                        {filtersData.voltages.map(voltVal => (
+                          <option key={voltVal} value={voltVal}>{voltVal}</option>
+                        ))}
+                      </select>
+                    );
+                  case 'connector':
+                    if (filtersData.gears.length === 0) return null;
+                    return (
+                      <select
+                        key={paramKey}
+                        value={gearFilter}
+                        onChange={(e) => setGearFilter(e.target.value)}
+                        className="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-2.5 focus:outline-none focus:border-[#005288] transition-all cursor-pointer font-mono shadow-sm"
+                      >
+                        <option value="All">All Control Gear</option>
+                        {filtersData.gears.map(gearVal => (
+                          <option key={gearVal} value={gearVal}>{gearVal}</option>
+                        ))}
+                      </select>
+                    );
+                  default:
+                    return null;
+                }
+              })}
             </div>
           </div>
 
@@ -2388,41 +2413,55 @@ export default function FamilyDetailClient({
                         );
                       };
 
-                      return (
-                        <>
-                          {activeParams.includes('mmCode') && renderSortableHeaderCell('mmCode', 'MM Code')}
-                          {activeParams.includes('modelNo') && renderSortableHeaderCell('modelNo', 'Model No.')}
-                          {activeParams.includes('colour') && renderSortableHeaderCell('colour', 'Finish / Colour')}
-                          {activeParams.includes('wattage') && renderSortableHeaderCell('wattage', 'Power (W)', true)}
-                          {activeParams.includes('luminousFlux') && renderSortableHeaderCell('luminousFlux', 'Luminous Flux (lm)', true)}
-                          {activeParams.includes('usefulLuminousFlux') && renderSortableHeaderCell('usefulLuminousFlux', 'Useful Luminous Flux (lm)', true)}
-                          {activeParams.includes('colourTemperature') && renderSortableHeaderCell('colourTemperature', 'CCT (K)', true)}
-                          {activeParams.includes('cri') && renderSortableHeaderCell('cri', 'CRI (Ra)', true)}
-                          {activeParams.includes('efficacy') && renderSortableHeaderCell('efficacy', 'Efficacy (lm/W)', true)}
-                          {activeParams.includes('beamAngle') && renderSortableHeaderCell('beamAngle', 'Beam Angle (°)', true)}
-                          {activeParams.includes('ip') && renderSortableHeaderCell('ip', 'IP', true)}
-                          {activeParams.includes('ik') && renderSortableHeaderCell('ik', 'IK Rating', true)}
-                          {activeParams.includes('length') && renderSortableHeaderCell('length', 'Length (mm)', true)}
-                          {activeParams.includes('width') && renderSortableHeaderCell('width', 'Width (mm)', true)}
-                          {activeParams.includes('height') && renderSortableHeaderCell('height', 'Height (mm)', true)}
-                          {activeParams.includes('diameter') && renderSortableHeaderCell('diameter', 'Diameter (mm)', true)}
-                          {activeParams.includes('dimensions') && renderSortableHeaderCell('dimensions', 'Dimensions (mm)', true)}
-                          {activeParams.includes('recessedCutOut') && renderSortableHeaderCell('recessedCutOut', 'Cut-out (mm)', true)}
-                          {activeParams.includes('weight') && renderSortableHeaderCell('weight', 'Weight (g)', true)}
-                          {activeParams.includes('connector') && renderSortableHeaderCell('connector', 'Control Gear', true)}
-                          {activeParams.includes('lampBase') && renderSortableHeaderCell('lampBase', 'Lamp Base', true)}
-                          {activeParams.includes('voltage') && renderSortableHeaderCell('voltage', 'Voltage (V)', true)}
-                          {activeParams.includes('inrushCurrent') && renderSortableHeaderCell('inrushCurrent', 'Inrush Current (A)', true)}
-                          {activeParams.includes('inrushDuration') && renderSortableHeaderCell('inrushDuration', 'Inrush Duration (µs)', true)}
-                          {activeParams.includes('maxNoOfLuminaire') && renderSortableHeaderCell('maxNoOfLuminaire', 'Max. Luminaires on MCB', true)}
-                          {activeParams.includes('mcbB10') && renderSortableHeaderCell('mcbB10', 'MCB B10', true)}
-                          {activeParams.includes('mcbB16') && renderSortableHeaderCell('mcbB16', 'MCB B16', true)}
-                          {activeParams.includes('mcbC10') && renderSortableHeaderCell('mcbC10', 'MCB C10', true)}
-                          {activeParams.includes('mcbC16') && renderSortableHeaderCell('mcbC16', 'MCB C16', true)}
-                          {activeParams.includes('thd') && renderSortableHeaderCell('thd', 'THD (%)', true)}
-                          {showSymbolsColumn && <th className="lg:sticky lg:top-[76px] lg:z-30 bg-gray-100 py-3 px-4 text-center border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom">{renderParamHeader('Features', true)}</th>}
-                        </>
-                      );
+                      const TABLE_COLUMN_HEADERS: Record<string, { label: string; isCenter?: boolean }> = {
+                        mmCode: { label: 'MM Code', isCenter: false },
+                        modelNo: { label: 'Model No.', isCenter: false },
+                        colour: { label: 'Finish / Colour', isCenter: false },
+                        wattage: { label: 'Power (W)', isCenter: true },
+                        luminousFlux: { label: 'Luminous Flux (lm)', isCenter: true },
+                        usefulLuminousFlux: { label: 'Useful Luminous Flux (lm)', isCenter: true },
+                        colourTemperature: { label: 'CCT (K)', isCenter: true },
+                        cri: { label: 'CRI (Ra)', isCenter: true },
+                        efficacy: { label: 'Efficacy (lm/W)', isCenter: true },
+                        beamAngle: { label: 'Beam Angle (°)', isCenter: true },
+                        ip: { label: 'IP', isCenter: true },
+                        ik: { label: 'IK Rating', isCenter: true },
+                        length: { label: 'Length (mm)', isCenter: true },
+                        width: { label: 'Width (mm)', isCenter: true },
+                        height: { label: 'Height (mm)', isCenter: true },
+                        diameter: { label: 'Diameter (mm)', isCenter: true },
+                        dimensions: { label: 'Dimensions (mm)', isCenter: true },
+                        recessedCutOut: { label: 'Cut-out (mm)', isCenter: true },
+                        weight: { label: 'Weight (g)', isCenter: true },
+                        connector: { label: 'Control Gear', isCenter: true },
+                        lampBase: { label: 'Lamp Base', isCenter: true },
+                        voltage: { label: 'Voltage (V)', isCenter: true },
+                        inrushCurrent: { label: 'Inrush Current (A)', isCenter: true },
+                        inrushDuration: { label: 'Inrush Duration (µs)', isCenter: true },
+                        maxNoOfLuminaire: { label: 'Max. Luminaires on MCB', isCenter: true },
+                        mcbB10: { label: 'MCB B10', isCenter: true },
+                        mcbB16: { label: 'MCB B16', isCenter: true },
+                        mcbC10: { label: 'MCB C10', isCenter: true },
+                        mcbC16: { label: 'MCB C16', isCenter: true },
+                        thd: { label: 'THD (%)', isCenter: true },
+                      };
+
+                      return orderedTableColumns.map((paramKey) => {
+                        if (paramKey === 'symbols') {
+                          if (!showSymbolsColumn) return null;
+                          return (
+                            <th
+                              key="symbols"
+                              className="lg:sticky lg:top-[76px] lg:z-30 bg-gray-100 py-3 px-4 text-center border-b border-gray-300 shadow-sm whitespace-nowrap align-bottom"
+                            >
+                              {renderParamHeader('Features', true)}
+                            </th>
+                          );
+                        }
+                        const col = TABLE_COLUMN_HEADERS[paramKey];
+                        if (!col) return null;
+                        return renderSortableHeaderCell(paramKey, col.label, col.isCenter);
+                      });
                     })()}
                   </tr>
                 </thead>
@@ -2500,206 +2539,243 @@ export default function FamilyDetailClient({
                               onClick={() => handleOpenProduct(sku)}
                               className={`text-xs md:text-sm font-normal text-black ${modelBgClass} ${modelHoverClass} cursor-pointer transition-all duration-150 border-b border-gray-200/70`}
                             >
-                              {activeParams.includes('mmCode') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {mmCode}
-                                </td>
-                              )}
-                              {activeParams.includes('modelNo') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 font-sans font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {modelNo}
-                                </td>
-                              )}
-                              {activeParams.includes('colour') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {color}
-                                </td>
-                              )}
-                              {activeParams.includes('wattage') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {power}
-                                </td>
-                              )}
-                              {activeParams.includes('luminousFlux') && (
-                                <td className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
-                                  {subFlux}
-                                </td>
-                              )}
-                              {activeParams.includes('usefulLuminousFlux') && (() => {
-                                const rawUsefulCone = getSkuSpec(sku, ['useful_luminous_flux_90_cone', 'useful_luminous_flux_120_cone'], '—');
-                                const displayUsefulCone = rawUsefulCone !== '—' && rawUsefulCone.includes('@')
-                                  ? getFluxForCct(rawUsefulCone, subCct, cctIndex, allCcts.length)
-                                  : rawUsefulCone;
-                                return (
-                                  <td className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
-                                    {displayUsefulCone}
-                                  </td>
-                                );
-                              })()}
-                              {activeParams.includes('colourTemperature') && (
-                                <td className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
-                                  {subCct}
-                                </td>
-                              )}
-                              {activeParams.includes('cri') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {cri}
-                                </td>
-                              )}
-                              {activeParams.includes('efficacy') && (
-                                <td className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
-                                  {efficacy}
-                                </td>
-                              )}
-                              {activeParams.includes('beamAngle') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {formatBeamAngle(getSkuSpec(sku, ['beam_angle', 'beamAngle', 'beam_angle_deg'], '—'))}
-                                </td>
-                              )}
-                              {activeParams.includes('ip') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {ip}
-                                </td>
-                              )}
-                              {activeParams.includes('ik') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['ik', 'ikRating', 'ik_rating'], '—')}
-                                </td>
-                              )}
-                              {activeParams.includes('length') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['length_mm', 'length'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('width') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['width_mm', 'width', 'width_w', 'light_source_outer_dimensions_width_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('height') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['height_mm', 'height', 'height_h', 'depth_mm', 'depth_d', 'light_source_outer_dimensions_high_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('diameter') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['diameter_mm', 'diameter'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('dimensions') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['dimensions', 'dimension_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('recessedCutOut') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['recessed_cut_out_mm', 'recessed_cut_out', 'cut_out_mm'], '—').replace(/\s*mm\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('weight') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['net_weight_g', 'weight'], '—').replace(/\s*g\b/gi, '').trim()}
-                                </td>
-                              )}
-                              {activeParams.includes('connector') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {control}
-                                </td>
-                              )}
-                              {activeParams.includes('lampBase') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['cap_type', 'lamp_holder_type', 'lamp_source', 'lampBase'], '—')}
-                                </td>
-                              )}
-                              {activeParams.includes('voltage') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getSkuSpec(sku, ['rated_voltage_v', 'voltage', 'Voltage'], '—')}
-                                </td>
-                              )}
-                              {activeParams.includes('inrushCurrent') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['inrush_current_a', 'inrushCurrent']) ? `${getRawSkuSpec(sku, ['inrush_current_a', 'inrushCurrent'])} A` : '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('inrushDuration') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['inrush_current_duration_uS', 'inrushDuration']) ? `${getRawSkuSpec(sku, ['inrush_current_duration_uS', 'inrushDuration'])} μs` : '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('maxNoOfLuminaire') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['max_no_lum', 'maxNoOfLuminaire']) || '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('mcbB10') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['mcb_b10', 'mcbB10']) || '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('mcbB16') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['mcb_b16', 'mcbB16']) || '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('mcbC10') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['mcb_c10', 'mcbC10']) || '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('mcbC16') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['mcb_c16', 'mcbC16']) || '—'}
-                                </td>
-                              )}
-                              {activeParams.includes('thd') && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
-                                  {getRawSkuSpec(sku, ['thd']) ? (getRawSkuSpec(sku, ['thd']).includes('%') ? getRawSkuSpec(sku, ['thd']) : `${getRawSkuSpec(sku, ['thd'])}%`) : '—'}
-                                </td>
-                              )}
-                              {showSymbolsColumn && isFirst && (
-                                <td rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass}`}>
-                                  {productSymbols && productSymbols.length > 0 ? (
-                                    <div className="flex flex-wrap items-center justify-center gap-1.5 min-w-[70px]">
-                                      {productSymbols.map((symbol) => {
-                                        const iconUrl = symbol.icon ? getImageUrl(symbol.icon) : '';
-                                        const hasValidIcon = !failedImageIds[symbol.id] && iconUrl && iconUrl !== '/placeholder.png';
-                                        if (hasValidIcon) {
-                                          return (
-                                            <div
-                                              key={symbol.id}
-                                              className="relative h-6 w-10 bg-white flex items-center justify-center p-0.5 transition-colors"
-                                              title={symbol.name}
-                                            >
-                                              <Image
-                                                src={iconUrl}
-                                                alt={symbol.name}
-                                                fill
-                                                className="object-contain"
-                                                unoptimized
-                                                onError={() => setFailedImageIds(prev => ({ ...prev, [symbol.id]: true }))}
-                                              />
-                                            </div>
-                                          );
-                                        }
-                                        return (
-                                          <span
-                                            key={symbol.id}
-                                            className={`border px-1.5 py-0.5 text-[9px] font-mono leading-tight whitespace-nowrap rounded font-normal text-black ${symbol.isHighlighted
-                                              ? 'border-[#005288]/30 bg-[#005288]/5'
-                                              : 'border-gray-200 bg-gray-50'
-                                              }`}
-                                            title={symbol.name}
-                                          >
-                                            {symbol.name}
-                                          </span>
-                                        );
-                                      })}
-                                    </div>
-                                  ) : (
-                                    <span className="text-black font-normal">—</span>
-                                  )}
-                                </td>
-                              )}
+                              {orderedTableColumns.map((paramKey) => {
+                                switch (paramKey) {
+                                  case 'mmCode':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {mmCode}
+                                      </td>
+                                    ) : null;
+                                  case 'modelNo':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 font-sans font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {modelNo}
+                                      </td>
+                                    ) : null;
+                                  case 'colour':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {color}
+                                      </td>
+                                    ) : null;
+                                  case 'wattage':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {power}
+                                      </td>
+                                    ) : null;
+                                  case 'luminousFlux':
+                                    return (
+                                      <td key={paramKey} className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
+                                        {subFlux}
+                                      </td>
+                                    );
+                                  case 'usefulLuminousFlux': {
+                                    const rawUsefulCone = getSkuSpec(sku, ['useful_luminous_flux_90_cone', 'useful_luminous_flux_120_cone'], '—');
+                                    const displayUsefulCone = rawUsefulCone !== '—' && rawUsefulCone.includes('@')
+                                      ? getFluxForCct(rawUsefulCone, subCct, cctIndex, allCcts.length)
+                                      : rawUsefulCone;
+                                    return (
+                                      <td key={paramKey} className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
+                                        {displayUsefulCone}
+                                      </td>
+                                    );
+                                  }
+                                  case 'colourTemperature':
+                                    return (
+                                      <td key={paramKey} className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
+                                        {subCct}
+                                      </td>
+                                    );
+                                  case 'cri':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {cri}
+                                      </td>
+                                    ) : null;
+                                  case 'efficacy':
+                                    return (
+                                      <td key={paramKey} className="py-2.5 px-4 text-center font-normal text-black whitespace-nowrap">
+                                        {efficacy}
+                                      </td>
+                                    );
+                                  case 'beamAngle':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {formatBeamAngle(getSkuSpec(sku, ['beam_angle', 'beamAngle', 'beam_angle_deg'], '—'))}
+                                      </td>
+                                    ) : null;
+                                  case 'ip':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {ip}
+                                      </td>
+                                    ) : null;
+                                  case 'ik':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['ik', 'ikRating', 'ik_rating'], '—')}
+                                      </td>
+                                    ) : null;
+                                  case 'length':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['length_mm', 'length'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'width':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['width_mm', 'width', 'width_w', 'light_source_outer_dimensions_width_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'height':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['height_mm', 'height', 'height_h', 'depth_mm', 'depth_d', 'light_source_outer_dimensions_high_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'diameter':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['diameter_mm', 'diameter'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'dimensions':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['dimensions', 'dimension_mm'], '—').replace(/\s*\(?mm\)?\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'recessedCutOut':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['recessed_cut_out_mm', 'recessed_cut_out', 'cut_out_mm'], '—').replace(/\s*mm\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'weight':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['net_weight_g', 'weight'], '—').replace(/\s*g\b/gi, '').trim()}
+                                      </td>
+                                    ) : null;
+                                  case 'connector':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {control}
+                                      </td>
+                                    ) : null;
+                                  case 'lampBase':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['cap_type', 'lamp_holder_type', 'lamp_source', 'lampBase'], '—')}
+                                      </td>
+                                    ) : null;
+                                  case 'voltage':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getSkuSpec(sku, ['rated_voltage_v', 'voltage', 'Voltage'], '—')}
+                                      </td>
+                                    ) : null;
+                                  case 'inrushCurrent':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['inrush_current_a', 'inrushCurrent']) ? `${getRawSkuSpec(sku, ['inrush_current_a', 'inrushCurrent'])} A` : '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'inrushDuration':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['inrush_current_duration_uS', 'inrushDuration']) ? `${getRawSkuSpec(sku, ['inrush_current_duration_uS', 'inrushDuration'])} μs` : '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'maxNoOfLuminaire':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['max_no_lum', 'maxNoOfLuminaire']) || '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'mcbB10':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['mcb_b10', 'mcbB10']) || '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'mcbB16':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['mcb_b16', 'mcbB16']) || '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'mcbC10':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['mcb_c10', 'mcbC10']) || '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'mcbC16':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['mcb_c16', 'mcbC16']) || '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'thd':
+                                    return isFirst ? (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black font-sans align-middle ${modelBgClass} whitespace-nowrap`}>
+                                        {getRawSkuSpec(sku, ['thd']) ? (getRawSkuSpec(sku, ['thd']).includes('%') ? getRawSkuSpec(sku, ['thd']) : `${getRawSkuSpec(sku, ['thd'])}%`) : '—'}
+                                      </td>
+                                    ) : null;
+                                  case 'symbols':
+                                    if (!showSymbolsColumn || !isFirst) return null;
+                                    return (
+                                      <td key={paramKey} rowSpan={N} className={`py-2.5 px-4 text-center font-normal text-black align-middle ${modelBgClass}`}>
+                                        {productSymbols && productSymbols.length > 0 ? (
+                                          <div className="flex flex-wrap items-center justify-center gap-1.5 min-w-[70px]">
+                                            {productSymbols.map((symbol) => {
+                                              const iconUrl = symbol.icon ? getImageUrl(symbol.icon) : '';
+                                              const hasValidIcon = !failedImageIds[symbol.id] && iconUrl && iconUrl !== '/placeholder.png';
+                                              if (hasValidIcon) {
+                                                return (
+                                                  <div
+                                                    key={symbol.id}
+                                                    className="relative h-6 w-10 bg-white flex items-center justify-center p-0.5 transition-colors"
+                                                    title={symbol.name}
+                                                  >
+                                                    <Image
+                                                      src={iconUrl}
+                                                      alt={symbol.name}
+                                                      fill
+                                                      className="object-contain"
+                                                      unoptimized
+                                                      onError={() => setFailedImageIds(prev => ({ ...prev, [symbol.id]: true }))}
+                                                    />
+                                                  </div>
+                                                );
+                                              }
+                                              return (
+                                                <span
+                                                  key={symbol.id}
+                                                  className={`border px-1.5 py-0.5 text-[9px] font-mono leading-tight whitespace-nowrap rounded font-normal text-black ${symbol.isHighlighted
+                                                    ? 'border-[#005288]/30 bg-[#005288]/5'
+                                                    : 'border-gray-200 bg-gray-50'
+                                                    }`}
+                                                  title={symbol.name}
+                                                >
+                                                  {symbol.name}
+                                                </span>
+                                              );
+                                            })}
+                                          </div>
+                                        ) : (
+                                          <span className="text-black font-normal">—</span>
+                                        )}
+                                      </td>
+                                    );
+                                  default:
+                                    return null;
+                                }
+                              })}
                             </tr>
                           );
                         })}
@@ -3117,11 +3193,14 @@ export default function FamilyDetailClient({
                                     { key: 'thd', label: 'THD (%)', value: rawThd ? cleanUnit(rawThd, /\s*%/g) : '' },
                                   ];
 
-                                  const keySpecs = specDefs.filter((item) => {
-                                    if (!activeParams.includes(item.key)) return false;
-                                    const trimmed = String(item.value || '').trim();
-                                    return Boolean(trimmed && trimmed !== '—' && trimmed !== '-' && trimmed !== '/');
-                                  });
+                                  const specMap = new Map(specDefs.map((item) => [item.key, item]));
+                                  const keySpecs = activeParams
+                                    .map((key) => specMap.get(key))
+                                    .filter((item): item is { key: string; label: string; value: string } => {
+                                      if (!item) return false;
+                                      const trimmed = String(item.value || '').trim();
+                                      return Boolean(trimmed && trimmed !== '—' && trimmed !== '-' && trimmed !== '/');
+                                    });
 
                                   if (keySpecs.length === 0) {
                                     return (
