@@ -3383,6 +3383,9 @@ export default function FamilyDetailClient({
                           const drawerSymbols = getSymbolsForProduct(activeDrawerProduct);
                           const ipRatingVal = formatIpRating(getSkuSpec(activeDrawerProduct, ['ip', 'ipRating', 'IP rating', 'IP Rating', 'ip_rating'], '—'));
                           const ikRatingVal = getSkuSpec(activeDrawerProduct, ['ik', 'ikRating', 'ik_rating'], '—');
+                          const startingTimeVal = getSkuSpec(activeDrawerProduct, ['starting_time_sec', 'starting_time', 'start_time'], '—');
+                          const warmUpTimeVal = getSkuSpec(activeDrawerProduct, ['warm_up_time_sec', 'warm_up_time', 'warmup_time', 'warm_up_time_60_of_full_light', 'warm_up_time_up_to_60_of_the_full_light_output_sec'], '—');
+                          const applicationVal = getSkuSpec(activeDrawerProduct, ['application', 'applications', 'intended_use'], '—');
 
                           return (
                             <>
@@ -3399,8 +3402,8 @@ export default function FamilyDetailClient({
                                         { label: 'Frequency (Hz)', value: getSkuSpec(activeDrawerProduct, ['frequency_hz', 'frequency', 'mains_frequency_hz'], '—') },
                                         { label: 'Current (mA)', value: formattedCurrent },
                                         { label: 'Power Factor (λ)', value: getSkuSpec(activeDrawerProduct, ['power_factor', 'displacement_factor_cos_1', 'displacement_factor'], '—') },
-                                        { label: 'Starting Time (sec)', value: getSkuSpec(activeDrawerProduct, ['starting_time_sec', 'starting_time', 'start_time'], '—') },
-                                        { label: 'Warm-up Time Up to 60% of the Full Light Output (sec)', value: getSkuSpec(activeDrawerProduct, ['warm_up_time_sec', 'warm_up_time', 'warmup_time', 'warm_up_time_60_of_full_light', 'warm_up_time_up_to_60_of_the_full_light_output_sec'], '—') }
+                                        ...(startingTimeVal && startingTimeVal !== '—' ? [{ label: 'Starting Time (sec)', value: startingTimeVal }] : []),
+                                        ...(warmUpTimeVal && warmUpTimeVal !== '—' ? [{ label: 'Warm-up Time Up to 60% of the Full Light Output (sec)', value: warmUpTimeVal }] : [])
                                       ].map((row, index) => (
                                         <tr key={index} className={index % 2 === 0 ? 'bg-gray-50/50' : 'bg-white'}>
                                           <td className="py-2 px-4 font-bold text-gray-500 w-1/2">{row.label}</td>
@@ -3436,7 +3439,8 @@ export default function FamilyDetailClient({
                                         { label: 'Dimmable', value: getSkuSpec(activeDrawerProduct, ['dimmable', 'light_source_dimmable'], '—') },
                                         { label: 'Operating Temperature (°C)', value: formatOperatingTemp(getSkuSpec(activeDrawerProduct, ['operating_temperature', 'working_temperature', 'ambient_temperature', 'operating_temp', 'temperature_of_ambient', 'ta'], '—')) },
                                         { label: 'Switching Cycles (times)', value: formatSwitchingCycles(getSkuSpec(activeDrawerProduct, ['switching_cycles', 'switching_Cycles', 'number_of_switching_cycles'], '')) },
-                                        { label: 'Weight (g)', value: getSkuSpec(activeDrawerProduct, ['net_weight_g', 'net_weight', 'weight'], '—').replace(/\s*g\b/gi, '').trim() }
+                                        { label: 'Weight (g)', value: getSkuSpec(activeDrawerProduct, ['net_weight_g', 'net_weight', 'weight'], '—').replace(/\s*g\b/gi, '').trim() },
+                                        ...(applicationVal && applicationVal !== '—' ? [{ label: 'Application', value: applicationVal }] : [])
                                       ].map((row, index) => (
                                         <tr key={index} className={index % 2 === 0 ? 'bg-gray-50/50' : 'bg-white'}>
                                           <td className="py-2 px-4 font-bold text-gray-500 w-1/2">{row.label}</td>
