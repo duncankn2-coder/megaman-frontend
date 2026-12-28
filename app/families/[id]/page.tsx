@@ -139,10 +139,31 @@ async function fetchSkusByProductIds(productIds: string[], productsById: Map<str
     });
     if (!res.ok) return [];
     const data = await res.json();
+    const productsByName = new Map<string, any>();
+    for (const p of productsById.values()) {
+      if (p?.name) {
+        productsByName.set(String(p.name).trim().toLowerCase(), p);
+      }
+      const custModel = p?.specifications?.customer_model_no_new;
+      if (custModel) {
+        productsByName.set(String(custModel).trim().toLowerCase(), p);
+      }
+    }
     return (data.docs || []).map((sku: any) => {
       const rawProdId = typeof sku.product === 'object' && sku.product !== null ? sku.product.id : sku.product;
       const populatedProd = rawProdId ? productsById.get(String(rawProdId)) : null;
-      return populatedProd ? { ...sku, product: populatedProd } : sku;
+      const specModel =
+        sku?.specifications?.customer_model_no_new ||
+        sku?.specifications?.new_erp_model_no ||
+        sku?.specifications?.model_number;
+      const specProduct = specModel
+        ? productsByName.get(String(specModel).trim().toLowerCase()) || null
+        : null;
+      return {
+        ...sku,
+        ...(populatedProd ? { product: populatedProd } : {}),
+        ...(specProduct ? { specProduct } : {}),
+      };
     });
   } catch (err) {
     console.error('Error fetching SKUs in FamilyDetailPage:', err);

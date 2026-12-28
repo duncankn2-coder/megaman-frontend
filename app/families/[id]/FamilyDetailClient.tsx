@@ -414,6 +414,9 @@ const expandSpecNames = (specNames: string[]): string[] => {
     if (lower.includes('dimen') || lower.includes('size')) {
       expanded.push('dimensions_mm', 'dimensions', 'height_mm', 'width_mm', 'length_mm');
     }
+    if (lower.includes('weight')) {
+      expanded.push('net_weight_g', 'net_weight', 'weight_g', 'weight');
+    }
     expanded.push(name);
   }
   return Array.from(new Set(expanded));
@@ -561,6 +564,33 @@ const getProductSpec = (productObj: any, specNames: string[], defaultValue = '�
   return raw === defaultValue ? defaultValue : formatSpecValue(raw, specNames);
 };
 
+const findSpecInRecord = (
+  record: Record<string, unknown> | undefined,
+  names: string[]
+): string | null => {
+  if (!record) return null;
+  for (const name of names) {
+    if (isFieldFilled(record[name])) {
+      return String(record[name]).trim();
+    }
+  }
+  let normalizedEntries: Map<string, unknown> | null = null;
+  for (const name of names) {
+    const target = name.trim().toLowerCase();
+    if (!normalizedEntries) {
+      normalizedEntries = new Map();
+      for (const [k, v] of Object.entries(record)) {
+        normalizedEntries.set(k.trim().toLowerCase(), v);
+      }
+    }
+    const val = normalizedEntries.get(target);
+    if (isFieldFilled(val)) {
+      return String(val).trim();
+    }
+  }
+  return null;
+};
+
 const getRawSkuSpec = (sku: any, specNames: string[], defaultValue = ''): string => {
   if (!sku) return defaultValue;
 
@@ -586,22 +616,23 @@ const getRawSkuSpec = (sku: any, specNames: string[], defaultValue = ''): string
   // 2. ALL PARAMETERS COME FROM GENERAL DATA FIRST (specifications JSON):
   // A) Check SKU specifications JSON (holds General Data spreadsheet row linked to this SKU)
   const skuSpecs = sku.specifications as Record<string, unknown> | undefined;
-  if (skuSpecs) {
-    for (const name of expandedNames) {
-      if (isFieldFilled(skuSpecs[name])) {
-        return String(skuSpecs[name]).trim();
-      }
-    }
+  const fromSkuSpecs = findSpecInRecord(skuSpecs, expandedNames);
+  if (fromSkuSpecs !== null) {
+    return fromSkuSpecs;
   }
 
-  // B) Check Parent Product specifications JSON (holds General Data spreadsheet row of parent base model)
+  // B) Check specProduct specifications JSON (matched by customer_model_no_new / model_number)
+  const specProductSpecs = sku.specProduct?.specifications as Record<string, unknown> | undefined;
+  const fromSpecProduct = findSpecInRecord(specProductSpecs, expandedNames);
+  if (fromSpecProduct !== null) {
+    return fromSpecProduct;
+  }
+
+  // C) Check Parent Product specifications JSON (holds General Data spreadsheet row of parent base model)
   const parentSpecs = parent?.specifications as Record<string, unknown> | undefined;
-  if (parentSpecs) {
-    for (const name of expandedNames) {
-      if (isFieldFilled(parentSpecs[name])) {
-        return String(parentSpecs[name]).trim();
-      }
-    }
+  const fromParentSpecs = findSpecInRecord(parentSpecs, expandedNames);
+  if (fromParentSpecs !== null) {
+    return fromParentSpecs;
   }
 
   // C) Check parsed description specifications from General Data description
@@ -3405,8 +3436,7 @@ export default function FamilyDetailClient({
                                         { label: 'Dimmable', value: getSkuSpec(activeDrawerProduct, ['dimmable', 'light_source_dimmable'], '—') },
                                         { label: 'Operating Temperature (°C)', value: formatOperatingTemp(getSkuSpec(activeDrawerProduct, ['operating_temperature', 'working_temperature', 'ambient_temperature', 'operating_temp', 'temperature_of_ambient', 'ta'], '—')) },
                                         { label: 'Switching Cycles (times)', value: formatSwitchingCycles(getSkuSpec(activeDrawerProduct, ['switching_cycles', 'switching_Cycles', 'number_of_switching_cycles'], '')) },
-                                        { label: 'Weight (g)', value: getSkuSpec(activeDrawerProduct, ['net_weight_g', 'net_weight', 'weight'], '—') },
-                                        { label: 'Application', value: getSkuSpec(activeDrawerProduct, ['application', 'applications', 'intended_use'], '—') }
+                                        { label: 'Weight (g)', value: getSkuSpec(activeDrawerProduct, ['net_weight_g', 'net_weight', 'weight'], '—').replace(/\s*g\b/gi, '').trim() }
                                       ].map((row, index) => (
                                         <tr key={index} className={index % 2 === 0 ? 'bg-gray-50/50' : 'bg-white'}>
                                           <td className="py-2 px-4 font-bold text-gray-500 w-1/2">{row.label}</td>
