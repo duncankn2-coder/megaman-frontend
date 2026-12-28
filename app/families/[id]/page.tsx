@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import FamilyDetailClient from './FamilyDetailClient';
 import { getSiteContext } from '../../utils/siteContext';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 interface Product {
   id: string;
@@ -83,7 +83,7 @@ const getFamily = cache(async function getFamily(idOrSlug: string): Promise<Fami
     const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
     // 1. Try finding by readable slug first
     const slugRes = await fetch(`${payloadUrl}/api/families?where[slug][equals]=${encodeURIComponent(decodedIdOrSlug)}&depth=2`, {
-      next: { revalidate: 300 },
+      cache: 'no-store',
     });
     if (slugRes.ok) {
       const data = await slugRes.json();
@@ -93,7 +93,7 @@ const getFamily = cache(async function getFamily(idOrSlug: string): Promise<Fami
     }
     // 2. Fallback to direct ID fetch for backward compatibility
     const response = await fetch(`${payloadUrl}/api/families/${encodeURIComponent(decodedIdOrSlug)}?depth=2`, {
-      next: { revalidate: 300 },
+      cache: 'no-store',
     });
     if (response.status === 404) {
       return null;
