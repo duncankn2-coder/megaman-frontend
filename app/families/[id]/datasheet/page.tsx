@@ -664,11 +664,12 @@ const getSpecValue = (sku: any, paramKey: string): string => {
     case 'thd': {
       const t = findVal(['thd', 'THD']);
       if (t !== '—') {
-        const num = Number(t);
+        const cleanT = t.replace(/\s*%/g, '').trim();
+        const num = Number(cleanT);
         if (!isNaN(num) && num > 0 && num < 1) {
-          return `${Math.round(num * 100)}%`;
+          return `${Math.round(num * 100)}`;
         }
-        return t.includes('%') ? t : `${t}%`;
+        return cleanT;
       }
       return '—';
     }

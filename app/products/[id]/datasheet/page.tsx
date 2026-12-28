@@ -346,6 +346,11 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     return defaultValue;
   };
 
+  const stripUnit = (val: string, unitPattern: RegExp): string => {
+    if (!val || val === '—') return val;
+    return val.replace(unitPattern, '').trim();
+  };
+
   const totalFlux = getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm'], '—');
   const rawEfficacy = getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy'], '');
   const rawPower = getMultiSpec(['power', 'wattage', 'on_mode_power_w'], '');
@@ -355,12 +360,12 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     const numFlux = parseInt(totalFlux);
     const numPower = parseFloat(rawPower);
     if (!isNaN(numFlux) && !isNaN(numPower) && numPower > 0) {
-      efficacyVal = `${Math.round(numFlux / numPower)} lm/W`;
+      efficacyVal = `${Math.round(numFlux / numPower)}`;
     } else {
       efficacyVal = '—';
     }
   } else if (efficacyVal) {
-    efficacyVal = efficacyVal.toLowerCase().includes('lm/w') ? efficacyVal : `${efficacyVal} lm/W`;
+    efficacyVal = stripUnit(efficacyVal, /\s*(?:lm\/w|lmw)\b/gi);
   } else {
     efficacyVal = '—';
   }
@@ -410,15 +415,15 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   ]);
 
   const luminaireElectricalSpecs = filterSpecs([
-    { label: 'Input Voltage', value: getSpec('rated_voltage_v') },
-    { label: 'Frequency', value: getSpec('frequency_hz') ? `${getSpec('frequency_hz')} Hz` : '' },
-    { label: 'Input Current', value: getSpec('input_current_ma') ? `${getSpec('input_current_ma')} mA` : '' },
-    { label: 'Power', value: getSpec('on_mode_power_w') ? `${getSpec('on_mode_power_w')} W` : '' },
-    { label: 'Power Factor', value: getSpec('power_factor') ? (Number(getSpec('power_factor')) > 0 && Number(getSpec('power_factor')) < 1 ? `>${getSpec('power_factor')}` : getSpec('power_factor')) : '' },
-    { label: 'Total harmonic distortion', value: getSpec('thd') ? (getSpec('thd').toString().includes('%') ? getSpec('thd').toString() : `${getSpec('thd')}%`) : '' },
-    { label: 'Surge Protection', value: getSpec('surge_voltage_l_n_v') ? `${getSpec('surge_voltage_l_n_v')} V` : '' },
-    { label: 'Inrush Current', value: getSpec('inrush_current_a') ? `${getSpec('inrush_current_a')} A` : '' },
-    { label: 'Inrush Duration', value: getSpec('inrush_current_duration_uS') ? `${getSpec('inrush_current_duration_uS')} μs` : '' },
+    { label: 'Input Voltage (V)', value: stripUnit(getSpec('rated_voltage_v'), /\s*(?:vac|vdc|v)\b/gi) },
+    { label: 'Frequency (Hz)', value: stripUnit(getSpec('frequency_hz'), /\s*hz\b/gi) },
+    { label: 'Input Current (mA)', value: stripUnit(getSpec('input_current_ma'), /\s*ma\b/gi) },
+    { label: 'Power (W)', value: stripUnit(getSpec('on_mode_power_w'), /\s*w\b/gi) },
+    { label: 'Power Factor', value: getSpec('power_factor') !== '—' ? (Number(getSpec('power_factor')) > 0 && Number(getSpec('power_factor')) < 1 ? `>${getSpec('power_factor')}` : getSpec('power_factor')) : '' },
+    { label: 'Total harmonic distortion (%)', value: stripUnit(getSpec('thd'), /\s*%/g) },
+    { label: 'Surge Protection (V)', value: getSpec('surge_voltage_l_n_v') !== '—' ? getSpec('surge_voltage_l_n_v').replace(/(\d)\s*v\b/gi, '$1').trim() : '—' },
+    { label: 'Inrush Current (A)', value: stripUnit(getSpec('inrush_current_a'), /\s*a\b/gi) },
+    { label: 'Inrush Duration (µs)', value: stripUnit(getSpec('inrush_current_duration_uS'), /\s*(?:μs|us|µs)\b/gi) },
   ]);
 
   const luminaireDimmingSpecs = filterSpecs([
@@ -428,11 +433,11 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   ]);
 
   const luminairePhotometricalSpecs = filterSpecs([
-    { label: 'Luminous Flux', value: getSpec('useful_luminous_flux_lm') ? `${getSpec('useful_luminous_flux_lm')} lm` : (getSpec('total_luminous_flux_lm') ? `${getSpec('total_luminous_flux_lm')} lm` : '') },
-    { label: 'Luminous Efficacy', value: getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy']) ? `${roundEfficacyToWholeNumber(getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy']))} lm/W` : '' },
-    { label: 'Colour Temp', value: getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']) ? `${getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT'])} K` : '' },
-    { label: 'CRI', value: getSpec('ra') ? `Ra${getSpec('ra')}` : '' },
-    { label: 'Beam Angle', value: getSpec('beam_angle') ? `${getSpec('beam_angle')}°` : '' },
+    { label: 'Luminous Flux (lm)', value: stripUnit(getSpec('useful_luminous_flux_lm') !== '—' ? getSpec('useful_luminous_flux_lm') : getSpec('total_luminous_flux_lm'), /\s*lm\b/gi) },
+    { label: 'Luminous Efficacy (lm/W)', value: roundEfficacyToWholeNumber(stripUnit(getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy']), /\s*(?:lm\/w|lmw)\b/gi)) },
+    { label: 'Colour Temp (K)', value: stripUnit(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']), /\s*k\b/gi) },
+    { label: 'CRI (Ra)', value: stripUnit(getSpec('ra'), /^ra\s*/i) },
+    { label: 'Beam Angle (°)', value: stripUnit(getSpec('beam_angle'), /°|\s*deg\b/gi) },
     { label: 'Colour Consistency', value: getSpec('colour_consistency') },
     { label: 'Flickering', value: getSpec('flickering') },
     { label: 'SVM', value: getSpec('svm') },
@@ -440,14 +445,14 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   ]);
 
   const luminaireLifeSpecs = filterSpecs([
-    { label: 'Lifetime', value: getSpec('norminal_life_h') || getSpec('norminal_life_h ') },
-    { label: 'Number of Switching Cycles', value: getSpec('switching_Cycles') || getSpec('switching_cycles') },
+    { label: 'Lifetime (h)', value: stripUnit(getSpec('norminal_life_h') !== '—' ? getSpec('norminal_life_h') : getSpec('norminal_life_h '), /\s*(?:hrs?|hours?|h)\s*$/i) },
+    { label: 'Number of Switching Cycles', value: getSpec('switching_Cycles') !== '—' ? getSpec('switching_Cycles') : getSpec('switching_cycles') },
   ]);
 
   const luminaireStandardsSpecs = filterSpecs([
     { label: 'IK', value: getSpec('ik') },
     { label: 'Protection Class', value: getSpec('protection_class') },
-    { label: 'Glow Wire', value: getSpec('glow_wire') ? `${getSpec('glow_wire')} °C` : '' },
+    { label: 'Glow Wire (°C)', value: stripUnit(getSpec('glow_wire'), /\s*(?:°\s*c|℃|°|degc)\b/gi) },
     { label: 'Photobiological Safety Group', value: getSpec('photobiological_risk_group') },
     { label: 'Energy Class', value: getSpec('energy_efficiency_class') },
     { label: 'Standards Compliance', value: getSpec('standards') },
@@ -465,9 +470,9 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'Optics Material', value: getSpec('diffuser_material') },
     { label: 'Housing Material', value: getSpec('housing_material') },
     { label: 'Housing Colour', value: getSpec('fitting_colour') },
-    { label: 'Diameter', value: getSpec('diameter_mm') ? `${getSpec('diameter_mm')} mm` : '' },
-    { label: 'Height', value: getSpec('height_mm') ? `${getSpec('height_mm')} mm` : '' },
-    { label: 'Weights', value: getSpec('net_weight_g') ? `${getSpec('net_weight_g')} g` : '' },
+    { label: 'Diameter (mm)', value: stripUnit(getSpec('diameter_mm'), /\s*\(?mm\)?\b/gi) },
+    { label: 'Height (mm)', value: stripUnit(getSpec('height_mm'), /\s*\(?mm\)?\b/gi) },
+    { label: 'Weight (g)', value: stripUnit(getSpec('net_weight_g'), /\s*g\b/gi) },
   ]);
 
   // -------------------------------------------------------------
@@ -478,9 +483,9 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'Product Code', value: getMultiSpec(['yk_product_code', 'customer_model_no_new', 'yk_model_no']) },
     { label: 'Cap Base', value: getMultiSpec(['lampBase', 'lamp_base', 'cap_type', 'cap_base', 'base', 'lamp_holder_type']) },
     { label: 'Dimmable', value: getMultiSpec(['dimmable', 'light_source_dimmable']) },
-    { label: 'Warm Up Time 60% of Full Light', value: getMultiSpec(['warm_up_time_sec', 'warmup_time', 'warm_up_time_up_to_60_of_the_full_light_output_sec']) },
-    { label: 'Starting Time', value: getMultiSpec(['starting_time_sec', 'starting_time', 'start_time']) },
-    { label: 'Working Temperature', value: getMultiSpec(['operating_temperature', 'working_temperature', 'temperature_of_ambient']) },
+    { label: 'Warm Up Time 60% of Full Light (s)', value: stripUnit(getMultiSpec(['warm_up_time_sec', 'warmup_time', 'warm_up_time_up_to_60_of_the_full_light_output_sec']), /\s*(?:sec(?:onds?)?|s)\b/gi) },
+    { label: 'Starting Time (s)', value: stripUnit(getMultiSpec(['starting_time_sec', 'starting_time', 'start_time']), /\s*(?:sec(?:onds?)?|s)\b/gi) },
+    { label: 'Working Temperature (°C)', value: stripUnit(getMultiSpec(['operating_temperature', 'working_temperature', 'temperature_of_ambient']), /\s*(?:°\s*c|℃)\b/gi) },
     { label: 'Housing Colour', value: getMultiSpec(['fitting_colour', 'colour', 'color']) },
     { label: 'Cover Design', value: getMultiSpec(['diffuser_material', 'cover_design']) },
     { label: 'Flammability of Plastic Component', value: getMultiSpec(['glow_wire', 'flammability_of_plastic_component']) },
@@ -488,51 +493,54 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   ]);
 
   // Format Lifetime (L70 B50) value nicely
-  let lightSourceLifetime = getMultiSpec(['norminal_life_h', 'nominal_life_h', 'rated_life_h', 'rated_life', 'indicative_lifetime_l70b50']);
+  let lightSourceLifetime = stripUnit(
+    getMultiSpec(['norminal_life_h', 'nominal_life_h', 'rated_life_h', 'rated_life', 'indicative_lifetime_l70b50']),
+    /\s*(?:hrs?|hours?|h)\s*$/i
+  );
   if (lightSourceLifetime && /^\d+$/.test(lightSourceLifetime)) {
-    lightSourceLifetime = `${Number(lightSourceLifetime).toLocaleString()} hrs`;
+    lightSourceLifetime = Number(lightSourceLifetime).toLocaleString();
   }
 
   // Format Surge Protection value
   let lightSourceSurge = getMultiSpec(['surge_voltage_l_n_v', 'surge_protection']);
-  if (lightSourceSurge && /^\d+$/.test(lightSourceSurge)) {
-    lightSourceSurge = `${lightSourceSurge} V`;
+  if (lightSourceSurge && lightSourceSurge !== '—') {
+    lightSourceSurge = lightSourceSurge.replace(/(\d)\s*v\b/gi, '$1').trim();
   }
 
   // Format Weighted Energy Consumption
-  let lightSourceEnergyConsumption = getMultiSpec(['energy_consumption_on_mode', 'weighted_energy_consumption']);
-  if (lightSourceEnergyConsumption && /^\d+$/.test(lightSourceEnergyConsumption)) {
-    lightSourceEnergyConsumption = `${lightSourceEnergyConsumption} kWh/1000h`;
-  }
+  const lightSourceEnergyConsumption = stripUnit(
+    getMultiSpec(['energy_consumption_on_mode', 'weighted_energy_consumption']),
+    /\s*kwh\s*\/\s*1000\s*h\b/gi
+  );
 
   const lightSourceLifeSpecs = filterSpecs([
-    { label: 'Lifetime (L70 B50)', value: lightSourceLifetime },
+    { label: 'Lifetime (L70 B50) (h)', value: lightSourceLifetime },
     { label: 'Number of Switching Cycles', value: getMultiSpec(['switching_cycles', 'switching_Cycles', 'number_of_switching_cycles']) },
   ]);
 
   const lightSourceElectricalSpecs = filterSpecs([
-    { label: 'Input Voltage', value: getMultiSpec(['rated_voltage_v', 'light_source_rated_voltage_v', 'voltage', 'Input Voltage', 'input_voltage']) },
-    { label: 'Frequency', value: getMultiSpec(['frequency_hz', 'frequency', 'mains_frequency_hz']) },
+    { label: 'Input Voltage (V)', value: stripUnit(getMultiSpec(['rated_voltage_v', 'light_source_rated_voltage_v', 'voltage', 'Input Voltage', 'input_voltage']), /\s*(?:vac|vdc|v)\b/gi) },
+    { label: 'Frequency (Hz)', value: stripUnit(getMultiSpec(['frequency_hz', 'frequency', 'mains_frequency_hz']), /\s*hz\b/gi) },
     { label: 'Power Factor', value: getMultiSpec(['power_factor', 'displacement_factor']) },
     { label: 'Displacement Factor', value: getMultiSpec(['displacement_factor', 'displacement_factor_cos_1']) },
-    { label: 'Equivalent Wattage', value: getMultiSpec(['equivalent_power_w', 'equivalent_power', 'equivalent_wattage']) ? `${getMultiSpec(['equivalent_power_w', 'equivalent_power', 'equivalent_wattage'])}W` : '' },
-    { label: 'Input Current', value: getMultiSpec(['input_current_ma', 'input_current', 'light_source_input_current_ma']) ? `${getMultiSpec(['input_current_ma', 'input_current', 'light_source_input_current_ma'])} mA` : '' },
-    { label: 'Surge Protection', value: lightSourceSurge },
+    { label: 'Equivalent Wattage (W)', value: stripUnit(getMultiSpec(['equivalent_power_w', 'equivalent_power', 'equivalent_wattage']), /\s*w\b/gi) },
+    { label: 'Input Current (mA)', value: stripUnit(getMultiSpec(['input_current_ma', 'input_current', 'light_source_input_current_ma']), /\s*ma\b/gi) },
+    { label: 'Surge Protection (V)', value: lightSourceSurge },
   ]);
 
   const lightSourcePhotometricalSpecs = filterSpecs([
-    { label: 'Luminous Flux', value: getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm']) ? `${getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm'])} lm` : '' },
-    { label: 'Luminous Efficacy', value: efficacyVal },
-    { label: 'Colour Temperature', value: getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']) ? (getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']).includes('K') ? getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']) : `${getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT'])} K`) : '' },
-    { label: 'Colour Consistency', value: getMultiSpec(['colour_consistency', 'color_consistency', 'sdcm']) },
-    { label: 'CRI', value: getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index']) ? `Ra${getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index'])}` : '' },
+    { label: 'Luminous Flux (lm)', value: stripUnit(getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm']), /\s*lm\b/gi) },
+    { label: 'Luminous Efficacy (lm/W)', value: efficacyVal },
+    { label: 'Colour Temperature (K)', value: stripUnit(getMultiSpec(['correlated_colour_temperature', 'cct_k', 'colour_temperature', 'colourTemperature', 'Color Temperature', 'CCT']), /\s*k\b/gi) },
+    { label: 'Colour Consistency (SDCM)', value: stripUnit(getMultiSpec(['colour_consistency', 'color_consistency', 'sdcm']), /\s*sdcm\b/gi) },
+    { label: 'CRI (Ra)', value: stripUnit(getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index']), /^ra\s*/i) },
     { label: 'SVM', value: getMultiSpec(['svm', 'stroboscopic_effect_metric_svm']) },
     { label: 'Pst LM', value: getMultiSpec(['flicker_metric', 'flicker_metric_pstlm']) },
     { label: 'Chromaticity Coordinates (x and y)', value: (getMultiSpec(['chromaticity_coordinates_x']) && getMultiSpec(['chromaticity_coordinates_y'])) ? `${getMultiSpec(['chromaticity_coordinates_x'])}, ${getMultiSpec(['chromaticity_coordinates_y'])}` : (getMultiSpec(['chromaticity_coordinates_x_and_y']) ? getMultiSpec(['chromaticity_coordinates_x_and_y']).replace(/\s+/g, ', ') : '') },
   ]);
 
   const lightSourceCertificatesSpecs = filterSpecs([
-    { label: 'Weighted Energy Consumption', value: lightSourceEnergyConsumption },
+    { label: 'Weighted Energy Consumption (kWh/1000h)', value: lightSourceEnergyConsumption },
     { label: 'Energy Class', value: getMultiSpec(['energy_efficiency_class', 'energy_class']) },
     { label: 'Photobiological Safety Group', value: getMultiSpec(['photobiological_risk_group', 'photobiological_safety_group']) },
     { label: 'Lamp Cap Twist Safe', value: getMultiSpec(['lamp_cap_twist_safe']) },
@@ -681,38 +689,38 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
                 { label: 'MM Code', value: '' },
               ]} />
               <TechSection title="Table 2: ELECTRICAL INFORMATION" specs={[
-                { label: 'Input Voltage', value: '220-240 VAC' },
-                { label: 'Frequency', value: '50/60 Hz' },
-                { label: 'Input Current', value: '90/70/50 mA' },
-                { label: 'Power', value: '20/15/10 W' },
+                { label: 'Input Voltage (V)', value: '220-240 VAC' },
+                { label: 'Frequency (Hz)', value: '50/60' },
+                { label: 'Input Current (mA)', value: '90/70/50' },
+                { label: 'Power (W)', value: '20/15/10' },
                 { label: 'Power Factor', value: '0.9' },
-                { label: 'Total harmonic distortion', value: '20%' },
-                { label: 'Surge Protection', value: '1000' },
-                { label: 'Inrush Current', value: '4.64 A' },
-                { label: 'Inrush Duration', value: '22.40 με' },
+                { label: 'Total harmonic distortion (%)', value: '20' },
+                { label: 'Surge Protection (V)', value: '1000' },
+                { label: 'Inrush Current (A)', value: '4.64' },
+                { label: 'Inrush Duration (µs)', value: '22.40' },
               ]} />
               <TechSection title="Table 3: DIMMING AND CONTROLS" specs={[
                 { label: 'Dimmability', value: 'No' },
               ]} />
               <TechSection title="Table 4: PHOTOMETRICAL INFORMATION" specs={[
-                { label: 'Luminous Flux', value: '1880/1400/930 @3000K, 2000/1500/1000 @4000K, 2000/1500/1000 @6500K' },
-                { label: 'Luminous Efficacy', value: '94/93/93 @3000K, 100 @4000K, 100 @6500K lm/W' },
-                { label: 'Colour Temp', value: '3000/4000/6500 K' },
-                { label: 'CRI', value: 'Ra80' },
-                { label: 'Colour Consistency', value: '6' },
-                { label: 'Max. intensity', value: '600/470/320' },
+                { label: 'Luminous Flux (lm)', value: '1880/1400/930 @3000K, 2000/1500/1000 @4000K, 2000/1500/1000 @6500K' },
+                { label: 'Luminous Efficacy (lm/W)', value: '94/93/93 @3000K, 100 @4000K, 100 @6500K' },
+                { label: 'Colour Temp (K)', value: '3000/4000/6500' },
+                { label: 'CRI (Ra)', value: '80' },
+                { label: 'Colour Consistency (SDCM)', value: '6' },
+                { label: 'Max. intensity (cd)', value: '600/470/320' },
                 { label: 'Flickering', value: '<3% @100Hz' },
                 { label: 'SVM', value: '0.4' },
                 { label: 'PST LM', value: '1.0' },
               ]} />
               <TechSection title="Table 5: LIFE PERFORMANCE" specs={[
-                { label: 'Lifetime', value: '50,000hrs L80B10@Ta25°C' },
+                { label: 'Lifetime (h)', value: '50,000 L80B10@Ta25°C' },
                 { label: 'Number of Switching Cycles', value: '100,000' },
               ]} />
               <TechSection title="Table 6: STANDARDS AND APPLICATION" specs={[
                 { label: 'IK', value: '10' },
                 { label: 'Protection Class', value: 'CL II' },
-                { label: 'Glow Wire', value: '850 °C' },
+                { label: 'Glow Wire (°C)', value: '850' },
                 { label: 'Photobiological Safety Group', value: 'RGO' },
                 { label: 'Energy Class', value: 'D' },
                 { label: 'Standards Compliance', value: 'IEC/EN60598-1, IEC/EN60598-2-1' },
@@ -748,9 +756,9 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
               { label: 'Optics Material', value: 'anti-UV PC' },
               { label: 'Housing Material', value: 'PC' },
               { label: 'Housing Colour', value: 'BK12' },
-              { label: 'Diameter', value: 'Ø300 mm' },
-              { label: 'Height', value: '75 mm' },
-              { label: 'Weights', value: '820 g' },
+              { label: 'Diameter (mm)', value: 'Ø300' },
+              { label: 'Height (mm)', value: '75' },
+              { label: 'Weight (g)', value: '820' },
             ]} />
             
             {/* Table 9: OPTIONAL ACCESSORIES Section with requested layout */}
@@ -855,10 +863,10 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
               {/* Right: Dimension specifications table */}
               <div className="flex flex-col text-[9px] font-sans">
                 {[
-                  { label: 'Width (W)', value: getMultiSpec(['width_mm', 'diameter_mm', 'width_w']) ? `${getMultiSpec(['width_mm', 'diameter_mm', 'width_w'])} mm` : '—' },
-                  { label: 'Height (H)', value: getMultiSpec(['height_mm', 'height_h']) ? `${getMultiSpec(['height_mm', 'height_h'])} mm` : '—' },
-                  { label: 'Diameter (D)', value: getMultiSpec(['diameter_mm', 'depth_d', 'width_w']) ? `${getMultiSpec(['diameter_mm', 'depth_d', 'width_w'])} mm` : '—' },
-                  { label: 'Weight', value: getMultiSpec(['net_weight_g', 'weight']) ? `${getMultiSpec(['net_weight_g', 'weight'])} g` : '—' }
+                  { label: 'Width (W) (mm)', value: stripUnit(getMultiSpec(['width_mm', 'diameter_mm', 'width_w']), /\s*\(?mm\)?\b/gi) },
+                  { label: 'Height (H) (mm)', value: stripUnit(getMultiSpec(['height_mm', 'height_h']), /\s*\(?mm\)?\b/gi) },
+                  { label: 'Diameter (D) (mm)', value: stripUnit(getMultiSpec(['diameter_mm', 'depth_d', 'width_w']), /\s*\(?mm\)?\b/gi) },
+                  { label: 'Weight (g)', value: stripUnit(getMultiSpec(['net_weight_g', 'weight']), /\s*g\b/gi) }
                 ].map((row, idx) => (
                   <div key={idx} className="grid grid-cols-[50%_50%] py-2 border-b border-gray-150 items-baseline">
                     <span className="text-gray-500 font-semibold">{row.label}</span>
