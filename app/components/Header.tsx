@@ -120,6 +120,7 @@ const navItems: NavItem[] = [
     submenu: [
       { name: 'Videos', path: '/resources/videos' },
       { name: 'Downloads', path: '/resources/downloads' },
+      { name: 'Battery Information', path: '/batteries' },
     ],
   },
   {

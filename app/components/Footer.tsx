@@ -55,6 +55,7 @@ export default function Footer() {
           <h4 className="text-xs tracking-widest text-[#005288] font-bold mb-4 font-sans">RESOURCES</h4>
           <ul className="flex flex-col gap-2.5 text-xs text-gray-500 font-light font-sans">
             <li><Link href="/resources/downloads" className="hover:text-[#005288] transition-colors">Technical Download Center</Link></li>
+            <li><Link href="/batteries" className="hover:text-[#005288] transition-colors">Battery Information</Link></li>
             <li><Link href="/company/news-and-press" className="hover:text-[#005288] transition-colors">Latest News & Press</Link></li>
             <li><Link href="/company/quality" className="hover:text-[#005288] transition-colors">Quality Assurance Standards</Link></li>
             <li><Link href="/resources/videos" className="hover:text-[#005288] transition-colors">Tutorials & Case Videos</Link></li>
