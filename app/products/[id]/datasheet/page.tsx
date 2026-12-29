@@ -58,6 +58,7 @@ interface SKU {
   packingMethod?: string;
   remark?: string;
   optionCode?: string;
+  images?: any;
   lineDrawing?: { url: string; alt?: string; filename?: string } | string | null;
   specifications?: Record<string, any> | null;
 }
@@ -92,6 +93,22 @@ async function getProduct(id: string): Promise<Product | null> {
     return await response.json();
   } catch (error) {
     console.error('Error fetching product for datasheet:', error);
+    return null;
+  }
+}
+
+async function getProductFamily(productId: string): Promise<Product['families'] | null> {
+  try {
+    const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
+    const response = await fetch(
+      `${payloadUrl}/api/families?where[or][0][products][contains]=${encodeURIComponent(productId)}&where[or][1][accessoryProducts][contains]=${encodeURIComponent(productId)}&depth=2&limit=1`,
+      { next: { revalidate: 60 } }
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data.docs?.[0] || null;
+  } catch (error) {
+    console.error('Error fetching product family for datasheet:', error);
     return null;
   }
 }
@@ -207,8 +224,11 @@ const TechSection = ({ title, specs }: { title: string; specs: { label: string; 
 export default async function ProductDatasheetPage({ params, searchParams }: PageProps) {
   const resolvedParams = await params;
   const resolvedSearchParams = await searchParams;
-  const product = await getProduct(resolvedParams.id);
-  const skus = await getProductSKUs(resolvedParams.id);
+  const [product, skus, fetchedFamily] = await Promise.all([
+    getProduct(resolvedParams.id),
+    getProductSKUs(resolvedParams.id),
+    getProductFamily(resolvedParams.id),
+  ]);
 
   if (!product) {
     return (
@@ -218,6 +238,8 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
       </div>
     );
   }
+
+  const resolvedFamily = (product.families && typeof product.families === 'object') ? product.families : fetchedFamily;
 
   // Determine the selected SKU (defaults to first SKU, or matches search param)
   const selectedSku = resolvedSearchParams.sku 
@@ -284,18 +306,32 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   };
 
   // Header tracking variables
-  const familyName = product.families?.name || getSpec('series_name') || 'MEGAMAN® SERIES';
+  const familyName = resolvedFamily?.name || getSpec('series_name') || 'MEGAMAN® SERIES';
   const typeName = getSpec('product_type') || 'LED Luminaire';
   const refCode = product.name || selectedSku?.modelNumber || getSpec('customer_model_no_new') || getSpec('yk_product_code');
 
-  // Resolve packshot image URL: Product model image first, else family first shot, else placeholder
-  const productShot = product.images ? getImageUrl(product.images) : '';
-  const familyShot = (product.families?.media && product.families.media.length > 0)
-    ? getImageUrl(product.families.media[0])
-    : '';
-  const packshotImageUrl = (productShot && productShot !== '/placeholder.png')
-    ? productShot
-    : (familyShot && familyShot !== '/placeholder.png' ? familyShot : '/placeholder.png');
+  const isImageMedia = (item: any): boolean => {
+    if (!item || typeof item !== 'object') return false;
+    return item.type !== 'video' && !String(item.mimeType || '').startsWith('video/');
+  };
+
+  const resolveFirstImage = (imgField: any): string => {
+    if (!imgField) return '';
+    const candidate = Array.isArray(imgField) ? imgField.find(isImageMedia) || imgField[0] : imgField;
+    const url = candidate ? getImageUrl(candidate) : '';
+    return url && url !== '/placeholder.png' ? url : '';
+  };
+
+  // Resolve packshot image URL: SKU image first, then Product model image, else family first non-video image, else placeholder
+  const skuShot = resolveFirstImage(selectedSku?.images);
+  const productShot = resolveFirstImage(product.images);
+  const familyMediaList = Array.isArray(resolvedFamily?.media) ? resolvedFamily.media : [];
+  const familyImageItem = familyMediaList.find(isImageMedia) || familyMediaList[0];
+  const familyShot = familyImageItem ? getImageUrl(familyImageItem) : '';
+  const packshotImageUrl =
+    skuShot ||
+    productShot ||
+    (familyShot && familyShot !== '/placeholder.png' ? familyShot : '/placeholder.png');
 
   // Helper to validate whether a media upload is valid
   const isValidFile = (fileObj: any): boolean => {
@@ -310,13 +346,13 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     ? selectedSku.lineDrawing
     : (isValidFile(product.lineDrawing)
       ? product.lineDrawing
-      : (product.families && isValidFile(product.families.lineDrawing) ? product.families.lineDrawing : null));
+      : (resolvedFamily && isValidFile(resolvedFamily.lineDrawing) ? resolvedFamily.lineDrawing : null));
   const lineDrawingUrl = rawLineDrawing ? getImageUrl(rawLineDrawing) : '';
   const hasLineDrawing = Boolean(lineDrawingUrl && lineDrawingUrl !== '/placeholder.png');
 
   // Dynamic Features List
-  const features = (product.families?.features && product.families.features.length > 0)
-    ? product.families.features.map(f => f.feature)
+  const features = (resolvedFamily?.features && resolvedFamily.features.length > 0)
+    ? resolvedFamily.features.map(f => f.feature)
     : [
         "Modular structural design optimized for rapid ceiling mount installations.",
         "Uniform, low-glare visual distribution using dynamic casing optics.",
@@ -327,9 +363,9 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
       ];
 
   // Dynamic Applications List
-  const hasCustomApps = !!(product.families?.applications && product.families.applications.length > 0);
+  const hasCustomApps = !!(resolvedFamily?.applications && resolvedFamily.applications.length > 0);
   const applications = hasCustomApps
-    ? product.families!.applications!.map(a => a.application)
+    ? resolvedFamily!.applications!.map(a => a.application)
     : [];
 
   const filterSpecs = (specsList: { label: string; value: string }[]) => {
@@ -639,8 +675,8 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'Standards Compliance', value: getMultiSpec(['standards', 'standards_compliance']) },
   ]);
 
-  const sceneImageUrl = (product.families?.media && product.families.media.length > 0) 
-    ? getImageUrl(product.families.media[0]) 
+  const sceneImageUrl = familyShot && familyShot !== '/placeholder.png'
+    ? familyShot
     : '/placeholder.png';
 
   return (
