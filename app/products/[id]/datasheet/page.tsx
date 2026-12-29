@@ -396,6 +396,52 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     return s;
   };
 
+  const formatMultiCurrent = (rawVal: string, powerStr: string): string => {
+    if (!rawVal || rawVal === '—') return '—';
+    const clean = String(rawVal).trim();
+    if (clean.includes('/')) {
+      return clean.split('/').map(p => p.trim()).filter(Boolean).join(' / ');
+    }
+    const powerParts = String(powerStr || '').split(/[\/+]/).map(s => s.trim()).filter(Boolean);
+    if (powerParts.length > 1 && /^\d+$/.test(clean)) {
+      const n = powerParts.length;
+      if (clean.length >= n * 2 && clean.length % n === 0) {
+        const chunkLen = clean.length / n;
+        const parts: string[] = [];
+        for (let i = 0; i < clean.length; i += chunkLen) {
+          parts.push(clean.substring(i, i + chunkLen));
+        }
+        return parts.join(' / ');
+      }
+      const powerNums = powerParts.map(p => parseFloat(p));
+      const allValid = powerNums.every(p => !isNaN(p));
+      const isAsc = allValid && powerNums.every((v, idx) => idx === 0 || v > powerNums[idx - 1]);
+      const isDesc = allValid && powerNums.every((v, idx) => idx === 0 || v < powerNums[idx - 1]);
+      if ((isAsc || isDesc) && clean.length >= n * 2) {
+        const baseLen = Math.floor(clean.length / n);
+        const rem = clean.length % n;
+        const lengths = Array.from({ length: n }, (_, idx) => {
+          if (isAsc) return idx >= n - rem ? baseLen + 1 : baseLen;
+          return idx < rem ? baseLen + 1 : baseLen;
+        });
+        const chunks: string[] = [];
+        let cursor = 0;
+        for (const len of lengths) {
+          chunks.push(clean.substring(cursor, cursor + len));
+          cursor += len;
+        }
+        const chunkNums = chunks.map(c => parseInt(c, 10));
+        const monotonicMatch = isAsc
+          ? chunkNums.every((v, idx) => idx === 0 || v > chunkNums[idx - 1])
+          : chunkNums.every((v, idx) => idx === 0 || v < chunkNums[idx - 1]);
+        if (monotonicMatch) {
+          return chunks.join(' / ');
+        }
+      }
+    }
+    return clean;
+  };
+
   const totalFlux = getMultiSpec(['total_luminous_flux_lm', 'total_luminous_flux', 'useful_luminous_flux_lm', 'useful_luminous_flux', 'flux', 'lumens', 'light_source_useful_luminous_flux_lm'], '—');
   const rawEfficacy = getMultiSpec(['total_mains_efficacy_lmw', 'efficacy', 'luminous_efficacy'], '');
   const rawPower = getMultiSpec(['power', 'wattage', 'on_mode_power_w'], '');
@@ -462,7 +508,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
   const luminaireElectricalSpecs = filterSpecs([
     { label: 'Input Voltage (V)', value: stripUnit(getSpec('rated_voltage_v'), /\s*(?:vac|vdc|v)\b/gi) },
     { label: 'Frequency (Hz)', value: stripUnit(getSpec('frequency_hz'), /\s*hz\b/gi) },
-    { label: 'Input Current (mA)', value: stripUnit(getSpec('input_current_ma'), /\s*ma\b/gi) },
+    { label: 'Input Current (mA)', value: formatMultiCurrent(stripUnit(getSpec('input_current_ma'), /\s*ma\b/gi), rawPower) },
     { label: 'Power (W)', value: stripUnit(getSpec('on_mode_power_w'), /\s*w\b/gi) },
     { label: 'Power Factor', value: getSpec('power_factor') !== '—' ? (Number(getSpec('power_factor')) > 0 && Number(getSpec('power_factor')) < 1 ? `>${getSpec('power_factor')}` : getSpec('power_factor')) : '' },
     { label: 'Total harmonic distortion (%)', value: stripUnit(getSpec('thd'), /\s*%/g) },
@@ -569,7 +615,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'Power Factor', value: getMultiSpec(['power_factor', 'displacement_factor']) },
     { label: 'Displacement Factor', value: getMultiSpec(['displacement_factor', 'displacement_factor_cos_1']) },
     { label: 'Equivalent Wattage (W)', value: stripUnit(getMultiSpec(['equivalent_power_w', 'equivalent_power', 'equivalent_wattage']), /\s*w\b/gi) },
-    { label: 'Input Current (mA)', value: stripUnit(getMultiSpec(['input_current_ma', 'input_current', 'light_source_input_current_ma']), /\s*ma\b/gi) },
+    { label: 'Input Current (mA)', value: formatMultiCurrent(stripUnit(getMultiSpec(['input_current_ma', 'input_current', 'light_source_input_current_ma']), /\s*ma\b/gi), rawPower) },
     { label: 'Surge Protection (V)', value: lightSourceSurge },
   ]);
 
@@ -581,7 +627,7 @@ export default async function ProductDatasheetPage({ params, searchParams }: Pag
     { label: 'CRI (Ra)', value: stripUnit(getMultiSpec(['cri', 'CRI', 'ra', 'colour_rendering_index', 'color_rendering_index']), /^ra\s*/i) },
     { label: 'SVM', value: getMultiSpec(['svm', 'stroboscopic_effect_metric_svm']) },
     { label: 'Pst LM', value: getMultiSpec(['flicker_metric', 'flicker_metric_pstlm']) },
-    { label: 'Chromaticity Coordinates (x and y)', value: (getMultiSpec(['chromaticity_coordinates_x']) && getMultiSpec(['chromaticity_coordinates_y'])) ? `${getMultiSpec(['chromaticity_coordinates_x'])}, ${getMultiSpec(['chromaticity_coordinates_y'])}` : (getMultiSpec(['chromaticity_coordinates_x_and_y']) ? getMultiSpec(['chromaticity_coordinates_x_and_y']).replace(/\s+/g, ', ') : '') },
+    { label: 'Chromaticity Coordinates (x and y)', value: (getMultiSpec(['chromaticity_coordinates_x']) !== '—' && getMultiSpec(['chromaticity_coordinates_y']) !== '—') ? `${getMultiSpec(['chromaticity_coordinates_x'])}, ${getMultiSpec(['chromaticity_coordinates_y'])}` : (getMultiSpec(['chromaticity_coordinates_x_and_y']) !== '—' ? getMultiSpec(['chromaticity_coordinates_x_and_y']).replace(/\s+/g, ', ') : '—') },
   ]);
 
   const lightSourceCertificatesSpecs = filterSpecs([

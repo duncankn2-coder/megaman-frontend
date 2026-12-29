@@ -583,6 +583,52 @@ const getSpecValue = (sku: any, paramKey: string): string => {
     return '—';
   };
 
+  const formatMultiCurrent = (rawVal: string, powerStr: string): string => {
+    if (!rawVal || rawVal === '—') return '—';
+    const clean = String(rawVal).trim();
+    if (clean.includes('/')) {
+      return clean.split('/').map(p => p.trim()).filter(Boolean).join(' / ');
+    }
+    const powerParts = String(powerStr || '').split(/[\/+]/).map(s => s.trim()).filter(Boolean);
+    if (powerParts.length > 1 && /^\d+$/.test(clean)) {
+      const n = powerParts.length;
+      if (clean.length >= n * 2 && clean.length % n === 0) {
+        const chunkLen = clean.length / n;
+        const parts: string[] = [];
+        for (let i = 0; i < clean.length; i += chunkLen) {
+          parts.push(clean.substring(i, i + chunkLen));
+        }
+        return parts.join(' / ');
+      }
+      const powerNums = powerParts.map(p => parseFloat(p));
+      const allValid = powerNums.every(p => !isNaN(p));
+      const isAsc = allValid && powerNums.every((v, idx) => idx === 0 || v > powerNums[idx - 1]);
+      const isDesc = allValid && powerNums.every((v, idx) => idx === 0 || v < powerNums[idx - 1]);
+      if ((isAsc || isDesc) && clean.length >= n * 2) {
+        const baseLen = Math.floor(clean.length / n);
+        const rem = clean.length % n;
+        const lengths = Array.from({ length: n }, (_, idx) => {
+          if (isAsc) return idx >= n - rem ? baseLen + 1 : baseLen;
+          return idx < rem ? baseLen + 1 : baseLen;
+        });
+        const chunks: string[] = [];
+        let cursor = 0;
+        for (const len of lengths) {
+          chunks.push(clean.substring(cursor, cursor + len));
+          cursor += len;
+        }
+        const chunkNums = chunks.map(c => parseInt(c, 10));
+        const monotonicMatch = isAsc
+          ? chunkNums.every((v, idx) => idx === 0 || v > chunkNums[idx - 1])
+          : chunkNums.every((v, idx) => idx === 0 || v < chunkNums[idx - 1]);
+        if (monotonicMatch) {
+          return chunks.join(' / ');
+        }
+      }
+    }
+    return clean;
+  };
+
   switch (paramKey) {
     case 'mmCode': {
       const rawName = String(sku.name || '').trim();
@@ -653,7 +699,8 @@ const getSpecValue = (sku: any, paramKey: string): string => {
     }
     case 'inputCurrent': {
       const ic = findVal(['input_current_ma']);
-      return ic !== '—' ? ic.replace(/\s*ma\b/gi, '').trim() : '—';
+      const cleaned = ic !== '—' ? ic.replace(/\s*ma\b/gi, '').trim() : '—';
+      return formatMultiCurrent(cleaned, findVal(['on_mode_power_w', 'power', 'wattage']));
     }
     case 'powerFactor': {
       const pf = findVal(['power_factor']);
@@ -713,7 +760,8 @@ const getSpecValue = (sku: any, paramKey: string): string => {
     }
     case 'outputCurrent': {
       const oc = findVal(['output_current_fixture_ma', 'outputCurrent', 'output_current']);
-      return oc !== '—' ? oc.replace(/\s*ma\b/gi, '').trim() : '—';
+      const cleaned = oc !== '—' ? oc.replace(/\s*ma\b/gi, '').trim() : '—';
+      return formatMultiCurrent(cleaned, findVal(['on_mode_power_w', 'power', 'wattage']));
     }
     case 'colourConsistency':
       return findVal(['colour_consistency', 'color_consistency', 'sdcm', 'colourConsistency']);
