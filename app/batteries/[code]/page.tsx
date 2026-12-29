@@ -15,15 +15,16 @@ interface MediaDoc {
 interface BatteryDoc {
   id: string;
   code: string;
+  batteryModelNo?: string;
   status?: 'published' | 'draft';
-  modelName: string;
+  modelName?: string;
   iecDesignation?: string;
   batteryCategory: string;
   image?: MediaDoc | string | null;
   nominalVoltage?: string;
   capacityAh?: string;
   nominalEnergyWh?: string;
-  chemistry: string;
+  chemistry?: string;
   weight?: string;
   placeOfManufacture?: string;
   dateOfManufacture?: string;
@@ -43,6 +44,11 @@ interface BatteryDoc {
   euDocIssueDate?: string;
   dueDiligenceReport?: MediaDoc | string | null;
   safetyDataSheet?: MediaDoc | string | null;
+  additionalDocuments?: Array<{
+    id?: string;
+    documentName: string;
+    file?: MediaDoc | string | null;
+  }>;
   compatibleFamilies?: Array<{ id: string; name?: string; slug?: string } | string>;
   compatibleProducts?: Array<{ id: string; name?: string } | string>;
 }
@@ -116,7 +122,7 @@ async function getBatteryByCode(code: string): Promise<BatteryDoc | null> {
 
     const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
     const exactRes = await fetch(
-      `${payloadUrl}/api/batteries?where[code][equals]=${encodeURIComponent(decodedCode)}&depth=2&limit=1`,
+      `${payloadUrl}/api/batteries?where[or][0][code][equals]=${encodeURIComponent(decodedCode)}&where[or][1][batteryModelNo][equals]=${encodeURIComponent(decodedCode)}&depth=2&limit=1`,
       { cache: 'no-store' }
     );
     if (exactRes.ok) {
@@ -133,7 +139,9 @@ async function getBatteryByCode(code: string): Promise<BatteryDoc | null> {
       const allData = await allRes.json();
       const target = decodedCode.trim().toLowerCase();
       const found = (allData.docs || []).find(
-        (b: BatteryDoc) => (b.code || '').trim().toLowerCase() === target
+        (b: BatteryDoc) =>
+          (b.code || '').trim().toLowerCase() === target ||
+          (b.batteryModelNo || '').trim().toLowerCase() === target
       );
       if (found) return found;
     }
@@ -169,9 +177,11 @@ export async function generateMetadata({
   if (!battery || battery.status === 'draft') {
     return { title: 'Battery Not Found | MEGAMAN®' };
   }
+  const displayCode = battery.batteryModelNo || battery.code;
+  const displayTitle = battery.modelName || displayCode;
   return {
-    title: `${battery.code} — ${battery.modelName} | Battery Information | MEGAMAN®`,
-    description: `Regulation (EU) 2023/1542 battery compliance, technical specifications, EU Declaration of Conformity, and waste management information for MEGAMAN® ${battery.code}.`,
+    title: `${displayCode}${battery.modelName ? ` — ${battery.modelName}` : ''} | Battery Information | MEGAMAN®`,
+    description: `Regulation (EU) 2023/1542 battery compliance, technical specifications, EU Declaration of Conformity, and waste management information for MEGAMAN® ${displayTitle}.`,
   };
 }
 
@@ -221,6 +231,7 @@ export default async function BatteryDetailPage({
     .filter(Boolean)
     .join(' / ') || '—';
 
+  const displayCode = battery.batteryModelNo || battery.code;
   const annexViRows: Array<{ item: string; label: string; value: string }> = [
     { item: '1', label: 'Manufacturer / Importer Identity', value: manufacturerDisplay || 'MEGAMAN®' },
     {
@@ -228,9 +239,9 @@ export default async function BatteryDetailPage({
       label: 'Battery Category & Model Identifier',
       value: [
         CATEGORY_LABELS[battery.batteryCategory] || battery.batteryCategory,
-        battery.modelName,
+        battery.modelName || '',
         battery.iecDesignation ? `IEC: ${battery.iecDesignation}` : '',
-        `Code: ${battery.code}`,
+        `Model No.: ${displayCode}`,
       ]
         .filter(Boolean)
         .join(' — '),
@@ -312,7 +323,7 @@ export default async function BatteryDetailPage({
                 Battery Information
               </Link>
               <span>/</span>
-              <span className="text-[#005288] font-semibold">{battery.code}</span>
+              <span className="text-[#005288] font-semibold">{displayCode}</span>
             </nav>
             <BatteryPrintButton />
           </div>
@@ -321,7 +332,7 @@ export default async function BatteryDetailPage({
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[#005288] text-white">
-                  {battery.code}
+                  {displayCode}
                 </span>
                 <span className="text-xs font-semibold px-2.5 py-1 bg-[#009fe3]/10 text-[#005288] border border-[#009fe3]/30">
                   {CATEGORY_LABELS[battery.batteryCategory] || battery.batteryCategory}
@@ -332,7 +343,7 @@ export default async function BatteryDetailPage({
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
-                {battery.modelName}
+                {battery.modelName || displayCode}
               </h1>
               {battery.iecDesignation && (
                 <p className="text-sm font-mono text-gray-600 mt-1">{battery.iecDesignation}</p>
@@ -369,7 +380,7 @@ export default async function BatteryDetailPage({
                     Chemistry
                   </span>
                   <span className="text-sm font-bold text-gray-900 mt-0.5 block">
-                    {battery.chemistry}
+                    {battery.chemistry || '—'}
                   </span>
                 </div>
               </div>
@@ -380,7 +391,7 @@ export default async function BatteryDetailPage({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={batteryImageUrl}
-                  alt={`${battery.code} ${battery.modelName}`}
+                  alt={`${displayCode} ${battery.modelName || ''}`.trim()}
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
@@ -506,6 +517,27 @@ export default async function BatteryDetailPage({
                 </a>
               </div>
             )}
+
+            {(battery.additionalDocuments || []).map((doc, idx) => {
+              const docUrl = getMediaUrl(doc.file);
+              if (!docUrl || !doc.documentName) return null;
+              return (
+                <div key={doc.id || idx} className="bg-white border border-gray-200 p-5 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-mono text-[#009fe3] font-bold uppercase mb-1">Document</p>
+                    <h3 className="text-sm font-bold text-gray-900 mb-3">{doc.documentName}</h3>
+                  </div>
+                  <a
+                    href={docUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center justify-center px-4 py-2.5 bg-[#005288] text-white text-xs font-semibold hover:bg-[#003c64] transition-colors"
+                  >
+                    {doc.documentName}
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </section>
 

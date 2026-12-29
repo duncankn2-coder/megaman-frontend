@@ -8,10 +8,11 @@ import { faBatteryFull, faSearch, faArrowRight, faFilePdf } from '@fortawesome/f
 export interface BatterySummaryItem {
   id: string;
   code: string;
-  modelName: string;
+  batteryModelNo?: string;
+  modelName?: string;
   iecDesignation?: string;
   batteryCategory: string;
-  chemistry: string;
+  chemistry?: string;
   nominalVoltage?: string;
   capacityAh?: string;
   nominalEnergyWh?: string;
@@ -57,11 +58,12 @@ export default function BatteriesListClient({
         .join(' ')
         .toLowerCase();
 
+      const displayCode = (battery.batteryModelNo || battery.code || '').toLowerCase();
       return (
-        battery.code.toLowerCase().includes(q) ||
-        battery.modelName.toLowerCase().includes(q) ||
+        displayCode.includes(q) ||
+        (battery.modelName || '').toLowerCase().includes(q) ||
         (battery.iecDesignation || '').toLowerCase().includes(q) ||
-        battery.chemistry.toLowerCase().includes(q) ||
+        (battery.chemistry || '').toLowerCase().includes(q) ||
         familyNames.includes(q) ||
         productNames.includes(q)
       );
@@ -171,6 +173,7 @@ export default function BatteriesListClient({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredBatteries.map((battery) => {
+              const displayCode = battery.batteryModelNo || battery.code;
               const hasDoc = Boolean(battery.euDeclarationOfConformity);
               const specsSummary = [
                 battery.nominalVoltage,
@@ -184,13 +187,13 @@ export default function BatteriesListClient({
               return (
                 <Link
                   key={battery.id}
-                  href={`/batteries/${encodeURIComponent(battery.code)}`}
+                  href={`/batteries/${encodeURIComponent(displayCode)}`}
                   className="group bg-white border border-gray-200 hover:border-[#005288] hover:shadow-md transition-all p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="inline-block font-mono text-xs font-bold px-2.5 py-1 bg-[#005288]/10 text-[#005288]">
-                        {battery.code}
+                        {displayCode}
                       </span>
                       <span className="text-[11px] font-medium text-gray-500">
                         {CATEGORY_LABELS[battery.batteryCategory] || battery.batteryCategory}
@@ -198,7 +201,7 @@ export default function BatteriesListClient({
                     </div>
 
                     <h2 className="text-base font-bold text-gray-900 group-hover:text-[#005288] transition-colors mb-1.5">
-                      {battery.modelName}
+                      {battery.modelName || displayCode}
                     </h2>
 
                     {battery.iecDesignation && (
