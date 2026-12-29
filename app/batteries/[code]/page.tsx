@@ -17,6 +17,7 @@ interface BatteryDoc {
   code: string;
   batteryModelNo?: string;
   status?: 'published' | 'draft';
+  documentsOnly?: boolean;
   modelName?: string;
   iecDesignation?: string;
   batteryCategory: string;
@@ -283,6 +284,135 @@ export default async function BatteryDetailPage({
   const dueDiligenceUrl = getMediaUrl(battery.dueDiligenceReport);
   const sdsUrl = getMediaUrl(battery.safetyDataSheet);
   const batteryImageUrl = getMediaUrl(battery.image);
+
+  const availableDocuments: Array<{
+    key: string;
+    category: string;
+    title: string;
+    subtitle?: string;
+    url: string;
+    buttonLabel: string;
+  }> = [
+    ...(euDocUrl
+      ? [
+          {
+            key: 'eu-doc',
+            category: 'Article 18',
+            title: 'EU Declaration of Conformity',
+            subtitle: battery.euDocIssueDate ? `Issued: ${battery.euDocIssueDate}` : undefined,
+            url: euDocUrl,
+            buttonLabel: 'Download EU DoC (PDF)',
+          },
+        ]
+      : []),
+    ...(dueDiligenceUrl
+      ? [
+          {
+            key: 'due-diligence',
+            category: 'Article 52(3)',
+            title: 'Due Diligence Report',
+            url: dueDiligenceUrl,
+            buttonLabel: 'Download Report (PDF)',
+          },
+        ]
+      : []),
+    ...(sdsUrl
+      ? [
+          {
+            key: 'sds',
+            category: 'Safety',
+            title: 'Safety Data Sheet (SDS)',
+            url: sdsUrl,
+            buttonLabel: 'Download SDS (PDF)',
+          },
+        ]
+      : []),
+    ...(battery.additionalDocuments || []).flatMap((doc, idx) => {
+      const docUrl = getMediaUrl(doc.file);
+      if (!docUrl || !doc.documentName) return [];
+      return [
+        {
+          key: doc.id || `additional-${idx}`,
+          category: 'Document',
+          title: doc.documentName,
+          url: docUrl,
+          buttonLabel: doc.documentName,
+        },
+      ];
+    }),
+  ];
+
+  if (battery.documentsOnly) {
+    return (
+      <div className="bg-[#fcfcfc] text-gray-900 min-h-screen pb-20">
+        <div className="bg-white border-b border-gray-200 pt-24 pb-8 px-4 sm:px-6 md:px-12">
+          <div className="max-w-5xl mx-auto">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 font-mono mb-6">
+              <Link href="/" className="hover:text-[#005288]">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/batteries" className="hover:text-[#005288]">
+                Battery Information
+              </Link>
+              <span>/</span>
+              <span className="text-[#005288] font-semibold">{displayCode}</span>
+            </nav>
+
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[#005288] text-white">
+                {displayCode}
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+              {battery.modelName || displayCode}
+            </h1>
+          </div>
+        </div>
+
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-12 pt-8">
+          <section aria-labelledby="available-docs-heading">
+            <h2
+              id="available-docs-heading"
+              className="text-base sm:text-lg font-bold text-[#005288] border-b-2 border-[#005288] pb-2 mb-4"
+            >
+              Available Documents
+            </h2>
+            {availableDocuments.length === 0 ? (
+              <div className="bg-white border border-gray-200 p-8 text-center text-sm text-gray-500">
+                No documents currently available for download.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {availableDocuments.map((doc) => (
+                  <div
+                    key={doc.key}
+                    className="bg-white border border-gray-200 p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <p className="text-xs font-mono text-[#009fe3] font-bold uppercase mb-1">
+                        {doc.category}
+                      </p>
+                      <h3 className="text-sm font-bold text-gray-900 mb-1">{doc.title}</h3>
+                      {doc.subtitle && <p className="text-xs text-gray-500 mb-3">{doc.subtitle}</p>}
+                    </div>
+                    <a
+                      href={doc.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex items-center justify-center px-4 py-2.5 bg-[#005288] text-white text-xs font-semibold hover:bg-[#003c64] transition-colors"
+                    >
+                      {doc.buttonLabel}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </main>
+      </div>
+    );
+  }
 
   const waste = {
     wastePrevention: settings?.wasteManagement?.wastePrevention || DEFAULT_WASTE_INFO.wastePrevention,
