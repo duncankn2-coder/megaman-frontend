@@ -103,15 +103,50 @@ export default async function XchangeSeriesPage({
           modelSummary: m.modelSummary || undefined,
           compatibleLightSources: Array.isArray(m.compatibleLightSources)
             ? m.compatibleLightSources
-                .filter((ls: any) => ls && ls.moduleCode)
-                .map((ls: any) => ({
-                  id: ls.id ? String(ls.id) : undefined,
-                  moduleCode: String(ls.moduleCode),
-                  moduleName: ls.moduleName || undefined,
-                  notes: ls.notes || undefined,
-                  imageUrl: getMediaUrl(ls.image),
-                  datasheetUrl: getMediaUrl(ls.datasheet),
-                }))
+                .map((ls: any) => {
+                  if (!ls) return null;
+                  const prod = ls.product && typeof ls.product === 'object' ? ls.product : null;
+                  const moduleCode = String(prod?.name || ls.moduleCode || '').trim();
+                  if (!moduleCode) return null;
+
+                  let autoSummary = '';
+                  if (!ls.moduleName && prod) {
+                    const specs = prod.specifications || {};
+                    const power = specs.on_mode_power_w || prod.power;
+                    const cct = specs.correlated_colour_temperature || specs.cct_k || prod.colourTemperature;
+                    const cri = specs.ra || specs.cri;
+                    const parts: string[] = [];
+                    if (power) parts.push(`${String(power).replace(/\s*w$/i, '')}W`);
+                    if (cct) {
+                      const cctStr = String(cct).trim();
+                      if (/^\d{8,16}$/.test(cctStr) && cctStr.length % 4 === 0) {
+                        const chunks: string[] = [];
+                        for (let i = 0; i < cctStr.length; i += 4) chunks.push(`${cctStr.slice(i, i + 4)}K`);
+                        parts.push(chunks.join('/'));
+                      } else {
+                        parts.push(cctStr.includes('K') ? cctStr : `${cctStr}K`);
+                      }
+                    }
+                    if (cri) parts.push(`CRI ${cri}`);
+                    autoSummary = parts.join(' · ');
+                  }
+
+                  const prodId = prod?.id ? String(prod.id) : (typeof ls.product === 'string' ? ls.product : '');
+                  const datasheetUrl =
+                    getMediaUrl(ls.datasheet) ||
+                    getMediaUrl(prod?.datasheetPdf) ||
+                    (prodId ? `/products/${encodeURIComponent(prodId)}/datasheet` : null);
+
+                  return {
+                    id: ls.id ? String(ls.id) : undefined,
+                    moduleCode,
+                    moduleName: ls.moduleName || autoSummary || undefined,
+                    notes: ls.notes || undefined,
+                    imageUrl: getMediaUrl(ls.image) || getMediaUrl(prod?.images),
+                    datasheetUrl,
+                  };
+                })
+                .filter(Boolean)
             : [],
           userManuals: Array.isArray(m.userManuals)
             ? m.userManuals
