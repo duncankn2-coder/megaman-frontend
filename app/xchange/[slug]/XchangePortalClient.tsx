@@ -10,6 +10,7 @@ export interface XchangeLightSourceItem {
   notes?: string;
   imageUrl?: string | null;
   datasheetUrl?: string | null;
+  productUrl?: string | null;
 }
 
 export interface XchangeManualItem {
@@ -43,15 +44,9 @@ export interface XchangeSeriesPortalData {
   badgeText?: string;
   imageUrl?: string | null;
   models: XchangeModelEntry[];
-  technicalSupport: {
-    email?: string;
-    phone?: string;
-    website?: string;
-    notes?: string;
-  };
 }
 
-type PortalTab = 'light-sources' | 'user-manual' | 'driver' | 'support';
+type PortalTab = 'light-sources' | 'user-manual' | 'driver';
 
 export default function XchangePortalClient({
   series,
@@ -77,45 +72,48 @@ export default function XchangePortalClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a1320] text-slate-100 pt-24 pb-16 px-4 sm:px-6">
-      <div className="max-w-lg mx-auto">
-        {/* Back link */}
-        <div className="mb-4 flex items-center justify-between text-xs text-slate-400">
-          <Link href="/xchange" className="hover:text-[#38bdf8] transition-colors">
-            ← All Xchange Series
-          </Link>
-          <span className="font-mono text-[11px] text-slate-500">MEGAMAN®</span>
-        </div>
+    <div className="min-h-screen bg-[#fcfcfc] text-gray-900 pb-20">
+      {/* Header Band aligned with MEGAMAN site pages */}
+      <div className="bg-white border-b border-gray-200 pt-24 pb-8 px-4 sm:px-6 md:px-12">
+        <div className="max-w-3xl mx-auto">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-500 font-mono mb-6">
+            <Link href="/" className="hover:text-[#005288] transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <Link href="/xchange" className="hover:text-[#005288] transition-colors">
+              Xchange Info
+            </Link>
+            <span>/</span>
+            <span className="text-[#005288] font-semibold">{series.seriesName}</span>
+          </nav>
 
-        {/* Main Mobile-First Service Portal Card */}
-        <div className="rounded-3xl bg-[#111d2e] border border-slate-700/70 shadow-2xl p-6 sm:p-8">
-          {/* Header */}
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.18em] text-[#38bdf8] uppercase">
+              <p className="text-[11px] font-bold tracking-[0.18em] text-[#009fe3] uppercase">
                 Luminaire Service Portal
               </p>
-              <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1.5 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#005288] mt-1 tracking-tight">
                 {series.seriesName}
               </h1>
               {series.subtitle && (
-                <p className="text-sm text-slate-300 mt-1">{series.subtitle}</p>
+                <p className="text-sm text-gray-600 mt-1">{series.subtitle}</p>
               )}
               {selectedModel && (
-                <p className="text-xs text-slate-400 mt-1.5 font-mono">
+                <p className="text-xs text-gray-500 mt-1.5 font-mono">
                   Model: {selectedModel.modelNo}
                   {selectedModel.modelSummary ? ` · ${selectedModel.modelSummary}` : ''}
                 </p>
               )}
               {series.badgeText && (
-                <span className="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-200/90 text-emerald-950">
+                <span className="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {series.badgeText}
                 </span>
               )}
             </div>
 
             {series.imageUrl && (
-              <div className="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center">
+              <div className="w-24 h-24 bg-white border border-gray-200 p-2 shrink-0 flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={series.imageUrl}
@@ -125,13 +123,18 @@ export default function XchangePortalClient({
               </div>
             )}
           </div>
+        </div>
+      </div>
 
+      {/* Main Service Portal Content */}
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 md:px-12 pt-8">
+        <div className="bg-white border border-gray-200 shadow-sm p-6 sm:p-8">
           {/* Model No. Selector Dashboard */}
           {series.models.length > 0 && (
-            <div className="mt-6 pt-5 border-t border-slate-700/60">
+            <div className="pb-6 border-b border-gray-200">
               <label
                 htmlFor="xchange-model-select"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-2"
               >
                 Select Model No.
               </label>
@@ -140,7 +143,7 @@ export default function XchangePortalClient({
                 id="xchange-model-select"
                 value={selectedModelIndex}
                 onChange={(e) => handleModelChange(Number(e.target.value))}
-                className="w-full rounded-xl bg-[#18273c] border border-slate-600/80 text-white text-sm font-mono px-4 py-3 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8] cursor-pointer"
+                className="w-full bg-white border border-gray-300 text-gray-900 text-sm font-mono px-4 py-3 focus:outline-none focus:border-[#005288] focus:ring-1 focus:ring-[#005288] cursor-pointer"
               >
                 {series.models.map((m, idx) => (
                   <option key={m.id || `${m.modelNo}-${idx}`} value={idx}>
@@ -150,7 +153,7 @@ export default function XchangePortalClient({
                 ))}
               </select>
 
-              {series.models.length > 1 && series.models.length <= 8 && (
+              {series.models.length > 1 && series.models.length <= 12 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {series.models.map((m, idx) => {
                     const isSelected = idx === selectedModelIndex;
@@ -159,10 +162,10 @@ export default function XchangePortalClient({
                         key={m.id || `pill-${m.modelNo}-${idx}`}
                         type="button"
                         onClick={() => handleModelChange(idx)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                        className={`px-3 py-1.5 text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1d4ed8]/30 border-[#38bdf8] text-white'
-                            : 'bg-[#18273c]/70 border-slate-700 text-slate-300 hover:border-slate-500'
+                            ? 'bg-[#005288] border-[#005288] text-white'
+                            : 'bg-gray-50 border-gray-300 text-gray-700 hover:border-[#005288] hover:text-[#005288]'
                         }`}
                       >
                         {m.modelNo}
@@ -174,17 +177,19 @@ export default function XchangePortalClient({
             </div>
           )}
 
-          {/* How can we help? Action Cards */}
+          {/* How can we help? Action Buttons */}
           <div className="mt-6">
-            <h2 className="text-sm font-bold text-white mb-3">How can we help?</h2>
+            <h2 className="text-sm font-bold text-[#005288] uppercase tracking-wider mb-3">
+              How can we help?
+            </h2>
             <div className="flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={() => setActiveTab('light-sources')}
-                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-4 py-3.5 border text-left transition-all cursor-pointer ${
                   activeTab === 'light-sources'
-                    ? 'bg-[#1d406b] border-[#38bdf8] text-white shadow-md'
-                    : 'bg-[#1b293d] border-slate-700/80 text-slate-100 hover:border-slate-500'
+                    ? 'bg-[#005288] border-[#005288] text-white shadow-sm'
+                    : 'bg-gray-50 border-gray-200 text-gray-800 hover:border-[#005288]'
                 }`}
               >
                 <span className="flex items-center gap-3 font-semibold text-sm sm:text-base">
@@ -192,7 +197,13 @@ export default function XchangePortalClient({
                   <span>Compatible Light Sources</span>
                 </span>
                 {selectedModel && (
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/50 text-slate-200">
+                  <span
+                    className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${
+                      activeTab === 'light-sources'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-gray-200 text-gray-700'
+                    }`}
+                  >
                     {selectedModel.compatibleLightSources.length}
                   </span>
                 )}
@@ -201,10 +212,10 @@ export default function XchangePortalClient({
               <button
                 type="button"
                 onClick={() => setActiveTab('user-manual')}
-                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-4 py-3.5 border text-left transition-all cursor-pointer ${
                   activeTab === 'user-manual'
-                    ? 'bg-[#1d406b] border-[#38bdf8] text-white shadow-md'
-                    : 'bg-[#1b293d] border-slate-700/80 text-slate-100 hover:border-slate-500'
+                    ? 'bg-[#005288] border-[#005288] text-white shadow-sm'
+                    : 'bg-gray-50 border-gray-200 text-gray-800 hover:border-[#005288]'
                 }`}
               >
                 <span className="flex items-center gap-3 font-semibold text-sm sm:text-base">
@@ -212,7 +223,13 @@ export default function XchangePortalClient({
                   <span>User Manual</span>
                 </span>
                 {selectedModel && (
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/50 text-slate-200">
+                  <span
+                    className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${
+                      activeTab === 'user-manual'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-gray-200 text-gray-700'
+                    }`}
+                  >
                     {selectedModel.userManuals.length}
                   </span>
                 )}
@@ -222,49 +239,40 @@ export default function XchangePortalClient({
                 <button
                   type="button"
                   onClick={() => setActiveTab('driver')}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-4 py-3.5 border text-left transition-all cursor-pointer ${
                     activeTab === 'driver'
-                      ? 'bg-[#1d406b] border-[#38bdf8] text-white shadow-md'
-                      : 'bg-[#1b293d] border-slate-700/80 text-slate-100 hover:border-slate-500'
+                      ? 'bg-[#005288] border-[#005288] text-white shadow-sm'
+                      : 'bg-gray-50 border-gray-200 text-gray-800 hover:border-[#005288]'
                   }`}
                 >
                   <span className="flex items-center gap-3 font-semibold text-sm sm:text-base">
                     <span aria-hidden="true">⚡</span>
                     <span>Replacement Driver</span>
                   </span>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-900/50 text-slate-200">
+                  <span
+                    className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${
+                      activeTab === 'driver'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-gray-200 text-gray-700'
+                    }`}
+                  >
                     {selectedModel?.replacementDrivers.length}
                   </span>
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('support')}
-                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'support'
-                    ? 'bg-[#1d406b] border-[#38bdf8] text-white shadow-md'
-                    : 'bg-[#1b293d] border-slate-700/80 text-slate-100 hover:border-slate-500'
-                }`}
-              >
-                <span className="flex items-center gap-3 font-semibold text-sm sm:text-base">
-                  <span aria-hidden="true">✉️</span>
-                  <span>Technical Support</span>
-                </span>
-              </button>
             </div>
           </div>
 
           {/* Active Section Details Panel */}
-          <div className="mt-5 rounded-2xl bg-[#182538] border border-slate-700/70 p-5">
+          <div className="mt-6 bg-gray-50 border border-gray-200 p-5">
             {activeTab === 'light-sources' && (
               <div>
-                <h3 className="text-sm font-bold text-white mb-3">
+                <h3 className="text-sm font-bold text-[#005288] mb-3">
                   Compatible Light Sources
                   {selectedModel ? ` — ${selectedModel.modelNo}` : ''}
                 </h3>
                 {!selectedModel || selectedModel.compatibleLightSources.length === 0 ? (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-gray-500">
                     No compatible Xchange modules listed for this model yet.
                   </p>
                 ) : (
@@ -272,24 +280,34 @@ export default function XchangePortalClient({
                     {selectedModel.compatibleLightSources.map((mod, idx) => (
                       <div
                         key={mod.id || `mod-${idx}`}
-                        className="rounded-xl bg-[#111d2e] border border-slate-700/70 p-4"
+                        className="bg-white border border-gray-200 p-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex-1">
-                            <p className="text-sm font-bold font-mono text-[#38bdf8]">
-                              {mod.moduleCode}
-                            </p>
+                            {mod.productUrl ? (
+                              <Link
+                                href={mod.productUrl}
+                                className="inline-flex items-center gap-1.5 text-sm font-bold font-mono text-[#005288] hover:text-[#009fe3] underline underline-offset-2 transition-colors"
+                              >
+                                <span>{mod.moduleCode}</span>
+                                <span aria-hidden="true" className="text-xs">↗</span>
+                              </Link>
+                            ) : (
+                              <p className="text-sm font-bold font-mono text-[#005288]">
+                                {mod.moduleCode}
+                              </p>
+                            )}
                             {mod.moduleName && (
-                              <p className="text-xs text-slate-200 mt-1">{mod.moduleName}</p>
+                              <p className="text-xs text-gray-600 mt-1">{mod.moduleName}</p>
                             )}
                             {mod.notes && (
-                              <p className="text-xs text-slate-400 mt-2 whitespace-pre-line leading-relaxed">
+                              <p className="text-xs text-gray-500 mt-2 whitespace-pre-line leading-relaxed">
                                 {mod.notes}
                               </p>
                             )}
                           </div>
                           {mod.imageUrl && (
-                            <div className="w-16 h-16 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center">
+                            <div className="w-16 h-16 bg-white border border-gray-200 p-1 shrink-0 flex items-center justify-center">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={mod.imageUrl}
@@ -305,9 +323,9 @@ export default function XchangePortalClient({
                             href={mod.datasheetUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-3 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-[#005288] hover:bg-[#0066aa] text-white text-xs font-semibold transition-colors"
+                            className="mt-3 inline-flex items-center justify-center px-3.5 py-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-semibold transition-colors"
                           >
-                            Download Module Spec (PDF)
+                            View Module Datasheet (PDF)
                           </a>
                         )}
                       </div>
@@ -319,12 +337,12 @@ export default function XchangePortalClient({
 
             {activeTab === 'user-manual' && (
               <div>
-                <h3 className="text-sm font-bold text-white mb-3">
+                <h3 className="text-sm font-bold text-[#005288] mb-3">
                   User Manual
                   {selectedModel ? ` — ${selectedModel.modelNo}` : ''}
                 </h3>
                 {!selectedModel || selectedModel.userManuals.length === 0 ? (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-gray-500">
                     No user manual uploaded for this model yet.
                   </p>
                 ) : (
@@ -332,11 +350,11 @@ export default function XchangePortalClient({
                     {selectedModel.userManuals.map((manual, idx) => (
                       <div
                         key={manual.id || `manual-${idx}`}
-                        className="rounded-xl bg-[#111d2e] border border-slate-700/70 p-4"
+                        className="bg-white border border-gray-200 p-4"
                       >
-                        <p className="text-sm font-semibold text-white">{manual.title}</p>
+                        <p className="text-sm font-semibold text-gray-900">{manual.title}</p>
                         {manual.notes && (
-                          <p className="text-xs text-slate-300 mt-1.5 whitespace-pre-line leading-relaxed">
+                          <p className="text-xs text-gray-600 mt-1.5 whitespace-pre-line leading-relaxed">
                             {manual.notes}
                           </p>
                         )}
@@ -344,7 +362,7 @@ export default function XchangePortalClient({
                           href={manual.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-3 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#009fe3] hover:bg-[#0284c7] text-white text-xs font-bold transition-colors"
+                          className="mt-3 w-full inline-flex items-center justify-center px-4 py-2.5 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-semibold transition-colors"
                         >
                           Download {manual.title} (PDF)
                         </a>
@@ -357,25 +375,25 @@ export default function XchangePortalClient({
 
             {activeTab === 'driver' && selectedModel && (
               <div>
-                <h3 className="text-sm font-bold text-white mb-3">
+                <h3 className="text-sm font-bold text-[#005288] mb-3">
                   Replacement Driver — {selectedModel.modelNo}
                 </h3>
                 <div className="space-y-3">
                   {selectedModel.replacementDrivers.map((drv, idx) => (
                     <div
                       key={drv.id || `drv-${idx}`}
-                      className="rounded-xl bg-[#111d2e] border border-slate-700/70 p-4"
+                      className="bg-white border border-gray-200 p-4"
                     >
-                      <p className="text-sm font-bold font-mono text-[#38bdf8]">{drv.driverModel}</p>
+                      <p className="text-sm font-bold font-mono text-[#005288]">{drv.driverModel}</p>
                       {drv.driverSpecs && (
-                        <p className="text-xs text-slate-200 mt-1">{drv.driverSpecs}</p>
+                        <p className="text-xs text-gray-600 mt-1">{drv.driverSpecs}</p>
                       )}
                       {drv.fileUrl && (
                         <a
                           href={drv.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-3 inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-[#005288] hover:bg-[#0066aa] text-white text-xs font-semibold transition-colors"
+                          className="mt-3 inline-flex items-center justify-center px-3.5 py-2 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-semibold transition-colors"
                         >
                           Download Driver Info (PDF)
                         </a>
@@ -385,57 +403,9 @@ export default function XchangePortalClient({
                 </div>
               </div>
             )}
-
-            {activeTab === 'support' && (
-              <div>
-                <h3 className="text-sm font-bold text-white mb-2">Technical Support</h3>
-                {series.technicalSupport.notes && (
-                  <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-line mb-3">
-                    {series.technicalSupport.notes}
-                  </p>
-                )}
-                <div className="space-y-2 text-xs">
-                  {series.technicalSupport.email && (
-                    <p>
-                      <span className="text-slate-400">Email: </span>
-                      <a
-                        href={`mailto:${series.technicalSupport.email}`}
-                        className="text-[#38bdf8] hover:underline font-medium"
-                      >
-                        {series.technicalSupport.email}
-                      </a>
-                    </p>
-                  )}
-                  {series.technicalSupport.phone && (
-                    <p>
-                      <span className="text-slate-400">Phone: </span>
-                      <a
-                        href={`tel:${series.technicalSupport.phone}`}
-                        className="text-[#38bdf8] hover:underline font-medium"
-                      >
-                        {series.technicalSupport.phone}
-                      </a>
-                    </p>
-                  )}
-                  {series.technicalSupport.website && (
-                    <p>
-                      <span className="text-slate-400">Website: </span>
-                      <a
-                        href={series.technicalSupport.website}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#38bdf8] hover:underline font-medium"
-                      >
-                        {series.technicalSupport.website}
-                      </a>
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import XchangePortalClient, { XchangeSeriesPortalData } from './XchangePortalClient';
+import XchangePortalClient, {
+  XchangeLightSourceItem,
+  XchangeModelEntry,
+  XchangeSeriesPortalData,
+} from './XchangePortalClient';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +23,28 @@ function getMediaUrl(media: any): string | null {
     return `${baseUrl}/media/${media.filename}`;
   }
   return null;
+}
+
+function buildProductSummary(prod: any): string {
+  if (!prod || typeof prod !== 'object') return '';
+  const specs = prod.specifications || {};
+  const power = specs.on_mode_power_w || prod.power;
+  const cct = specs.correlated_colour_temperature || specs.cct_k || prod.colourTemperature;
+  const cri = specs.ra || specs.cri;
+  const parts: string[] = [];
+  if (power) parts.push(`${String(power).replace(/\s*w$/i, '')}W`);
+  if (cct) {
+    const cctStr = String(cct).trim();
+    if (/^\d{8,16}$/.test(cctStr) && cctStr.length % 4 === 0) {
+      const chunks: string[] = [];
+      for (let i = 0; i < cctStr.length; i += 4) chunks.push(`${cctStr.slice(i, i + 4)}K`);
+      parts.push(chunks.join('/'));
+    } else {
+      parts.push(cctStr.includes('K') ? cctStr : `${cctStr}K`);
+    }
+  }
+  if (cri) parts.push(`CRI ${cri}`);
+  return parts.join(' · ');
 }
 
 async function getXchangeSeriesBySlug(slug: string): Promise<any | null> {
@@ -61,6 +87,37 @@ async function getXchangeSeriesBySlug(slug: string): Promise<any | null> {
   }
 }
 
+async function resolveFamilySlugMap(productIds: string[]): Promise<Map<string, string>> {
+  const map = new Map<string, string>();
+  const uniqueIds = Array.from(new Set(productIds.filter(Boolean)));
+  if (uniqueIds.length === 0) return map;
+
+  try {
+    const payloadUrl = process.env.NEXT_PUBLIC_PAYLOAD_URL || 'http://localhost:3000';
+    await Promise.all(
+      uniqueIds.map(async (pid) => {
+        try {
+          const res = await fetch(
+            `${payloadUrl}/api/families?where[or][0][products][contains]=${encodeURIComponent(pid)}&where[or][1][accessoryProducts][contains]=${encodeURIComponent(pid)}&depth=0&limit=1`,
+            { cache: 'no-store' }
+          );
+          if (!res.ok) return;
+          const data = await res.json();
+          const fam = data?.docs?.[0];
+          if (fam && (fam.slug || fam.id)) {
+            map.set(pid, String(fam.slug || fam.id));
+          }
+        } catch {
+          // Ignore individual lookup errors
+        }
+      })
+    );
+  } catch {
+    // Ignore
+  }
+  return map;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -72,8 +129,8 @@ export async function generateMetadata({
     return { title: 'Xchange Series Not Found | MEGAMAN®' };
   }
   return {
-    title: `${doc.seriesName} | Xchange Service Portal | MEGAMAN®`,
-    description: `Compatible Xchange light sources, user manuals, and technical support for MEGAMAN® ${doc.seriesName}.`,
+    title: `${doc.seriesName} | Xchange Info | MEGAMAN®`,
+    description: `Compatible Xchange light sources and user manuals for MEGAMAN® ${doc.seriesName}.`,
   };
 }
 
@@ -89,6 +146,145 @@ export default async function XchangeSeriesPage({
     notFound();
   }
 
+  // Collect all compatible module product IDs so we can link each module to its family page
+  const moduleProductIds: string[] = [];
+  if (Array.isArray(doc.models)) {
+    for (const m of doc.models) {
+      if (Array.isArray(m?.compatibleModules)) {
+        for (const p of m.compatibleModules) {
+          if (p && typeof p === 'object' && p.id) moduleProductIds.push(String(p.id));
+          else if (typeof p === 'string') moduleProductIds.push(p);
+        }
+      }
+      if (Array.isArray(m?.compatibleLightSources)) {
+        for (const ls of m.compatibleLightSources) {
+          const p = ls?.product;
+          if (p && typeof p === 'object' && p.id) moduleProductIds.push(String(p.id));
+          else if (typeof p === 'string') moduleProductIds.push(p);
+        }
+      }
+    }
+  }
+  const familySlugByProductId = await resolveFamilySlugMap(moduleProductIds);
+
+  const buildModuleItem = (
+    prod: any,
+    overrides?: { id?: string; moduleCode?: string; moduleName?: string; notes?: string; image?: any; datasheet?: any }
+  ): XchangeLightSourceItem | null => {
+    const prodObj = prod && typeof prod === 'object' ? prod : null;
+    const moduleCode = String(prodObj?.name || overrides?.moduleCode || '').trim();
+    if (!moduleCode) return null;
+
+    const prodId = prodObj?.id ? String(prodObj.id) : typeof prod === 'string' ? prod : '';
+    const familySlug =
+      (prodObj?.families && typeof prodObj.families === 'object' && prodObj.families.slug
+        ? String(prodObj.families.slug)
+        : '') || (prodId ? familySlugByProductId.get(prodId) || '' : '');
+
+    const productUrl = familySlug
+      ? `/families/${encodeURIComponent(familySlug)}`
+      : prodId
+      ? `/products/${encodeURIComponent(prodId)}/datasheet`
+      : null;
+
+    const datasheetUrl =
+      getMediaUrl(overrides?.datasheet) ||
+      getMediaUrl(prodObj?.datasheetPdf) ||
+      (prodId ? `/products/${encodeURIComponent(prodId)}/datasheet` : null);
+
+    return {
+      id: overrides?.id || prodId || moduleCode,
+      moduleCode,
+      moduleName: overrides?.moduleName || buildProductSummary(prodObj) || undefined,
+      notes: overrides?.notes || undefined,
+      imageUrl: getMediaUrl(overrides?.image) || getMediaUrl(prodObj?.images),
+      datasheetUrl,
+      productUrl,
+    };
+  };
+
+  // Expand each models group (which can hold multiple selected luminaire products) into selectable Model No. entries
+  const expandedModels: XchangeModelEntry[] = [];
+  if (Array.isArray(doc.models)) {
+    for (const m of doc.models) {
+      const compatibleLightSources: XchangeLightSourceItem[] = [];
+
+      if (Array.isArray(m?.compatibleModules)) {
+        for (const p of m.compatibleModules) {
+          const item = buildModuleItem(p);
+          if (item) compatibleLightSources.push(item);
+        }
+      }
+
+      // Backward compatibility if any earlier rows used compatibleLightSources array
+      if (compatibleLightSources.length === 0 && Array.isArray(m?.compatibleLightSources)) {
+        for (const ls of m.compatibleLightSources) {
+          const item = buildModuleItem(ls?.product, {
+            id: ls?.id ? String(ls.id) : undefined,
+            moduleCode: ls?.moduleCode,
+            moduleName: ls?.moduleName,
+            notes: ls?.notes,
+            image: ls?.image,
+            datasheet: ls?.datasheet,
+          });
+          if (item) compatibleLightSources.push(item);
+        }
+      }
+
+      const userManuals = Array.isArray(m?.userManuals)
+        ? m.userManuals
+            .map((um: any) => {
+              const fileUrl = getMediaUrl(um?.file);
+              if (!fileUrl) return null;
+              return {
+                id: um.id ? String(um.id) : undefined,
+                title: String(um.title || 'User Manual'),
+                fileUrl,
+                notes: um.notes || undefined,
+              };
+            })
+            .filter(Boolean)
+        : [];
+
+      const replacementDrivers = Array.isArray(m?.replacementDrivers)
+        ? m.replacementDrivers
+            .filter((d: any) => d && d.driverModel)
+            .map((d: any) => ({
+              id: d.id ? String(d.id) : undefined,
+              driverModel: String(d.driverModel),
+              driverSpecs: d.driverSpecs || undefined,
+              fileUrl: getMediaUrl(d.file),
+            }))
+        : [];
+
+      const selectedLuminaires = Array.isArray(m?.luminaireModels)
+        ? m.luminaireModels.filter((p: any) => p && typeof p === 'object' && p.name)
+        : [];
+
+      if (selectedLuminaires.length > 0) {
+        for (const lum of selectedLuminaires) {
+          expandedModels.push({
+            id: `${m.id || 'grp'}-${lum.id || lum.name}`,
+            modelNo: String(lum.name).trim(),
+            modelSummary: m.modelSummary || buildProductSummary(lum) || undefined,
+            compatibleLightSources,
+            userManuals,
+            replacementDrivers,
+          });
+        }
+      } else if (m?.modelNo && String(m.modelNo).trim()) {
+        expandedModels.push({
+          id: m.id ? String(m.id) : String(m.modelNo).trim(),
+          modelNo: String(m.modelNo).trim(),
+          modelSummary: m.modelSummary || undefined,
+          compatibleLightSources,
+          userManuals,
+          replacementDrivers,
+        });
+      }
+    }
+  }
+
   const portalData: XchangeSeriesPortalData = {
     id: String(doc.id),
     slug: String(doc.slug || doc.id),
@@ -96,92 +292,7 @@ export default async function XchangeSeriesPage({
     subtitle: doc.subtitle || undefined,
     badgeText: doc.badgeText || 'Serviceable luminaire',
     imageUrl: getMediaUrl(doc.image),
-    models: Array.isArray(doc.models)
-      ? doc.models.map((m: any) => ({
-          id: m.id ? String(m.id) : undefined,
-          modelNo: String(m.modelNo || '').trim(),
-          modelSummary: m.modelSummary || undefined,
-          compatibleLightSources: Array.isArray(m.compatibleLightSources)
-            ? m.compatibleLightSources
-                .map((ls: any) => {
-                  if (!ls) return null;
-                  const prod = ls.product && typeof ls.product === 'object' ? ls.product : null;
-                  const moduleCode = String(prod?.name || ls.moduleCode || '').trim();
-                  if (!moduleCode) return null;
-
-                  let autoSummary = '';
-                  if (!ls.moduleName && prod) {
-                    const specs = prod.specifications || {};
-                    const power = specs.on_mode_power_w || prod.power;
-                    const cct = specs.correlated_colour_temperature || specs.cct_k || prod.colourTemperature;
-                    const cri = specs.ra || specs.cri;
-                    const parts: string[] = [];
-                    if (power) parts.push(`${String(power).replace(/\s*w$/i, '')}W`);
-                    if (cct) {
-                      const cctStr = String(cct).trim();
-                      if (/^\d{8,16}$/.test(cctStr) && cctStr.length % 4 === 0) {
-                        const chunks: string[] = [];
-                        for (let i = 0; i < cctStr.length; i += 4) chunks.push(`${cctStr.slice(i, i + 4)}K`);
-                        parts.push(chunks.join('/'));
-                      } else {
-                        parts.push(cctStr.includes('K') ? cctStr : `${cctStr}K`);
-                      }
-                    }
-                    if (cri) parts.push(`CRI ${cri}`);
-                    autoSummary = parts.join(' · ');
-                  }
-
-                  const prodId = prod?.id ? String(prod.id) : (typeof ls.product === 'string' ? ls.product : '');
-                  const datasheetUrl =
-                    getMediaUrl(ls.datasheet) ||
-                    getMediaUrl(prod?.datasheetPdf) ||
-                    (prodId ? `/products/${encodeURIComponent(prodId)}/datasheet` : null);
-
-                  return {
-                    id: ls.id ? String(ls.id) : undefined,
-                    moduleCode,
-                    moduleName: ls.moduleName || autoSummary || undefined,
-                    notes: ls.notes || undefined,
-                    imageUrl: getMediaUrl(ls.image) || getMediaUrl(prod?.images),
-                    datasheetUrl,
-                  };
-                })
-                .filter(Boolean)
-            : [],
-          userManuals: Array.isArray(m.userManuals)
-            ? m.userManuals
-                .map((um: any) => {
-                  const fileUrl = getMediaUrl(um?.file);
-                  if (!fileUrl) return null;
-                  return {
-                    id: um.id ? String(um.id) : undefined,
-                    title: String(um.title || 'User Manual'),
-                    fileUrl,
-                    notes: um.notes || undefined,
-                  };
-                })
-                .filter(Boolean)
-            : [],
-          replacementDrivers: Array.isArray(m.replacementDrivers)
-            ? m.replacementDrivers
-                .filter((d: any) => d && d.driverModel)
-                .map((d: any) => ({
-                  id: d.id ? String(d.id) : undefined,
-                  driverModel: String(d.driverModel),
-                  driverSpecs: d.driverSpecs || undefined,
-                  fileUrl: getMediaUrl(d.file),
-                }))
-            : [],
-        }))
-      : [],
-    technicalSupport: {
-      email: doc.technicalSupport?.email || 'info@megaman.cc',
-      phone: doc.technicalSupport?.phone || undefined,
-      website: doc.technicalSupport?.website || 'https://megaman.cc',
-      notes:
-        doc.technicalSupport?.notes ||
-        'For installation assistance, compatible Xchange spare modules, or warranty enquiries, please contact MEGAMAN® technical support.',
-    },
+    models: expandedModels,
   };
 
   return <XchangePortalClient series={portalData} />;

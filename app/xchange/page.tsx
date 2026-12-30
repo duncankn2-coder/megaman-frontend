@@ -43,7 +43,19 @@ async function getPublishedXchangeSeries(): Promise<XchangeSeriesSummary[]> {
       badgeText: doc.badgeText || undefined,
       imageUrl: getMediaUrl(doc.image),
       modelNos: Array.isArray(doc.models)
-        ? doc.models.map((m: any) => String(m?.modelNo || '').trim()).filter(Boolean)
+        ? Array.from(
+            new Set(
+              doc.models.flatMap((m: any) => {
+                const fromRel = Array.isArray(m?.luminaireModels)
+                  ? m.luminaireModels
+                      .map((p: any) => (typeof p === 'object' && p?.name ? String(p.name).trim() : ''))
+                      .filter(Boolean)
+                  : [];
+                const manual = m?.modelNo ? [String(m.modelNo).trim()] : [];
+                return fromRel.length > 0 ? fromRel : manual;
+              })
+            )
+          )
         : [],
     }));
   } catch (err) {
