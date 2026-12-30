@@ -1632,73 +1632,6 @@ export default function FamilyDetailClient({
     });
   }, [filteredSkus, sortConfig]);
 
-  // Deep-link support for printed product QR codes:
-  // e.g. /families/milena-xchange-dimlink?model=FDL78000v2-dl%2Fds%2Fsc%2BDF
-  //      /families/milena-xchange-dimlink?sku=MM13162
-  //      /families/milena-xchange-dimlink#FDL78000v2-dl/ds/sc+DF
-  // Optional: &tab=overview | technical | download
-  const hasAppliedDeepLinkRef = useRef(false);
-  useEffect(() => {
-    if (hasAppliedDeepLinkRef.current || typeof window === 'undefined' || sortedSkus.length === 0) {
-      return;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const rawTarget =
-      params.get('model') ||
-      params.get('sku') ||
-      (window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '');
-
-    if (!rawTarget || !rawTarget.trim()) return;
-
-    const target = rawTarget.trim().toLowerCase();
-    const matched = sortedSkus.find((sku) => {
-      const parent = typeof sku.product === 'object' && sku.product !== null ? sku.product : null;
-      const mmCode = formatMmCode(sku.name);
-      const modelNo = getSkuSpec(
-        sku,
-        ['customer_model_no_new', 'model_number', 'yk_model_no', 'modelNo'],
-        parent?.name || sku.modelNumber || ''
-      );
-      const candidates = [
-        sku.name,
-        mmCode,
-        modelNo,
-        sku.modelNumber,
-        parent?.name,
-        sku.id,
-        parent?.id,
-      ]
-        .filter((v): v is string => typeof v === 'string' && v.trim().length > 0 && v !== '—')
-        .map((v) => v.trim().toLowerCase());
-
-      return candidates.includes(target);
-    });
-
-    if (!matched) return;
-
-    hasAppliedDeepLinkRef.current = true;
-
-    const rawTab = (params.get('tab') || '').trim().toLowerCase();
-    const targetTab: 'overview' | 'technical' | 'photometrics' =
-      rawTab === 'technical'
-        ? 'technical'
-        : rawTab === 'download' || rawTab === 'downloads' || rawTab === 'photometrics'
-        ? 'photometrics'
-        : 'overview';
-
-    setSelectedProduct(matched);
-    setActiveModalTab(targetTab);
-
-    // Anchor/scroll the Technical Configurations table to the matched Model No. row
-    requestAnimationFrame(() => {
-      const rowEl = document.getElementById(`model-row-${matched.id}`);
-      if (rowEl) {
-        rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-  }, [sortedSkus]);
-
   const hasAnyProductSymbols = useMemo(() => {
     return (family.products || []).some(p => {
       if (typeof p === 'object' && p !== null && Array.isArray((p as any).symbols) && (p as any).symbols.length > 0) {
@@ -2634,7 +2567,6 @@ export default function FamilyDetailClient({
                           return (
                             <tr
                               key={`${sku.id}-sub-${subCct}`}
-                              id={isFirst ? `model-row-${sku.id}` : undefined}
                               onClick={() => handleOpenProduct(sku)}
                               className={`text-xs md:text-sm font-normal text-black ${modelBgClass} ${modelHoverClass} cursor-pointer transition-all duration-150 border-b border-gray-200/70`}
                             >
