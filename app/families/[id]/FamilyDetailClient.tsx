@@ -1632,6 +1632,75 @@ export default function FamilyDetailClient({
     });
   }, [filteredSkus, sortConfig]);
 
+  // Anchor to ?model=... (or #...) and auto-open the product drawer
+  const hasAppliedModelAnchorRef = useRef(false);
+  useEffect(() => {
+    if (hasAppliedModelAnchorRef.current || typeof window === 'undefined') return;
+
+    const params = new URLSearchParams(window.location.search);
+    const rawTarget =
+      params.get('model') ||
+      (window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '');
+
+    if (!rawTarget || !rawTarget.trim()) return;
+
+    const target = rawTarget.trim().toLowerCase();
+
+    const matchedSku = sortedSkus.find((sku) => {
+      const parent = typeof sku.product === 'object' && sku.product !== null ? sku.product : null;
+      const mmCode = formatMmCode(sku.name);
+      const modelNo = getSkuSpec(
+        sku,
+        ['customer_model_no_new', 'model_number', 'yk_model_no', 'modelNo'],
+        parent?.name || sku.modelNumber || ''
+      );
+      const candidates = [
+        modelNo,
+        parent?.name,
+        sku.modelNumber,
+        sku.name,
+        mmCode,
+        sku.id,
+        parent?.id,
+      ]
+        .filter((v): v is string => typeof v === 'string' && v.trim().length > 0 && v !== '—')
+        .map((v) => v.trim().toLowerCase());
+
+      return candidates.includes(target);
+    });
+
+    if (matchedSku) {
+      hasAppliedModelAnchorRef.current = true;
+      setSelectedProduct(matchedSku);
+      setActiveModalTab('overview');
+      requestAnimationFrame(() => {
+        const rowEl = document.getElementById(`model-row-${matchedSku.id}`);
+        if (rowEl) {
+          rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      return;
+    }
+
+    const matchedAcc = accessoriesList.find((acc) => {
+      const prodObj = acc.product && typeof acc.product === 'object' ? acc.product : null;
+      const candidates = [acc.modelNumber, acc.mmCode, prodObj?.name]
+        .filter((v): v is string => typeof v === 'string' && v.trim().length > 0 && v !== '—')
+        .map((v) => v.trim().toLowerCase());
+      return candidates.includes(target);
+    });
+
+    if (matchedAcc && matchedAcc.product && typeof matchedAcc.product === 'object') {
+      hasAppliedModelAnchorRef.current = true;
+      const drawerItem =
+        matchedAcc.mmCode && matchedAcc.mmCode !== '-'
+          ? ({ ...matchedAcc.product, mmCode: matchedAcc.mmCode } as any)
+          : matchedAcc.product;
+      setSelectedProduct(drawerItem);
+      setActiveModalTab('overview');
+    }
+  }, [sortedSkus, accessoriesList]);
+
   const hasAnyProductSymbols = useMemo(() => {
     return (family.products || []).some(p => {
       if (typeof p === 'object' && p !== null && Array.isArray((p as any).symbols) && (p as any).symbols.length > 0) {
@@ -2567,6 +2636,7 @@ export default function FamilyDetailClient({
                           return (
                             <tr
                               key={`${sku.id}-sub-${subCct}`}
+                              id={isFirst ? `model-row-${sku.id}` : undefined}
                               onClick={() => handleOpenProduct(sku)}
                               className={`text-xs md:text-sm font-normal text-black ${modelBgClass} ${modelHoverClass} cursor-pointer transition-all duration-150 border-b border-gray-200/70`}
                             >

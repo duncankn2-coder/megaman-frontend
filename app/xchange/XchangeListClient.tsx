@@ -119,11 +119,6 @@ export default function XchangeListClient({
                     </div>
                   )}
                   <div className="p-6">
-                    {item.badgeText && (
-                      <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-3">
-                        {item.badgeText}
-                      </span>
-                    )}
                     <h2 className="text-lg font-bold text-gray-900 group-hover:text-[#005288] transition-colors">
                       {item.seriesName}
                     </h2>

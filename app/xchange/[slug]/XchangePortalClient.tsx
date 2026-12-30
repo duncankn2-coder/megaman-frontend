@@ -99,17 +99,6 @@ export default function XchangePortalClient({
               {series.subtitle && (
                 <p className="text-sm text-gray-600 mt-1">{series.subtitle}</p>
               )}
-              {selectedModel && (
-                <p className="text-xs text-gray-500 mt-1.5 font-mono">
-                  Model: {selectedModel.modelNo}
-                  {selectedModel.modelSummary ? ` · ${selectedModel.modelSummary}` : ''}
-                </p>
-              )}
-              {series.badgeText && (
-                <span className="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  {series.badgeText}
-                </span>
-              )}
             </div>
 
             {series.imageUrl && (

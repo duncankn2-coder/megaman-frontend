@@ -182,7 +182,7 @@ export default async function XchangeSeriesPage({
         : '') || (prodId ? familySlugByProductId.get(prodId) || '' : '');
 
     const productUrl = familySlug
-      ? `/families/${encodeURIComponent(familySlug)}`
+      ? `/families/${encodeURIComponent(familySlug)}?model=${encodeURIComponent(moduleCode)}`
       : prodId
       ? `/products/${encodeURIComponent(prodId)}/datasheet`
       : null;
