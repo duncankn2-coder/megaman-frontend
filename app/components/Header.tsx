@@ -121,6 +121,7 @@ const navItems: NavItem[] = [
       { name: 'Videos', path: '/resources/videos' },
       { name: 'Downloads', path: '/resources/downloads' },
       { name: 'Battery Information', path: '/batteries' },
+      { name: 'Xchange Info', path: '/xchange' },
     ],
   },
   {
