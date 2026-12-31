@@ -12,8 +12,24 @@ import {
   faCheck
 } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { renderWithSup } from '../utils/text';
+
+interface QuickSearchItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  href: string;
+  badge?: string;
+}
+
+interface QuickSearchResults {
+  families: QuickSearchItem[];
+  models: QuickSearchItem[];
+  batteries: QuickSearchItem[];
+  xchange: QuickSearchItem[];
+}
 
 interface SubmenuItem {
   name: string;
@@ -179,14 +195,21 @@ interface HeaderProps {
 }
 
 export default function Header({ initialSiteContext = 'international' }: HeaderProps) {
+  const router = useRouter();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
   const [expandedMobileSubMenu, setExpandedMobileSubMenu] = useState<string | null>(null);
   const [isLocationOpen, setIsLocationOpen] = useState(false);
   const [currentLocation, setCurrentLocation] = useState<'international' | 'hk' | 'uk'>(initialSiteContext);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [searchResults, setSearchResults] = useState<QuickSearchResults | null>(null);
   const menuContainerRef = useRef<HTMLDivElement>(null);
   const locationRef = useRef<HTMLDivElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const currentLocationConfig = LOCATIONS.find((l) => l.id === currentLocation) || LOCATIONS[0];
@@ -224,6 +247,16 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
       if (locationRef.current && !locationRef.current.contains(event.target as Node)) {
         setIsLocationOpen(false);
       }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsSearchOpen(false);
+        setIsLocationOpen(false);
+      }
     };
 
     const handleResize = () => {
@@ -235,12 +268,62 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
     window.addEventListener('resize', handleResize);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
+
+  useEffect(() => {
+    if (isSearchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 50);
+    }
+  }, [isSearchOpen]);
+
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!isSearchOpen || q.length < 2) {
+      setSearchResults(null);
+      setSearchLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setSearchLoading(true);
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, {
+          signal: controller.signal,
+        });
+        if (res.ok && !cancelled) {
+          const data: QuickSearchResults = await res.json();
+          setSearchResults(data);
+        }
+      } catch {
+        // Ignore abort / network errors
+      } finally {
+        if (!cancelled) setSearchLoading(false);
+      }
+    }, 250);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchQuery, isSearchOpen]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (!q) return;
+    setIsSearchOpen(false);
+    router.push(`/products?search=${encodeURIComponent(q)}`);
+  };
 
   const switchLocation = (site: 'international' | 'hk' | 'uk') => {
     document.cookie = `x-site-context=${site}; path=/; max-age=31536000`;
@@ -614,10 +697,22 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
             )}
           </div>
           <button
+            type="button"
             aria-label="Search"
-            className="w-9 h-9 rounded-full border border-blue-200/30 flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer"
+            aria-expanded={isSearchOpen}
+            onClick={() => {
+              setIsSearchOpen((prev) => !prev);
+              setActiveMenu(null);
+              setIsLocationOpen(false);
+              setIsMobileMenuOpen(false);
+            }}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center text-white transition-all cursor-pointer ${
+              isSearchOpen
+                ? 'bg-white/20 border-white/50'
+                : 'border-blue-200/30 hover:bg-white/10 hover:border-white/20'
+            }`}
           >
-            <FontAwesomeIcon icon={faSearch} className="text-[14px]" />
+            <FontAwesomeIcon icon={isSearchOpen ? faXmark : faSearch} className="text-[14px]" />
           </button>
 
 
@@ -631,6 +726,139 @@ export default function Header({ initialSiteContext = 'international' }: HeaderP
           </button>
         </div>
       </div>
+
+      {/* Global Search Bar & Live Results Panel */}
+      {isSearchOpen && (
+        <div
+          ref={searchContainerRef}
+          className="absolute left-0 right-0 top-[72px] bg-white border-b border-gray-200 shadow-2xl z-50"
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5">
+            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+              <div className="relative flex-1">
+                <FontAwesomeIcon
+                  icon={faSearch}
+                  className="absolute left-3.5 top-3.5 text-gray-400 text-sm"
+                />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search product families, model nos., MM codes, batteries, or Xchange..."
+                  aria-label="Search MEGAMAN website"
+                  className="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm pl-10 pr-10 py-2.5 focus:outline-none focus:bg-white focus:border-[#005288] focus:ring-1 focus:ring-[#005288]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setSearchQuery('');
+                      searchInputRef.current?.focus();
+                    }}
+                    className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 p-1 cursor-pointer"
+                  >
+                    <FontAwesomeIcon icon={faXmark} className="text-xs" />
+                  </button>
+                )}
+              </div>
+              <button
+                type="submit"
+                className="px-5 py-2.5 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer shrink-0"
+              >
+                Search
+              </button>
+            </form>
+
+            {searchQuery.trim().length >= 2 && (
+              <div className="mt-4 max-h-[60vh] overflow-y-auto">
+                {searchLoading ? (
+                  <p className="text-xs font-mono text-gray-400 py-4 text-center">Searching...</p>
+                ) : searchResults ? (
+                  (() => {
+                    const groups = [
+                      { title: 'Product Families', items: searchResults.families },
+                      { title: 'Models & MM Codes', items: searchResults.models },
+                      { title: 'Battery Information', items: searchResults.batteries },
+                      { title: 'Xchange Info', items: searchResults.xchange },
+                    ].filter((g) => g.items.length > 0);
+
+                    if (groups.length === 0) {
+                      return (
+                        <div className="py-6 text-center">
+                          <p className="text-sm text-gray-500">
+                            No instant matches for &ldquo;{searchQuery.trim()}&rdquo;.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsSearchOpen(false);
+                              router.push(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+                            }}
+                            className="mt-2 text-xs font-semibold text-[#005288] hover:text-[#009fe3] cursor-pointer"
+                          >
+                            Search in full Products Catalog →
+                          </button>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <div className="space-y-4">
+                        {groups.map((group) => (
+                          <div key={group.title}>
+                            <h3 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                              {group.title}
+                            </h3>
+                            <div className="divide-y divide-gray-100 border border-gray-200">
+                              {group.items.map((item) => (
+                                <Link
+                                  key={item.id}
+                                  href={item.href}
+                                  onClick={() => setIsSearchOpen(false)}
+                                  className="flex items-center justify-between gap-3 px-4 py-2.5 bg-white hover:bg-blue-50/50 transition-colors"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="text-sm font-semibold text-gray-900 truncate">
+                                      {item.title}
+                                    </p>
+                                    {item.subtitle && (
+                                      <p className="text-xs text-gray-500 truncate mt-0.5">
+                                        {item.subtitle}
+                                      </p>
+                                    )}
+                                  </div>
+                                  {item.badge && (
+                                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 bg-gray-100 text-[#005288] shrink-0">
+                                      {item.badge}
+                                    </span>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+
+                        <div className="pt-2 border-t border-gray-100 text-right">
+                          <Link
+                            href={`/products?search=${encodeURIComponent(searchQuery.trim())}`}
+                            onClick={() => setIsSearchOpen(false)}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005288] hover:text-[#009fe3]"
+                          >
+                            <span>View all results in Products Catalog</span>
+                            <FontAwesomeIcon icon={faArrowRight} className="text-[10px]" />
+                          </Link>
+                        </div>
+                      </div>
+                    );
+                  })()
+                ) : null}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Mobile Navigation Drawer */}
       {isMobileMenuOpen && (
