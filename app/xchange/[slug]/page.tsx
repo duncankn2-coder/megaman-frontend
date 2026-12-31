@@ -246,6 +246,32 @@ export default async function XchangeSeriesPage({
             .filter(Boolean)
         : [];
 
+      const userManualImages = Array.isArray(m?.userManualImages)
+        ? m.userManualImages
+            .map((imgItem: any) => {
+              const imageUrl = getMediaUrl(imgItem?.image);
+              if (!imageUrl) return null;
+              return {
+                id: imgItem.id ? String(imgItem.id) : undefined,
+                title: imgItem.title ? String(imgItem.title) : undefined,
+                imageUrl,
+                notes: imgItem.notes || undefined,
+              };
+            })
+            .filter(Boolean)
+        : [];
+
+      const instructionVideos = Array.isArray(m?.instructionVideos)
+        ? m.instructionVideos
+            .filter((vid: any) => vid && typeof vid.youtubeUrl === 'string' && vid.youtubeUrl.trim())
+            .map((vid: any) => ({
+              id: vid.id ? String(vid.id) : undefined,
+              title: String(vid.title || 'Instruction Video'),
+              youtubeUrl: String(vid.youtubeUrl).trim(),
+              notes: vid.notes || undefined,
+            }))
+        : [];
+
       const replacementDrivers = Array.isArray(m?.replacementDrivers)
         ? m.replacementDrivers
             .filter((d: any) => d && d.driverModel)
@@ -269,6 +295,8 @@ export default async function XchangeSeriesPage({
             modelSummary: m.modelSummary || buildProductSummary(lum) || undefined,
             compatibleLightSources,
             userManuals,
+            userManualImages,
+            instructionVideos,
             replacementDrivers,
           });
         }
@@ -279,6 +307,8 @@ export default async function XchangeSeriesPage({
           modelSummary: m.modelSummary || undefined,
           compatibleLightSources,
           userManuals,
+          userManualImages,
+          instructionVideos,
           replacementDrivers,
         });
       }

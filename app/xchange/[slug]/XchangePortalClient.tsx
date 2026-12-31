@@ -20,6 +20,20 @@ export interface XchangeManualItem {
   notes?: string;
 }
 
+export interface XchangeManualImageItem {
+  id?: string;
+  title?: string;
+  imageUrl: string;
+  notes?: string;
+}
+
+export interface XchangeInstructionVideoItem {
+  id?: string;
+  title: string;
+  youtubeUrl: string;
+  notes?: string;
+}
+
 export interface XchangeDriverItem {
   id?: string;
   driverModel: string;
@@ -33,6 +47,8 @@ export interface XchangeModelEntry {
   modelSummary?: string;
   compatibleLightSources: XchangeLightSourceItem[];
   userManuals: XchangeManualItem[];
+  userManualImages: XchangeManualImageItem[];
+  instructionVideos: XchangeInstructionVideoItem[];
   replacementDrivers: XchangeDriverItem[];
 }
 
@@ -46,7 +62,34 @@ export interface XchangeSeriesPortalData {
   models: XchangeModelEntry[];
 }
 
-type PortalTab = 'light-sources' | 'user-manual' | 'driver';
+type PortalTab = 'light-sources' | 'user-manual' | 'instruction-video' | 'driver';
+
+function toYouTubeEmbedUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    let videoId = '';
+
+    if (host === 'youtu.be') {
+      videoId = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      if (parsed.pathname === '/watch') {
+        videoId = parsed.searchParams.get('v') || '';
+      } else if (parsed.pathname.startsWith('/embed/')) {
+        videoId = parsed.pathname.split('/')[2] || '';
+      } else if (parsed.pathname.startsWith('/shorts/')) {
+        videoId = parsed.pathname.split('/')[2] || '';
+      }
+    }
+
+    if (!videoId || !/^[a-zA-Z0-9_-]{6,}$/.test(videoId)) return null;
+    return `https://www.youtube.com/embed/${videoId}`;
+  } catch {
+    return null;
+  }
+}
 
 export default function XchangePortalClient({
   series,
@@ -57,6 +100,7 @@ export default function XchangePortalClient({
   const [openSections, setOpenSections] = useState<Record<PortalTab, boolean>>({
     'light-sources': true,
     'user-manual': false,
+    'instruction-video': false,
     driver: false,
   });
 
@@ -65,7 +109,11 @@ export default function XchangePortalClient({
     [series.models, selectedModelIndex]
   );
 
+  const hasVideos = Boolean(selectedModel && selectedModel.instructionVideos.length > 0);
   const hasDrivers = Boolean(selectedModel && selectedModel.replacementDrivers.length > 0);
+  const totalManualCount = selectedModel
+    ? selectedModel.userManuals.length + selectedModel.userManualImages.length
+    : 0;
 
   const toggleSection = (section: PortalTab) => {
     setOpenSections((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -313,7 +361,7 @@ export default function XchangePortalClient({
                             : 'bg-gray-200 text-gray-700'
                         }`}
                       >
-                        {selectedModel.userManuals.length}
+                        {totalManualCount}
                       </span>
                     )}
                     <svg
@@ -335,7 +383,7 @@ export default function XchangePortalClient({
 
                 {openSections['user-manual'] && (
                   <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-200">
-                    {!selectedModel || selectedModel.userManuals.length === 0 ? (
+                    {!selectedModel || totalManualCount === 0 ? (
                       <p className="text-xs text-gray-500">
                         No user manual uploaded for this model yet.
                       </p>
@@ -362,11 +410,131 @@ export default function XchangePortalClient({
                             </a>
                           </div>
                         ))}
+
+                        {selectedModel.userManualImages.map((imgItem, idx) => (
+                          <div
+                            key={imgItem.id || `manual-img-${idx}`}
+                            className="bg-white border border-gray-200 p-4"
+                          >
+                            {imgItem.title && (
+                              <p className="text-sm font-semibold text-gray-900 mb-2">{imgItem.title}</p>
+                            )}
+                            <a
+                              href={imgItem.imageUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="block border border-gray-200 bg-gray-50 overflow-hidden"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={imgItem.imageUrl}
+                                alt={imgItem.title || `User Manual Image ${idx + 1}`}
+                                className="w-full h-auto object-contain max-h-[480px] mx-auto"
+                              />
+                            </a>
+                            {imgItem.notes && (
+                              <p className="text-xs text-gray-600 mt-2 whitespace-pre-line leading-relaxed">
+                                {imgItem.notes}
+                              </p>
+                            )}
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
                 )}
               </div>
+
+              {/* Expandable Window 3: Instruction Video (YouTube) */}
+              {hasVideos && selectedModel && (
+                <div className="border border-gray-200 overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    aria-expanded={openSections['instruction-video']}
+                    onClick={() => toggleSection('instruction-video')}
+                    className={`w-full flex items-center justify-between px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                      openSections['instruction-video']
+                        ? 'bg-[#005288] text-white'
+                        : 'bg-gray-50 text-gray-800 hover:bg-gray-100'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3 font-semibold text-sm sm:text-base">
+                      <span aria-hidden="true">🎬</span>
+                      <span>Instruction Video</span>
+                    </span>
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        className={`text-xs font-mono px-2.5 py-0.5 rounded-full ${
+                          openSections['instruction-video']
+                            ? 'bg-white/20 text-white'
+                            : 'bg-gray-200 text-gray-700'
+                        }`}
+                      >
+                        {selectedModel.instructionVideos.length}
+                      </span>
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          openSections['instruction-video'] ? 'rotate-180' : ''
+                        }`}
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+
+                  {openSections['instruction-video'] && (
+                    <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-200">
+                      <div className="space-y-4">
+                        {selectedModel.instructionVideos.map((vid, idx) => {
+                          const embedUrl = toYouTubeEmbedUrl(vid.youtubeUrl);
+                          return (
+                            <div
+                              key={vid.id || `vid-${idx}`}
+                              className="bg-white border border-gray-200 p-4"
+                            >
+                              {vid.title && (
+                                <p className="text-sm font-semibold text-gray-900 mb-2.5">{vid.title}</p>
+                              )}
+                              {embedUrl ? (
+                                <div className="relative w-full aspect-video bg-black overflow-hidden">
+                                  <iframe
+                                    src={embedUrl}
+                                    title={vid.title || `Instruction Video ${idx + 1}`}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                    className="absolute inset-0 w-full h-full border-0"
+                                  />
+                                </div>
+                              ) : (
+                                <a
+                                  href={vid.youtubeUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center justify-center px-4 py-2.5 bg-[#005288] hover:bg-[#003c64] text-white text-xs font-semibold transition-colors"
+                                >
+                                  Watch on YouTube ↗
+                                </a>
+                              )}
+                              {vid.notes && (
+                                <p className="text-xs text-gray-600 mt-2.5 whitespace-pre-line leading-relaxed">
+                                  {vid.notes}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Expandable Window 3: Replacement Driver (only when present) */}
               {hasDrivers && selectedModel && (
